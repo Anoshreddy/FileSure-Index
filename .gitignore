@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.DS_Store
+*.local
+
+# Local environment files
+.env
+.env.*
+!.env.example

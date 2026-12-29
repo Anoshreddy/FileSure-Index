@@ -1,0 +1,5 @@
+node_modules/
+dist/
+coverage/
+public/data/companies.csv
+companies.csv
