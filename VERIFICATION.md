@@ -28,7 +28,7 @@ The final test run reported:
 ```text
 Test Files  6 passed (6)
 Tests       29 passed (29)
-Duration    9.82s
+Duration    9.97s
 ```
 
 The production build reported:
@@ -38,7 +38,7 @@ The production build reported:
 dist/index.html                   0.54 kB │ gzip:  0.33 kB
 dist/assets/index-DLGwUfFq.css   25.62 kB │ gzip:  5.52 kB
 dist/assets/index-D6ATkpXn.js   243.70 kB │ gzip: 76.08 kB
-built in 349ms
+built in 425ms
 ```
 
 ## Requirement coverage
@@ -172,10 +172,10 @@ Latest measured output:
 ```json
 {
   "environment": "win32 x64; Node v22.21.0",
-  "datasetLoadAndValidationMs": 5.5153,
-  "searchIndexConstructionMs": 6.4935,
-  "exactSearchMs": 0.0058,
-  "fuzzySearchMs": 20.624,
+  "datasetLoadAndValidationMs": 6.1209,
+  "searchIndexConstructionMs": 6.3195,
+  "exactSearchMs": 0.0063,
+  "fuzzySearchMs": 32.0986,
   "longQueryMs": 0.0008
 }
 ```
@@ -245,22 +245,23 @@ These are final captures from the current code. Initial screenshots show the cen
 - Approximate identifier matches remain deliberately conservative and require user verification.
 - No automated axe/Lighthouse scan was added. Accessibility evidence here is from semantic inspection, keyboard browser checks, focus behavior, responsive checks, and contrast measurements.
 - Performance was measured on the local development server and local Node process; deployed-host latency and caching remain unmeasured.
-- GitHub push and deployment were intentionally not performed, per the current instruction.
+- GitHub publication has been completed. Vercel deployment was prepared but not executed in this step.
 
 ### Final summary
 
-| Area                                       | Status                                   |
-| ------------------------------------------ | ---------------------------------------- |
-| Search behavior                            | PASS                                     |
-| Filters and counts                         | PASS                                     |
-| Company comparison                         | PASS                                     |
-| Edge cases                                 | PASS                                     |
-| Responsive layout at 1440/1280/768/390/360 | PASS                                     |
-| Keyboard and focus behavior                | PASS                                     |
-| Contrast and semantic accessibility checks | PASS                                     |
-| Automated tests                            | PASS — 29/29                             |
-| Lint and formatting                        | PASS                                     |
-| Type check and production build            | PASS                                     |
-| Deployment/GitHub submission               | NOT RUN — intentionally pending approval |
+| Area                                       | Status                               |
+| ------------------------------------------ | ------------------------------------ |
+| Search behavior                            | PASS                                 |
+| Filters and counts                         | PASS                                 |
+| Company comparison                         | PASS                                 |
+| Edge cases                                 | PASS                                 |
+| Responsive layout at 1440/1280/768/390/360 | PASS                                 |
+| Keyboard and focus behavior                | PASS                                 |
+| Contrast and semantic accessibility checks | PASS                                 |
+| Automated tests                            | PASS — 29/29                         |
+| Lint and formatting                        | PASS                                 |
+| Type check and production build            | PASS                                 |
+| GitHub publication                         | PASS — pushed to `main`              |
+| Vercel deployment                          | NOT RUN — prepared, pending approval |
 
-There are no code-level blockers remaining for the requested testing phase. Deployment and GitHub publication are the only remaining take-home submission steps, and they are intentionally waiting for approval.
+There are no code-level blockers remaining. The repository is published on GitHub and ready to be imported into Vercel; the only remaining operational step is the deployment itself.
