@@ -16,6 +16,10 @@ describe("SearchDock", () => {
 
     expect(screen.queryByText(/\/256$/)).not.toBeInTheDocument();
     expect(document.querySelector(".search-dock__symbol svg")).toBeTruthy();
+    expect(screen.getByRole("searchbox")).toHaveAttribute(
+      "spellcheck",
+      "false",
+    );
   });
 
   it("shows the counter when the query approaches the input limit", () => {

@@ -28,19 +28,40 @@ export function CompanyResultRow({
   onToggleCompare,
 }: CompanyResultRowProps) {
   const primaryEvidence = getPrimaryEvidence(result);
+  const isCompanyNumberMatch = primaryEvidence.field === "companyNumber";
   const isPrevious = primaryEvidence.field === "previousName";
+  const isFuzzyName = !isCompanyNumberMatch && primaryEvidence.kind === "fuzzy";
+  const isPartialName =
+    !isCompanyNumberMatch &&
+    (primaryEvidence.kind === "prefix" || primaryEvidence.kind === "token");
   const isApproximateIdentifier =
     primaryEvidence.kind === "approximateIdentifier";
   const matchClass = isApproximateIdentifier
     ? "match-flag--possible"
-    : isPrevious
-      ? "match-flag--former"
-      : "match-flag--current";
+    : isFuzzyName
+      ? "match-flag--possible"
+      : isCompanyNumberMatch
+        ? "match-flag--current"
+        : isPrevious
+          ? "match-flag--former"
+          : "match-flag--current";
   const matchLabel = isApproximateIdentifier
     ? "Possible number match"
-    : isPrevious
-      ? "Previous name match"
-      : "Current name match";
+    : isCompanyNumberMatch
+      ? primaryEvidence.kind === "exact"
+        ? "Company number match"
+        : "Partial number match"
+      : isPrevious
+        ? isFuzzyName
+          ? "Possible previous name match"
+          : isPartialName
+            ? "Partial previous name match"
+            : "Previous name match"
+        : isFuzzyName
+          ? "Possible name match"
+          : isPartialName
+            ? "Partial name match"
+            : "Current name match";
 
   return (
     <article className="registry-entry">

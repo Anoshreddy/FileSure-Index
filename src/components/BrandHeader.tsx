@@ -13,13 +13,6 @@ export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
           <span className="brand-lockup__section">index</span>
         </a>
 
-        <nav className="brand-nav" aria-label="Primary navigation">
-          <a className="brand-nav__active" href="#lookup">
-            Lookup
-          </a>
-          <a href="#method">How it works</a>
-        </nav>
-
         <div className="dataset-mark">
           <span className="dataset-mark__label">
             Demo registry · {isReady ? `${recordCount} companies` : "loading"}

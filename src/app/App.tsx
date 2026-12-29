@@ -281,7 +281,7 @@ export default function App() {
         />
       )}
 
-      <footer className="site-footer" id="method">
+      <footer className="site-footer">
         <span>FileSure / index</span>
         <span>Demo dataset · search results are informational</span>
       </footer>

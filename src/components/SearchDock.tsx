@@ -23,7 +23,6 @@ export function SearchDock({
   return (
     <form
       className={`search-dock${variant ? ` search-dock--${variant}` : ""}`}
-      id="lookup"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit();
@@ -48,6 +47,7 @@ export function SearchDock({
           disabled={!isReady}
           aria-describedby="query-help"
           autoComplete="off"
+          spellCheck={false}
         />
         {query && (
           <button
