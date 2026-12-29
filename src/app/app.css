@@ -134,22 +134,6 @@ a {
   letter-spacing: 0.04em;
 }
 
-.signal--on {
-  border-color: #d5dca9;
-  background: #d5dca9;
-}
-
-.brand-header__bottom {
-  display: flex;
-  justify-content: space-between;
-  padding: 11px 0 12px;
-  border-top: 1px solid rgba(236, 240, 231, 0.15);
-  color: #b8c6ba;
-  font-size: 10px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
 .directory-shell {
   padding: 44px 0 80px;
 }
@@ -1263,7 +1247,6 @@ a {
 
 @media (max-width: 480px) {
   .brand-header__top,
-  .brand-header__bottom,
   .directory-shell,
   .site-footer {
     width: calc(100% - 28px);
@@ -1503,11 +1486,6 @@ a {
     font-size: 1.85rem;
   }
 
-  .brand-header__bottom {
-    padding-top: 9px;
-    padding-bottom: 10px;
-  }
-
   .registry-entry__main h3 {
     font-size: 18px;
   }
@@ -1523,13 +1501,7 @@ a {
 
 /* Structural search modes: centered landing state and compact result state. */
 .brand-header__top {
-  grid-template-columns: 1fr auto auto;
   min-height: 64px;
-  gap: 34px;
-}
-
-.brand-header__bottom {
-  display: none;
 }
 
 .directory-shell {
