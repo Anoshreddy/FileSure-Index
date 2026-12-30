@@ -26,6 +26,24 @@ function renderResult(query: string) {
   );
 }
 
+function renderFilterResult() {
+  const result = searchCompanies(index, "", {
+    state: "Uttar Pradesh",
+    status: "Active",
+  }).results[0];
+  if (!result) throw new Error("No filter-only result");
+
+  return render(
+    <CompanyResultRow
+      result={result}
+      index={0}
+      isSelected={false}
+      canSelect
+      onToggleCompare={vi.fn()}
+    />,
+  );
+}
+
 describe("CompanyResultRow match indicators", () => {
   it("labels an exact registration-number result as a company number match", () => {
     renderResult("U63241UP2023PTC100000");
@@ -38,6 +56,13 @@ describe("CompanyResultRow match indicators", () => {
     renderResult("Bluepeak Infra Indai Limited");
 
     expect(screen.getByText("Possible name match")).toBeInTheDocument();
+    expect(screen.queryByText("Current name match")).not.toBeInTheDocument();
+  });
+
+  it("labels a filter-only result without inventing a name match", () => {
+    renderFilterResult();
+
+    expect(screen.getByText("Filtered result")).toBeInTheDocument();
     expect(screen.queryByText("Current name match")).not.toBeInTheDocument();
   });
 });

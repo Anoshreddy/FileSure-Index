@@ -3,7 +3,6 @@ interface LookupEmptyStateProps {
   query: string;
   onExample: (query: string) => void;
   onReset: () => void;
-  recordCount: number;
 }
 
 export function LookupEmptyState({
@@ -11,7 +10,6 @@ export function LookupEmptyState({
   query,
   onExample,
   onReset,
-  recordCount,
 }: LookupEmptyStateProps) {
   if (variant === "too-long") {
     return (
@@ -42,7 +40,11 @@ export function LookupEmptyState({
         aria-live="polite"
       >
         <p className="section-label">No entry under this search</p>
-        <h2>No registered match for “{query}”.</h2>
+        <h2>
+          {query
+            ? `No registered match for “${query}”.`
+            : "No records match the selected filters."}
+        </h2>
         <p>
           Try fewer words, a previous company name or the complete registration
           number. Active filters may also be narrowing the result set.
@@ -69,9 +71,9 @@ export function LookupEmptyState({
       <p className="section-label">Begin with what you know</p>
       <h2>The registry is ready when you are.</h2>
       <p>
-        Search across {recordCount} demo company records. Results explain
-        whether the match came from the current name, a former name or the
-        company number.
+        Search registered names, former names or company numbers. Results
+        explain whether the match came from the current name, a former name or
+        the company number.
       </p>
       <div className="example-list" aria-label="Search examples">
         <button

@@ -9,11 +9,13 @@ interface CompanyResultRowProps {
 }
 
 function getPrimaryEvidence(result: SearchResult) {
-  return [...result.evidence].sort((left, right) => {
-    if (left.kind === "exact" && right.kind !== "exact") return -1;
-    if (left.kind !== "exact" && right.kind === "exact") return 1;
-    return left.field === "currentName" ? -1 : 1;
-  })[0];
+  return (
+    [...result.evidence].sort((left, right) => {
+      if (left.kind === "exact" && right.kind !== "exact") return -1;
+      if (left.kind !== "exact" && right.kind === "exact") return 1;
+      return left.field === "currentName" ? -1 : 1;
+    })[0] ?? null
+  );
 }
 
 function getStatusClass(status: string): string {
@@ -28,40 +30,45 @@ export function CompanyResultRow({
   onToggleCompare,
 }: CompanyResultRowProps) {
   const primaryEvidence = getPrimaryEvidence(result);
-  const isCompanyNumberMatch = primaryEvidence.field === "companyNumber";
-  const isPrevious = primaryEvidence.field === "previousName";
-  const isFuzzyName = !isCompanyNumberMatch && primaryEvidence.kind === "fuzzy";
+  const isCompanyNumberMatch = primaryEvidence?.field === "companyNumber";
+  const isPrevious = primaryEvidence?.field === "previousName";
+  const isFuzzyName =
+    !isCompanyNumberMatch && primaryEvidence?.kind === "fuzzy";
   const isPartialName =
     !isCompanyNumberMatch &&
-    (primaryEvidence.kind === "prefix" || primaryEvidence.kind === "token");
+    (primaryEvidence?.kind === "prefix" || primaryEvidence?.kind === "token");
   const isApproximateIdentifier =
-    primaryEvidence.kind === "approximateIdentifier";
-  const matchClass = isApproximateIdentifier
-    ? "match-flag--possible"
-    : isFuzzyName
+    primaryEvidence?.kind === "approximateIdentifier";
+  const matchClass = !primaryEvidence
+    ? "match-flag--filtered"
+    : isApproximateIdentifier
       ? "match-flag--possible"
+      : isFuzzyName
+        ? "match-flag--possible"
+        : isCompanyNumberMatch
+          ? "match-flag--current"
+          : isPrevious
+            ? "match-flag--former"
+            : "match-flag--current";
+  const matchLabel = !primaryEvidence
+    ? "Filtered result"
+    : isApproximateIdentifier
+      ? "Possible number match"
       : isCompanyNumberMatch
-        ? "match-flag--current"
+        ? primaryEvidence.kind === "exact"
+          ? "Company number match"
+          : "Partial number match"
         : isPrevious
-          ? "match-flag--former"
-          : "match-flag--current";
-  const matchLabel = isApproximateIdentifier
-    ? "Possible number match"
-    : isCompanyNumberMatch
-      ? primaryEvidence.kind === "exact"
-        ? "Company number match"
-        : "Partial number match"
-      : isPrevious
-        ? isFuzzyName
-          ? "Possible previous name match"
-          : isPartialName
-            ? "Partial previous name match"
-            : "Previous name match"
-        : isFuzzyName
-          ? "Possible name match"
-          : isPartialName
-            ? "Partial name match"
-            : "Current name match";
+          ? isFuzzyName
+            ? "Possible previous name match"
+            : isPartialName
+              ? "Partial previous name match"
+              : "Previous name match"
+          : isFuzzyName
+            ? "Possible name match"
+            : isPartialName
+              ? "Partial name match"
+              : "Current name match";
 
   return (
     <article className="registry-entry">
@@ -80,7 +87,7 @@ export function CompanyResultRow({
             Formerly <strong>{result.company.oldName}</strong>
           </p>
         )}
-        {isApproximateIdentifier && (
+        {isApproximateIdentifier && primaryEvidence && (
           <p className="registry-entry__former">
             {primaryEvidence.editDistance}-character difference · verify before
             relying on this result

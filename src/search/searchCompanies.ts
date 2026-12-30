@@ -239,6 +239,13 @@ function evaluateNameField(
 
 function applyFilters(candidate: Candidate, filters: SearchFilters): boolean {
   const { record } = candidate.company;
+  return matchesFilters(record, filters);
+}
+
+function matchesFilters(
+  record: { state: string; status: string },
+  filters: SearchFilters,
+): boolean {
   return (
     (!filters.state || record.state === filters.state) &&
     (!filters.status || record.status === (filters.status as CompanyStatus))
@@ -250,16 +257,6 @@ export function searchCompanies(
   query: string,
   filters: SearchFilters = { state: "", status: "" },
 ): SearchResponse {
-  if (!query.trim()) {
-    return {
-      status: "empty",
-      query,
-      normalizedQuery: "",
-      results: [],
-      totalBeforeFilters: 0,
-    };
-  }
-
   if (query.length > MAX_QUERY_LENGTH) {
     return {
       status: "too-long",
@@ -267,6 +264,40 @@ export function searchCompanies(
       normalizedQuery: "",
       results: [],
       totalBeforeFilters: 0,
+    };
+  }
+
+  if (!query.trim()) {
+    const hasFilters = Boolean(filters.state || filters.status);
+    if (!hasFilters) {
+      return {
+        status: "empty",
+        query,
+        normalizedQuery: "",
+        results: [],
+        totalBeforeFilters: 0,
+      };
+    }
+
+    const filteredResults = index.records
+      .filter((company) => matchesFilters(company.record, filters))
+      .sort((left, right) =>
+        left.record.companyNumber.localeCompare(right.record.companyNumber),
+      )
+      .map<SearchResult>((company) => ({
+        company: company.record,
+        tier: 100,
+        score: 0,
+        evidence: [],
+        approximate: false,
+      }));
+
+    return {
+      status: filteredResults.length > 0 ? "results" : "no-results",
+      query,
+      normalizedQuery: "",
+      results: filteredResults,
+      totalBeforeFilters: index.records.length,
     };
   }
 

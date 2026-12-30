@@ -147,6 +147,28 @@ describe("CSV-backed search verification matrix", () => {
     expect(cleared.results).toHaveLength(6);
   });
 
+  it("supports filter-only searches without a company query", () => {
+    const filtered = searchCompanies(index, "", {
+      state: "Uttar Pradesh",
+      status: "Active",
+    });
+    const cleared = searchCompanies(index, "", { state: "", status: "" });
+
+    expect(filtered.status).toBe("results");
+    expect(filtered.results.length).toBeGreaterThan(0);
+    expect(
+      filtered.results.every(
+        (result) =>
+          result.company.state === "Uttar Pradesh" &&
+          result.company.status === "Active" &&
+          result.evidence.length === 0,
+      ),
+    ).toBe(true);
+    expect(filtered.totalBeforeFilters).toBe(records.length);
+    expect(cleared.status).toBe("empty");
+    expect(cleared.results).toEqual([]);
+  });
+
   it("handles empty, whitespace, single-character, invalid, random and long inputs safely", () => {
     expect(searchCompanies(index, "").status).toBe("empty");
     expect(searchCompanies(index, "   ").status).toBe("empty");

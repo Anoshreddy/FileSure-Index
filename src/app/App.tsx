@@ -4,6 +4,7 @@ import { CompanyResultRow } from "../components/CompanyResultRow";
 import { ComparisonBar } from "../components/ComparisonBar";
 import { ComparisonPanel } from "../components/ComparisonPanel";
 import { FilterRail } from "../components/FilterRail";
+import { HomeFilters } from "../components/HomeFilters";
 import { LookupEmptyState } from "../components/LookupEmptyState";
 import { SearchDock } from "../components/SearchDock";
 import { SearchExamples } from "../components/SearchExamples";
@@ -115,7 +116,8 @@ export default function App() {
     results: [],
     totalBeforeFilters: 0,
   };
-  const isSearchActive = query.trim().length > 0;
+  const hasActiveFilters = Boolean(filters.state || filters.status);
+  const isSearchActive = query.trim().length > 0 || hasActiveFilters;
 
   return (
     <div
@@ -141,11 +143,13 @@ export default function App() {
               onSubmit={() => undefined}
               onClear={clearLookup}
             />
+            <HomeFilters
+              filters={filters}
+              states={states}
+              onChange={setFilters}
+              onClear={() => setFilters(EMPTY_FILTERS)}
+            />
             <SearchExamples onExample={setQuery} />
-            <p className="initial-search__note">
-              Demo registry · {dataset.records.length || 600} fictional
-              companies
-            </p>
           </section>
         ) : (
           <>
@@ -182,7 +186,6 @@ export default function App() {
               <FilterRail
                 filters={filters}
                 states={states}
-                recordCount={dataset.records.length}
                 isOpen={filtersOpen}
                 onChange={setFilters}
                 onClear={() => setFilters(EMPTY_FILTERS)}
@@ -205,7 +208,7 @@ export default function App() {
                           : "No records found"}
                     </h2>
                   </div>
-                  {activeResponse.status === "results" && (
+                  {activeResponse.status === "results" && query.trim() && (
                     <span className="results-header__query">for “{query}”</span>
                   )}
                 </header>
@@ -216,7 +219,6 @@ export default function App() {
                     query={dataset.message}
                     onExample={setQuery}
                     onReset={clearLookup}
-                    recordCount={0}
                   />
                 ) : activeResponse.status === "results" ? (
                   <div className="registry-list">
@@ -255,7 +257,6 @@ export default function App() {
                     query={query}
                     onExample={setQuery}
                     onReset={clearLookup}
-                    recordCount={dataset.records.length}
                   />
                 )}
               </section>
