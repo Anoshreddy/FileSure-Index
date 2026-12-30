@@ -150,7 +150,6 @@ export default function App() {
               onClear={() => setFilters(EMPTY_FILTERS)}
             />
             <SearchExamples onExample={setQuery} />
-            <p className="initial-search__disclosure">Fictional company data</p>
           </section>
         ) : (
           <>
