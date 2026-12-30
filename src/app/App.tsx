@@ -121,7 +121,7 @@ export default function App() {
     <div
       className={`app-shell${selectedCompanies.length ? " app-shell--with-comparison" : ""}`}
     >
-      <BrandHeader recordCount={dataset.records.length} isReady={isReady} />
+      <BrandHeader />
 
       <main
         className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}

@@ -1,9 +1,4 @@
-interface BrandHeaderProps {
-  recordCount: number;
-  isReady: boolean;
-}
-
-export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
+export function BrandHeader() {
   return (
     <header className="brand-header">
       <div className="brand-header__top">
@@ -12,12 +7,6 @@ export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
           <span className="brand-lockup__slash">/</span>
           <span className="brand-lockup__section">index</span>
         </a>
-
-        <div className="dataset-mark">
-          <span className="dataset-mark__label">
-            Demo registry · {isReady ? `${recordCount} companies` : "loading"}
-          </span>
-        </div>
       </div>
     </header>
   );

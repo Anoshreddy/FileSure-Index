@@ -121,19 +121,6 @@ a {
   text-transform: uppercase;
 }
 
-.dataset-mark {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  font-size: 11px;
-}
-
-.dataset-mark__label {
-  color: #9caf9f;
-  letter-spacing: 0.04em;
-}
-
 .directory-shell {
   padding: 44px 0 80px;
 }
@@ -1264,20 +1251,6 @@ a {
     font-size: 10px;
   }
 
-  .dataset-mark {
-    gap: 0;
-  }
-
-  .dataset-mark__label {
-    display: block;
-    max-width: 145px;
-    overflow: hidden;
-    font-size: 9px;
-    letter-spacing: 0.02em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .lookup-intro__copy h1 {
     max-width: 360px;
     font-size: 2.1rem;
@@ -1700,20 +1673,6 @@ a {
     font-size: 10px;
   }
 
-  .dataset-mark {
-    gap: 0;
-  }
-
-  .dataset-mark__label {
-    display: block;
-    max-width: 145px;
-    overflow: hidden;
-    font-size: 9px;
-    letter-spacing: 0.02em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .directory-shell--initial {
     min-height: calc(100svh - 58px - 48px);
     padding: 28px 0 42px;
@@ -1800,8 +1759,4 @@ a {
     font-size: 2.15rem;
   }
 
-  .dataset-mark__label {
-    max-width: 128px;
-    font-size: 8px;
-  }
 }
