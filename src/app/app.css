@@ -1599,6 +1599,13 @@ a {
   text-transform: uppercase;
 }
 
+.initial-search__disclosure {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
 .directory-shell--active {
   padding-top: 24px;
 }
@@ -1753,6 +1760,11 @@ a {
 
   .search-examples button:last-child {
     border-bottom: 0;
+  }
+
+  .initial-search__disclosure {
+    margin-top: 12px;
+    font-size: 10px;
   }
 
   .directory-shell--active .search-dock__field {

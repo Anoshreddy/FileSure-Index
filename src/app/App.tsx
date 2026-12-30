@@ -150,6 +150,7 @@ export default function App() {
               onClear={() => setFilters(EMPTY_FILTERS)}
             />
             <SearchExamples onExample={setQuery} />
+            <p className="initial-search__disclosure">Fictional company data</p>
           </section>
         ) : (
           <>
@@ -284,7 +285,6 @@ export default function App() {
 
       <footer className="site-footer">
         <span>FileSure / index</span>
-        <span>Demo dataset · search results are informational</span>
       </footer>
     </div>
   );
