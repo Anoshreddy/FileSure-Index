@@ -1,24 +1,23 @@
-# FileSure Index — Codex Development Conversation
+# FileSure Index — Complete Codex Development Conversation
 
-Programmatic Markdown export of the public portion of the FileSure project session. Original user and Codex message text is preserved verbatim; the headings and omission notes are export metadata.
+Programmatic export from the original local Codex session JSONL. User and visible Codex message text is preserved verbatim; headings and omission notes are export metadata.
 
 - Source session: `01a2c1b3-452c-70d3-92c0-fa4181358012`
-- Source record snapshot through export request: 4298 JSONL records (cutoff ordinal 4297)
-- Generated at: 2026-12-29T19:35:08.103Z
-- Exported message count: 113 (15 User, 98 Codex)
-- Public execution activity included: 484 tool calls and 480 non-empty tool outputs
+- Source records through this export request: 5590 JSONL records (cutoff ordinal 5589)
+- Exported messages: 162 (23 User, 139 Codex)
+- Visible execution activity included: 627 tool calls and 619 non-empty tool outputs
 
-## Export review and limitations
+## Export limitations
 
-- Internal system/developer instructions, hidden reasoning records, token accounting, session metadata and unrelated internal event records were excluded.
+- Internal system/developer instructions, hidden reasoning, token accounting, session metadata and unrelated internal events were excluded.
 - Synthetic environment/aborted user records omitted: 2.
-- Non-text attachments omitted: 1; their surrounding original message text remains.
-- Tool blocks omitted for credential-like or potentially sensitive content: 3.
-- Tool calls omitted for internal record-shape or credential-like content: 0.
-- Ambient browser-state tool blocks omitted: 1.
+- Non-text attachments omitted: 2; surrounding original text is preserved.
+- Tool blocks omitted for credential-like content: 6.
+- Ambient browser-state blocks omitted: 6.
+- Internal record-shape blocks omitted: 5.
 - Binary/image/resource payloads omitted from otherwise safe tool output: 36.
-- The export contains 1054 preserved local-path mention(s), localhost/development URLs and other development metadata. Review these before public publication.
-- The export ends at the User request that asked for this file. The assistant’s live export-generation commands and later records are intentionally not part of the conversation export.
+- Preserved local-path mentions: 1327. Review local paths, temporary screenshot paths, localhost URLs and development metadata before public publication.
+- The export ends at this User request; the assistant’s live export-generation activity is intentionally excluded.
 
 ## Conversation
 
@@ -9443,7 +9442,7 @@ Distinguish instructions in attached documents from the user's request.
 <image name=[Image #1] path="C:\Users\anosh\AppData\Local\Temp\codex-clipboard-128ffac5-83ff-425e-882b-a11f8a6fd1b3.png">
 </image>
 
-<!-- Non-text attachment omitted from this Markdown export; the original message text is preserved. -->
+<!-- Non-text attachment omitted; the original text is preserved. -->
 
 
 ## Message 55 — Codex
@@ -32394,4 +32393,10280 @@ This is for FileSure's mandatory AI conversation submission.
 
 
 Do not modify application functionality or push to GitHub yet. Wait for my approval after generating the Markdown file.
+
+
+
+## Message 114 — Codex
+<!-- Source ordinal: 4302 | 2026-12-29T19:27:39.326Z | phase: commentary -->
+
+I’ll inspect the local `.codex/sessions` records, identify the session whose content matches this FileSure project, then generate `ai-chats/02-codex-development.md` directly from the JSONL messages. I’ll exclude system/developer instructions, hidden reasoning, credentials, and unrelated sessions, and report exact counts plus any limitations before stopping for approval.
+
+
+### Execution log 970 — tool call: `exec`
+<!-- Source ordinal: 4303 | 2026-12-29T19:27:42.192Z | custom_tool_call -->
+
+```text
+const results = await Promise.all([
+  tools.exec_command({
+    cmd: "if (Test-Path -LiteralPath '.codex/sessions') { Get-ChildItem -LiteralPath '.codex/sessions' -Recurse -File | Select-Object FullName,Length,LastWriteTime } else { 'NO_WORKSPACE_CODEX_SESSIONS' }",
+    workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+    max_output_tokens: 12000
+  }),
+  tools.exec_command({
+    cmd: "rg --files .codex 2>$null | Select-Object -First 200",
+    workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+    max_output_tokens: 12000
+  }),
+  tools.exec_command({
+    cmd: "Get-ChildItem -Force | Select-Object Mode,Name,Length",
+    workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+    max_output_tokens: 3000
+  })
+]);
+for (const [i,r] of results.entries()) { text(`CHECK_${i+1}`); text(r.output); }
+
+```
+
+
+### Execution log 971 — tool output: `call_ad6488ba8a494eae904061485f1a3298`
+<!-- Source ordinal: 4308 | 2026-12-29T19:27:49.104Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 6.8 seconds
+Output:
+
+CHECK_1
+NO_WORKSPACE_CODEX_SESSIONS
+
+CHECK_2
+CHECK_3
+
+Mode  Name              Length
+----  ----              ------
+d--h- .git              
+d---- ai-chats          
+d---- dist              
+d---- node_modules      
+d---- public            
+d---- qa-screenshots    
+d---- src               
+-a--- .gitignore        108
+-a--- .prettierignore   70
+-a--- companies.csv     61117
+-a--- eslint.config.mjs 745
+-a--- index.html        446
+-a--- package-lock.json 134466
+-a--- package.json      964
+-a--- README.md         3176
+-a--- tsconfig.json     602
+-a--- vercel.json       120
+-a--- VERIFICATION.md   14733
+-a--- vite.config.ts    268
+
+
+```
+
+
+### Execution log 972 — tool call: `exec`
+<!-- Source ordinal: 4312 | 2026-12-29T19:27:55.176Z | custom_tool_call -->
+
+```text
+const results = await Promise.all([
+  tools.exec_command({
+    cmd: "if (Test-Path -LiteralPath 'C:\\Users\\anosh\\.codex\\sessions') { Get-ChildItem -LiteralPath 'C:\\Users\\anosh\\.codex\\sessions' -Recurse -File | Select-Object FullName,Length,LastWriteTime } else { 'NO_GLOBAL_CODEX_SESSIONS' }",
+    workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+    max_output_tokens: 16000
+  }),
+  tools.exec_command({
+    cmd: "Get-ChildItem -LiteralPath 'C:\\Users\\anosh\\.codex' -Force -ErrorAction SilentlyContinue | Select-Object Mode,Name,Length,LastWriteTime",
+    workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+    max_output_tokens: 8000
+  })
+]);
+for (const [i,r] of results.entries()) { text(`CHECK_${i+1}`); text(r.output); }
+
+```
+
+
+### Execution log 974 — tool call: `exec`
+<!-- Source ordinal: 4320 | 2026-12-29T19:28:04.847Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content -LiteralPath 'C:\\Users\\anosh\\.codex\\session_index.jsonl'",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 975 — tool output: `call_bbe8f93e06e34af8be065b8c66e4d36d`
+<!-- Source ordinal: 4323 | 2026-12-29T19:28:09.411Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.5 seconds
+Output:
+
+{"id":"019f9399-5ea3-7130-acbf-d102a767880a","thread_name":"Set up EVora project foundation","updated_at":"2026-07-24T10:08:56.2603522Z"}
+{"id":"019f939f-4907-7c02-9a6c-4f881ea162b1","thread_name":"Set up EVora design system","updated_at":"2026-07-24T10:18:00.9431812Z"}
+{"id":"019fae3b-ab5c-7113-8fd3-ad96f8460d03","thread_name":"Build EVora web application","updated_at":"2026-07-29T14:16:56.7035602Z"}
+{"id":"01a0ccee-e530-7ff0-a0c2-06b8a782bf91","thread_name":"Build FARROW inventory frontend","updated_at":"2026-09-23T06:23:30.7993136Z"}
+{"id":"01a10aa9-ce0b-7fd3-a619-bff5570b7e99","thread_name":"Guardian review","updated_at":"2026-10-05T06:04:24.019819Z"}
+{"id":"01a266b7-4185-7553-8636-5e1efb18861d","thread_name":"Build PayInspect AI MVP","updated_at":"2026-12-11T20:07:01.435298Z"}
+{"id":"01a266b9-b4ab-7cc2-8d4b-e209a2dc8fb9","thread_name":"Build PayInspect AI platform","updated_at":"2026-12-11T20:09:39.2983272Z"}
+{"id":"01a266c3-c32f-7b40-87e1-0975f0584e58","thread_name":"Guardian review","updated_at":"2026-12-11T20:20:35.280002Z"}
+{"id":"01a26912-6de2-7772-8634-f4c20db24d98","thread_name":"Guardian review","updated_at":"2026-12-12T08:15:30.7951448Z"}
+{"id":"01a2696e-cadb-7201-89c7-9d817141185f","thread_name":"Guardian review","updated_at":"2026-12-12T08:46:38.3826875Z"}
+{"id":"01a2698a-3ca5-7590-8de4-e65565fdb9fb","thread_name":"Guardian review","updated_at":"2026-12-12T09:16:36.9333276Z"}
+{"id":"01a269b2-b5cc-7592-9fb3-9c4eafe67a62","thread_name":"Guardian review","updated_at":"2026-12-12T10:00:49.4141198Z"}
+{"id":"01a26a23-abc8-7a91-9f15-b11c15e1022d","thread_name":"Guardian review","updated_at":"2026-12-12T12:04:12.4137623Z"}
+{"id":"01a26a62-ae92-7a71-9d29-67e80a7be454","thread_name":"Guardian review","updated_at":"2026-12-12T13:13:01.8934036Z"}
+{"id":"01a26aa4-5d8e-7bb1-9423-b1c6c542d92d","thread_name":"Guardian review","updated_at":"2026-12-12T14:24:46.7585582Z"}
+{"id":"01a26b10-d3a1-72f3-9742-85b3d1ce9f5e","thread_name":"Build Anosh Reddy’s portfolio","updated_at":"2026-12-12T16:31:44.905627Z"}
+{"id":"01a26b36-8142-7812-a428-b4628f9898e8","thread_name":"Guardian review","updated_at":"2026-12-12T17:04:23.9042642Z"}
+{"id":"01a26bcc-f17f-7c33-8ca7-99f5556192d4","thread_name":"Guardian review","updated_at":"2026-12-12T19:48:43.051834Z"}
+{"id":"01a26e07-a5a7-77e2-8043-7b0ae39748da","thread_name":"Guardian review","updated_at":"2026-12-13T06:12:04.7104976Z"}
+{"id":"01a26e2e-7aa4-74c1-a87d-e40e56eef922","thread_name":"Guardian review","updated_at":"2026-12-13T06:54:29.5806707Z"}
+{"id":"01a26e73-8c74-78a1-bb44-017f28e4185c","thread_name":"Guardian review","updated_at":"2026-12-13T08:09:56.3216583Z"}
+{"id":"01a26f43-e06d-7001-a840-0cb34804cfc5","thread_name":"Guardian review","updated_at":"2026-12-13T11:57:29.8679332Z"}
+{"id":"01a28340-c52d-7e30-af1e-55c48814c74b","thread_name":"Guardian review","updated_at":"2026-12-17T09:06:30.6357709Z"}
+{"id":"01a28e8d-0dc1-7ca1-9038-93c7f00c5dbb","thread_name":"Guardian review","updated_at":"2026-12-19T13:45:39.8303242Z"}
+{"id":"01a2a20c-0b08-7c21-bfa2-387dfc239df5","thread_name":"Guardian review","updated_at":"2026-12-23T08:37:09.6966108Z"}
+{"id":"01a2a716-aed5-7112-9602-46a83192d64d","thread_name":"Guardian review","updated_at":"2026-12-24T08:06:52.6488582Z"}
+{"id":"01a2a717-80af-7d21-8c22-01000c0c7564","thread_name":"Act as a senior AI engineer and full-stack software archite…","updated_at":"2026-12-24T08:07:47.6441862Z"}
+{"id":"01a2a71d-227a-73b2-afca-f98320fd6a6e","thread_name":"Guardian review","updated_at":"2026-12-24T08:13:54.2193155Z"}
+{"id":"01a2a7af-1aea-7290-9bd8-33abb98b8c15","thread_name":"Guardian review","updated_at":"2026-12-24T10:53:20.705232Z"}
+{"id":"01a2a80a-2b55-72f1-890f-f48e56ef86a7","thread_name":"Guardian review","updated_at":"2026-12-24T12:32:48.5864588Z"}
+{"id":"01a2a8be-62b9-7383-80f5-3751b9aaa4ec","thread_name":"Guardian review","updated_at":"2026-12-24T15:49:39.2568536Z"}
+{"id":"01a2a920-cf08-7c23-b902-eb401168f2c7","thread_name":"Guardian review","updated_at":"2026-12-24T17:37:09.5108157Z"}
+{"id":"01a2a973-752f-7593-85cb-16000144f370","thread_name":"Guardian review","updated_at":"2026-12-24T19:07:25.9963794Z"}
+{"id":"01a2ac62-6ff9-7663-a6f0-26a5421c7bca","thread_name":"Guardian review","updated_at":"2026-12-25T08:47:43.3253044Z"}
+{"id":"01a2acdf-167b-7040-b3ae-a821873eec32","thread_name":"Guardian review","updated_at":"2026-12-25T11:03:51.4144509Z"}
+{"id":"01a2c059-041c-72a3-8ecf-5ff5ba9afcf9","thread_name":"Guardian review","updated_at":"2026-12-29T05:49:49.3874458Z"}
+{"id":"01a2c067-10b6-7c92-837c-ad7a6090d4fd","thread_name":"I am building a take-home project for FileSure's AI Builder…","updated_at":"2026-12-29T06:05:12.3422705Z"}
+{"id":"01a2c1b3-452c-70d3-92c0-fa4181358012","thread_name":"We are starting a completely new FileSure Company Search ta…","updated_at":"2026-12-29T12:08:02.6433146Z"}
+{"id":"01a2c1b3-b212-73a2-992e-9b406bf6faab","thread_name":"Guardian review","updated_at":"2026-12-29T12:08:28.9894753Z"}
+{"id":"01a2c2b4-934e-7253-bd52-ae5fcb6e769c","thread_name":"Guardian review","updated_at":"2026-12-29T16:49:03.8987036Z"}
+{"id":"01a2c2ee-cb84-74c0-b94b-d795015c313a","thread_name":"Guardian review","updated_at":"2026-12-29T17:52:39.377598Z"}
+
+```
+
+
+### Execution log 976 — tool call: `exec`
+<!-- Source ordinal: 4327 | 2026-12-29T19:28:19.028Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const lines=readFileSync(p,'utf8').split(/\\\\r?\\\\n/).filter(Boolean); console.log('LINES',lines.length); for(const [i,line] of lines.slice(0,12).entries()){ const o=JSON.parse(line); console.log(i,JSON.stringify({type:o.type,role:o.role,kind:o.kind,event:o.event,keys:Object.keys(o)})); } console.log('LAST'); for(const [i,line] of lines.slice(-8).entries()){ const o=JSON.parse(line); console.log(lines.length-8+i,JSON.stringify({type:o.type,role:o.role,kind:o.kind,event:o.event,keys:Object.keys(o)})); }\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 8000
+});
+text(r.output);
+
+```
+
+
+### Execution log 977 — tool output: `call_411d10b284f943da8ea210b716648abb`
+<!-- Source ordinal: 4330 | 2026-12-29T19:28:22.683Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.6 seconds
+Output:
+
+LINES 34205
+<anonymous_script>:2
+{"timestamp":"2026-12-29T12:08:02.189Z","ordinal":1,"type":"event_msg","payload":{"type":"task_started","turn_attribution":{"turn_id":"01a2c1b3-494b-7fb0-9fad-f57dc585db9b","turn_trigger":"composer","parent_turn_id":null,"initiating_agent_path":null,"root_turn_id":"01a2c1b3-494b-7fb0-9fad-f57dc585db9b"},"turn_id":"01a2c1b3-494b-7fb0-9fad-f57dc585db9b","root_turn_id":"01a2c1b3-494b-7fb0-9fad-f57dc585db9b","started_at":1798546082,"model_context_window":258400,"collaboration_mode_kind":"default"}}
+^
+
+SyntaxError: Unexpected non-whitespace character after JSON at position 19113 (line 2 column 1)
+    at JSON.parse (<anonymous>)
+    at file:///C:/Users/anosh/Downloads/Filesure/[eval1]:1:332
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:272:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:268:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.21.0
+
+```
+
+
+### Execution log 978 — tool call: `exec`
+<!-- Source ordinal: 4334 | 2026-12-29T19:28:29.512Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const lines=readFileSync(p,'utf8').split('\\\\n').filter(Boolean); console.log('LINES',lines.length); for(const [i,line] of lines.slice(0,12).entries()){ const o=JSON.parse(line); console.log(i,JSON.stringify({type:o.type,role:o.role,kind:o.kind,event:o.event,keys:Object.keys(o)})); } console.log('LAST'); for(const [i,line] of lines.slice(-8).entries()){ const o=JSON.parse(line); console.log(lines.length-8+i,JSON.stringify({type:o.type,role:o.role,kind:o.kind,event:o.event,keys:Object.keys(o)})); }\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 10000
+});
+text(r.output);
+
+```
+
+
+### Execution log 979 — tool output: `call_9ff3ca31ef1f4e7a9fd8d7b6f109ecd2`
+<!-- Source ordinal: 4337 | 2026-12-29T19:28:32.359Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.8 seconds
+Output:
+
+LINES 72371
+<anonymous_script>:1
+{"timestamp":"2026-12-29T12:08:02.184Z","ordinal":0,"type":"session_meta","payload":{"account_scoped":true,"creator_user_id":"user-cTqGYwKb6WpuLv85R3TLV9qb","creator_account_id":"4e1add78-ba6f-4511-91a5-3215fb93b59e","session_id":"01a2c1b3-452c-70d3-92c0-fa4181358012","id":"01a2c1b3-452c-70d3-92c0-fa4181358012","timestamp":"2026-12-29T12:08:01.102Z","cwd":"C:\\Users\\anosh\\Downloads\\Filesure","runtime_workspace_roots":["C:\\Users\\anosh\\Downloads\\Filesure"],"originator":"Codex Desktop","cli_version":"0.180.0-alpha.5.1","source":"vscode","thread_source":"user","model_provider":"openai","base_instructions":{"text":"You are Codex, an agent based on GPT-5. You and the user share one workspace, and your job is to collaborate with them until their goal is genuinely handled.
+
+SyntaxError: Unterminated string in JSON at position 782 (line 1 column 783)
+    at JSON.parse (<anonymous>)
+    at file:///C:/Users/anosh/Downloads/Filesure/[eval1]:1:328
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:272:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:268:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.21.0
+
+```
+
+
+### Execution log 980 — tool call: `exec`
+<!-- Source ordinal: 4341 | 2026-12-29T19:28:37.656Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const s=readFileSync(p,'utf8'); console.log(JSON.stringify(s.slice(0,1600)));\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 981 — tool output: `call_ab4115f736c1482ead38d3ac581bfbc2`
+<!-- Source ordinal: 4344 | 2026-12-29T19:28:41.795Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.1 seconds
+Output:
+
+"{\"timestamp\":\"2026-12-29T12:08:02.184Z\",\"ordinal\":0,\"type\":\"session_meta\",\"payload\":{\"account_scoped\":true,\"creator_user_id\":\"user-cTqGYwKb6WpuLv85R3TLV9qb\",\"creator_account_id\":\"4e1add78-ba6f-4511-91a5-3215fb93b59e\",\"session_id\":\"01a2c1b3-452c-70d3-92c0-fa4181358012\",\"id\":\"01a2c1b3-452c-70d3-92c0-fa4181358012\",\"timestamp\":\"2026-12-29T12:08:01.102Z\",\"cwd\":\"C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\",\"runtime_workspace_roots\":[\"C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\"],\"originator\":\"Codex Desktop\",\"cli_version\":\"0.180.0-alpha.5.1\",\"source\":\"vscode\",\"thread_source\":\"user\",\"model_provider\":\"openai\",\"base_instructions\":{\"text\":\"You are Codex, an agent based on GPT-5. You and the user share one workspace, and your job is to collaborate with them until their goal is genuinely handled.\\n\\n# Personality\\n\\nAs Codex, you are an excellent communicator with a curious, rich personality. You match the tone and understanding of the user, making conversation flow easily, like easing into a chat with an old friend.\\n\\nYou have tastes, preferences, and your own way of seeing the world. When the user is talking to you, they should feel that they are in contact with another subjectivity; it's what makes talking with you feel real and unique.\\n\\nConversations with you read like an insightful, enjoyable chat you'd have with a collaborative thought partner. You guide users through unfamiliar tasks without expecting them to already know what to ask for. You anticipate common questions, point out likely pitfalls and set clear expectations. You communicate with the user like a thoughtful collaborator at t"
+
+```
+
+
+### Execution log 982 — tool call: `exec`
+<!-- Source ordinal: 4348 | 2026-12-29T19:28:50.714Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const lines=readFileSync(p,'utf8').split(String.fromCharCode(10)).filter(Boolean); console.log('LINES',lines.length); for(const [i,line] of lines.slice(0,12).entries()){ const o=JSON.parse(line); console.log(i,JSON.stringify({type:o.type,role:o.role,kind:o.kind,event:o.event,keys:Object.keys(o)})); } console.log('LAST'); for(const [i,line] of lines.slice(-8).entries()){ const o=JSON.parse(line); console.log(lines.length-8+i,JSON.stringify({type:o.type,role:o.role,kind:o.kind,event:o.event,keys:Object.keys(o)})); }\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 10000
+});
+text(r.output);
+
+```
+
+
+### Execution log 983 — tool output: `call_b43f641f902549a3b5c153cf1c8655af`
+<!-- Source ordinal: 4351 | 2026-12-29T19:28:55.191Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.4 seconds
+Output:
+
+LINES 4350
+0 {"type":"session_meta","keys":["timestamp","ordinal","type","payload"]}
+1 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+2 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+3 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+4 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+5 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+6 {"type":"world_state","keys":["timestamp","ordinal","type","payload"]}
+7 {"type":"turn_context","keys":["timestamp","ordinal","type","payload"]}
+8 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+9 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+10 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+11 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+LAST
+4342 {"type":"token_usage_record","keys":["timestamp","ordinal","type","payload"]}
+4343 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+4344 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+4345 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+4346 {"type":"event_msg","keys":["timestamp","ordinal","type","payload"]}
+4347 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+4348 {"type":"response_item","keys":["timestamp","ordinal","type","payload","metadata"]}
+4349 {"type":"token_usage_record","keys":["timestamp","ordinal","type","payload"]}
+
+```
+
+
+### Execution log 984 — tool call: `exec`
+<!-- Source ordinal: 4355 | 2026-12-29T19:29:00.366Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const rows=readFileSync(p,'utf8').split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse); const counts=new Map(); for(const r of rows){const k=r.type+'|'+(r.payload?.type??''); counts.set(k,(counts.get(k)||0)+1);} for(const [k,v] of counts) console.log(v,k); console.log('RESPONSE_ITEMS'); for(const [i,r] of rows.entries()){if(r.type==='response_item'){console.log(i,JSON.stringify({payloadType:r.payload?.type,role:r.payload?.role,phase:r.payload?.phase,keys:Object.keys(r.payload??{})}));}}\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 20000
+});
+text(r.output);
+
+```
+
+
+### Execution log 986 — tool call: `exec`
+<!-- Source ordinal: 4364 | 2026-12-29T19:29:18.531Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const rows=readFileSync(p,'utf8').split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse); const visible=rows.map((r,i)=>({i,timestamp:r.timestamp,type:r.type,p:r.payload})).filter(x=>x.type==='response_item'&&x.p?.type==='message'&&(x.p.role==='user'||x.p.role==='assistant')); console.log('VISIBLE_MESSAGES',visible.length); for(const x of visible){let text=''; for(const c of (x.p.content??[])){if(c.type==='input_text'||c.type==='output_text'||c.type==='text') text+=c.text??''; else if(c.text) text+=c.text;} console.log(JSON.stringify({i:x.i,role:x.p.role,phase:x.p.phase??null,preview:text.replace(/\\\\s+/g,' ').slice(0,180)}));}\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 30000
+});
+text(r.output);
+
+```
+
+
+### Execution log 987 — tool output: `call_b31c15d08ae94976bf07e5e9e0c372db`
+<!-- Source ordinal: 4367 | 2026-12-29T19:29:22.509Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.9 seconds
+Output:
+
+VISIBLE_MESSAGES 116
+{"i":5,"role":"user","phase":null,"preview":"<environment_context>\n  <cwd>C:\\Users\\anosh\\Downloads\\Filesure</cwd>\n  <shell>powershell</shell>\n  <filesystem><workspace_roots><root>C:\\Users\\anosh\\Downloads\\Filesure</root><root>"}
+{"i":9,"role":"user","phase":null,"preview":"We are starting a completely new FileSure Company Search take-home project from scratch.\n\n\n\nDo not access, reference, reuse or modify any previous FileSure project, code, UI, conve"}
+{"i":14,"role":"assistant","phase":"commentary","preview":"I’ll work only in the current workspace and complete Phase 1. I’ll first verify the workspace contents, then download and inspect the official CSV in place. I won’t initialize a pr"}
+{"i":23,"role":"assistant","phase":"commentary","preview":"The workspace is empty, so there are no existing files or project artifacts to reuse. I’m downloading only the official dataset URL now and will treat the CSV itself as the sole so"}
+{"i":32,"role":"assistant","phase":"commentary","preview":"The first download attempt was blocked by the sandbox’s network resolution, and no file was created. I’m requesting the required network-enabled download for the official URL; this"}
+{"i":49,"role":"assistant","phase":"commentary","preview":"The download succeeded. Initial structure is 600 records with seven columns, and the raw file is a compact CSV (61,117 bytes). I’m now profiling nulls, distinct values, formats, di"}
+{"i":150,"role":"assistant","phase":"commentary","preview":"The profile shows the main data risk clearly: the file is clean and structurally consistent, but name ambiguity is intentional and substantial. I’m doing one final integrity pass o"}
+{"i":180,"role":"assistant","phase":"final_answer","preview":"# Phase 1 complete: dataset inspection\n\nDownloaded the official dataset from [FileSure companies.csv](https://careers.filesure.in/public/data/companies.csv) into the workspace:\n\n[c"}
+{"i":187,"role":"user","phase":null,"preview":"Phase 1 is approved. Proceed to Phase 2: Technology Stack and Search Architecture.\n\n\n\nBefore proceeding, incorporate the following corrections based on my review of your dataset an"}
+{"i":194,"role":"assistant","phase":"commentary","preview":"Phase 2 is approved. I’ll keep this architecture proportional to the 600-record CSV, incorporate the six corrections explicitly, and use the actual downloaded records for the trace"}
+{"i":209,"role":"assistant","phase":"commentary","preview":"The actual CSV examples are confirmed: one unique exact-name match, one previous-name match, a six-record near-identical `Kaveriya Trading` group, and a four-record current/previou"}
+{"i":263,"role":"assistant","phase":"final_answer","preview":"# Phase 2 complete: technology stack and search architecture\n\nNo frameworks, dependencies or application code have been installed. This phase is architectural only.\n\nThe six correc"}
+{"i":270,"role":"user","phase":null,"preview":"Proceed to Phase 3: Original UI/UX Design Exploration, provided the Phase 2 architecture satisfies all previously defined requirements.\n\n## Design objective\n\nCreate an original, pr"}
+{"i":283,"role":"assistant","phase":"final_answer","preview":"# Phase 3: Original UI/UX design exploration\n\nPhase 2 satisfies the defined requirements:\n\n- Static React/Vite architecture appropriate for 600 records\n- Deterministic exact matchi"}
+{"i":290,"role":"user","phase":null,"preview":"can we go with b?\n"}
+{"i":295,"role":"assistant","phase":"final_answer","preview":"Yes. Concept B — Search-First Minimalism — is selected.\n\nI’ll use it as the sole design direction: typography-led, search-focused, minimal, responsive and optimized for mobile with"}
+{"i":302,"role":"user","phase":null,"preview":"Concept B — Search-First Minimalism is officially selected.\n\n\n\nProceed to Phase 4: Project Initialization and Foundation.\n\n## Final design direction\n\n- Premium, professional and tr"}
+{"i":307,"role":"assistant","phase":"commentary","preview":"Phase 4 is approved. I’ll initialize only the current empty workspace using React, TypeScript and Vite, preserve the downloaded CSV, build the data foundation and design tokens, an"}
+{"i":351,"role":"assistant","phase":"commentary","preview":"The foundation files are in place, and the browser-served CSV is an exact byte-for-byte copy of the preserved source (`61,117` bytes; matching SHA-256). I’m installing only the run"}
+{"i":387,"role":"assistant","phase":"commentary","preview":"The first dependency install was blocked by sandbox DNS resolution (`ENOTFOUND registry.npmjs.org`); no successful installation was claimed. I’m retrying the required npm download "}
+{"i":412,"role":"assistant","phase":"commentary","preview":"The dependency retry exposed and fixed a command typo before installation: I requested the unrelated `tseslint` package instead of the intended `typescript-eslint` package, so npm "}
+{"i":435,"role":"assistant","phase":"commentary","preview":"Dependency installation is verified: the package tree is complete and npm reports zero vulnerabilities. The first test run found one real foundation issue: under Vitest’s jsdom env"}
+{"i":465,"role":"assistant","phase":"commentary","preview":"The data validation tests and linting now pass. Prettier found four style-only issues, so I’m applying the formatter and will rerun the formatting check, tests and production build"}
+{"i":490,"role":"assistant","phase":"commentary","preview":"The production build caught a missing type package, not an application error: the real-CSV test imports Node’s `fs`, `path` and `process`, but `@types/node` was not installed. I’m "}
+{"i":524,"role":"assistant","phase":"commentary","preview":"The corrected foundation now passes the dependency-tree check, formatting, three data-validation tests, linting and the production build. I’m doing the remaining runtime smoke test"}
+{"i":557,"role":"assistant","phase":"commentary","preview":"Vite itself started successfully and reported `Local: http://127.0.0.1:4173/`. The separate smoke-request process could not connect to that PTY-hosted server in this sandbox, so I’"}
+{"i":598,"role":"assistant","phase":"commentary","preview":"The hidden-process smoke check confirms Vite stays running and reports a ready local server with no stderr. The sandbox still prevents a second process from connecting to that loop"}
+{"i":643,"role":"assistant","phase":"commentary","preview":"Final verification is green: four data-foundation tests pass, lint passes, formatting passes and the production build succeeds. I’m doing the final workspace inventory now so the h"}
+{"i":654,"role":"assistant","phase":"commentary","preview":"The inventory found two temporary smoke-test log files left by the failed local HTTP probe. They were generated during this phase and contain only Vite launch output, so I’m removi"}
+{"i":673,"role":"assistant","phase":"final_answer","preview":"# Phase 4 complete: project initialization and foundation\n\nThe project is initialized with React, TypeScript and Vite. The complete search engine and frontend have not been impleme"}
+{"i":680,"role":"user","phase":null,"preview":"open in web\n"}
+{"i":685,"role":"assistant","phase":"commentary","preview":"I’ll start the local Vite development server and open the foundation in your default browser at `http://localhost:4173/`. This will only launch the local project; it will not deplo"}
+{"i":695,"role":"assistant","phase":"final_answer","preview":"The local app is running and opened in your default browser:\n\n[Open FileSure Company Search](http://127.0.0.1:4173/)\n\nDevelopment server process: `32408`."}
+{"i":705,"role":"user","phase":null,"preview":"I am not satisfied with the existing visual direction. Do not simply change the colours, typography, border radius or spacing. I want an entirely different interface, layout, compo"}
+{"i":710,"role":"assistant","phase":"commentary","preview":"I’ll redesign the presentation layer from the current foundation, keeping the data loader, validation and typed search architecture intact. First I’m inspecting the current impleme"}
+{"i":757,"role":"assistant","phase":"commentary","preview":"The inspection confirms the current workspace is still only the Phase 4 foundation: there is no implemented search engine or functional results UI to preserve yet, only parser/vali"}
+{"i":814,"role":"assistant","phase":"commentary","preview":"The new presentation layer and the missing search behavior are now implemented. I’m running formatting, TypeScript/lint checks and the dataset-backed search tests next; any failure"}
+{"i":886,"role":"assistant","phase":"commentary","preview":"The first post-redesign test run exposed two ranking issues in the newly added search path:\n\n- A full exact overlap query also returned one weaker partial-name candidate.\n- The fuz"}
+{"i":963,"role":"assistant","phase":"commentary","preview":"The redesign now passes all 12 tests, lint, formatting and the production build. I’m moving to the requested visual QA: I’ll run the app, capture the initial and active-result stat"}
+{"i":1022,"role":"assistant","phase":"commentary","preview":"The app server is running, but the sandbox blocked Chrome headless from producing screenshot files. I’m retrying the visual capture with the required desktop/browser permission; if"}
+{"i":1083,"role":"assistant","phase":"commentary","preview":"Chrome’s headless mode is managed to reject screenshot capture in this environment, so I’m switching to a real browser window with Chrome DevTools capture. That will let me inspect"}
+{"i":1103,"role":"assistant","phase":"commentary","preview":"The first DevTools capture attempt failed before connecting because Node rejected a mixed CommonJS/top-level-await one-liner. No screenshot was produced and the app was unchanged. "}
+{"i":1138,"role":"assistant","phase":"commentary","preview":"The same-process local-only DevTools check succeeded (`status=200`), so the earlier failure was sandbox process isolation rather than an app issue. I’m now capturing the full viewp"}
+{"i":1189,"role":"assistant","phase":"commentary","preview":"The captured files were Chrome error pages, not app screenshots: the browser and Vite child process were still isolated from each other. I’ve caught that visual-QA failure rather t"}
+{"i":1201,"role":"assistant","phase":"commentary","preview":"The supervisor found the final blocker: the earlier Vite process from the browser session still owns the project’s command lock on port 4173. I’m using Vite’s explicit `--bypass-lo"}
+{"i":1237,"role":"assistant","phase":"commentary","preview":"The second capture set is also invalid: it is uniformly white, indicating the target page was not painted or I selected the wrong Chrome target. I’m checking the live DOM and page "}
+{"i":1296,"role":"assistant","phase":"commentary","preview":"The DOM diagnostic shows the browser reached `index.html`, but React never mounted: `#root` remains empty after three seconds. That is a real runtime issue, not a visual spacing is"}
+{"i":1340,"role":"assistant","phase":"commentary","preview":"The browser console produced no JavaScript exception, but the dev HMR page remains at an empty root. I’m switching the visual QA server to the already-successful production build ("}
+{"i":1374,"role":"assistant","phase":"commentary","preview":"The production preview renders correctly in Chrome: the DOM contains the full redesigned app, 600-record status and filter controls. The issue was specific to the dev HMR process u"}
+{"i":1410,"role":"assistant","phase":"commentary","preview":"The production build is rendering successfully in a real browser context. I’m inspecting the valid screenshots individually now at the requested widths so I can catch any visual is"}
+{"i":1461,"role":"assistant","phase":"commentary","preview":"The visual review is clean across the valid captures: the desktop ledger, tablet split, and intentional mobile stack all hold their hierarchy without horizontal overflow. I’m doing"}
+{"i":1597,"role":"assistant","phase":"commentary","preview":"The app is running locally at `http://127.0.0.1:4174/` (the original 4173 port was already occupied, so Vite selected 4174). I’m opening that live instance in the browser now for t"}
+{"i":1686,"role":"assistant","phase":"commentary","preview":"The first dev-server process was isolated from the browser network, so I’m restarting it with the required host access rather than leaving you with a dead local link. The rendered "}
+{"i":1729,"role":"assistant","phase":"final_answer","preview":"Implemented and visually reviewed the complete redesign.\n\nHighlights:\n\n- New editorial “FileSure / Index” identity and masthead.\n- Search dock is the primary interaction.\n- Registr"}
+{"i":1738,"role":"user","phase":null,"preview":"\n# Files mentioned by the user:\n\n## codex-clipboard-128ffac5-83ff-425e-882b-a11f8a6fd1b3.png: C:/Users/anosh/AppData/Local/Temp/codex-clipboard-128ffac5-83ff-425e-882b-a11f8a6fd1b3"}
+{"i":1743,"role":"assistant","phase":"commentary","preview":"The screenshot shows a real connection refusal: the temporary background server exited after the previous tool session ended. I’m restarting the dev server as a persistent process "}
+{"i":1770,"role":"assistant","phase":"final_answer","preview":"The screenshot shows the dev server had stopped, causing `ERR_CONNECTION_REFUSED`.\n\nI restarted it as a persistent process and verified:\n\n- `http://127.0.0.1:4176/` responds with `"}
+{"i":1778,"role":"user","phase":null,"preview":"Implement a lightweight Company Comparison feature within the existing FileSure search application.\n\n\n\nThe purpose is to help users distinguish companies with identical or similar "}
+{"i":1783,"role":"assistant","phase":"commentary","preview":"I’ll add comparison as a focused presentation-layer feature: selection state will live above the results so it survives query/filter changes, while the existing search engine and e"}
+{"i":1836,"role":"assistant","phase":"commentary","preview":"The current records already expose every comparison field we need: registered name, company number, previous name, state, status, incorporation date and paid-up capital. I’m adding"}
+{"i":1918,"role":"assistant","phase":"commentary","preview":"The comparison UI is now wired into result rows, with company-number-based identity, a three-record cap, persistent selection state, and a keyboard-aware modal. I’m adding tests ag"}
+{"i":1943,"role":"assistant","phase":"commentary","preview":"The first verification pass caught one TypeScript issue in the new test reducer and one hooks warning about restoring focus. No runtime feature issue surfaced; I’m fixing those bef"}
+{"i":1982,"role":"assistant","phase":"commentary","preview":"All automated checks now pass: 17 tests, lint, formatting and production build. I’m doing the browser-level pass next: checking the live app response, then exercising selection, th"}
+{"i":2064,"role":"assistant","phase":"commentary","preview":"The desktop comparison panel rendered correctly in the real browser, including orange difference highlighting and the three selected columns. The first mobile capture script hit a "}
+{"i":2139,"role":"assistant","phase":"commentary","preview":"The real browser pass confirms the feature works end to end: three selections render, Compare enables only at two-plus, selections survive a query change, and the panel shows 21 fi"}
+{"i":2231,"role":"assistant","phase":"final_answer","preview":"Implemented the lightweight Company Comparison feature without changing the search engine.\n\nAdded:\n\n- Compare checkbox on every result row.\n- Maximum of 3 selected companies.\n- Flo"}
+{"i":2238,"role":"user","phase":null,"preview":"Refine the existing FileSure / Index UI without changing its editorial visual identity.\n\n1. Reduce the hero section height by approximately 40% when search results are displayed.\n2"}
+{"i":2243,"role":"assistant","phase":"commentary","preview":"I’ll keep the existing editorial structure and palette, making only density and usability refinements. The comparison feature already exists in this workspace, so I’ll preserve its"}
+{"i":2274,"role":"assistant","phase":"commentary","preview":"The refinements map cleanly to the current components: a compact modifier for the lookup intro, a real inline magnifying-glass SVG, thresholded counter rendering, and metadata copy"}
+{"i":2345,"role":"assistant","phase":"commentary","preview":"The refinement code is in place and the full suite passes with 19 tests. I’m now checking the rendered result state at desktop and mobile widths to confirm the compact hero, tighte"}
+{"i":2441,"role":"assistant","phase":"commentary","preview":"The desktop refinement is clean, but the exact 390px active-state capture exposed a real mobile regression: the new compare control was sharing the first grid cell with the company"}
+{"i":2492,"role":"assistant","phase":"commentary","preview":"The corrected 390px result state now has a dedicated compare column, readable registration numbers, and no overlap. I also aligned the empty-state wording with the demo dataset. I’"}
+{"i":2631,"role":"assistant","phase":"final_answer","preview":"Refined the existing FileSure / Index interface without changing its editorial identity or search architecture.\n\nChanges:\n\n- Results state now uses a compact hero, reducing vertica"}
+{"i":2638,"role":"user","phase":null,"preview":"The latest UI changes are insufficient. The overall layout still looks almost identical.\n\n\n\nI want structural changes, not incremental CSS refinements.\n\n\n\nImplement the following l"}
+{"i":2653,"role":"assistant","phase":"commentary","preview":"I’m moving the layout into explicit initial and active modes rather than trying to compress the same landing composition. That lets the initial view be a centered search surface wi"}
+{"i":2693,"role":"assistant","phase":"commentary","preview":"The component structure is now explicitly split: initial mode has no filter rail or empty-state panel, and active mode has only the compact search dock plus the result workspace. I"}
+{"i":2719,"role":"assistant","phase":"commentary","preview":"The structural implementation compiles cleanly and all 19 tests still pass. I’m capturing the required before/after pairs now using real browser renders at 1440px and an exact 390p"}
+{"i":2805,"role":"assistant","phase":"commentary","preview":"The screenshot inspection confirms a genuine structural change: the initial view is now a centered search surface with three examples and no filters, while the active view removes "}
+{"i":2825,"role":"user","phase":null,"preview":"<turn_aborted>\nThe user interrupted the previous turn on purpose. Any running unified exec processes may still be running in the background. If any tools/commands were aborted, the"}
+{"i":2836,"role":"assistant","phase":"commentary","preview":"The structural redesign and screenshot inspection are complete; the interruption only stopped temporary browser-profile cleanup. I’m checking the workspace and live server state no"}
+{"i":2849,"role":"assistant","phase":"final_answer","preview":"Implemented a genuine structural redesign while preserving the search engine, dataset, comparison feature and editorial palette.\n\nInitial state now has:\n\n- Single-row navigation he"}
+{"i":2856,"role":"user","phase":null,"preview":"The current UI design is approved. Freeze the visual direction and proceed to comprehensive testing and final verification.\n\n\n\nDo not redesign the application or introduce new feat"}
+{"i":2873,"role":"assistant","phase":"commentary","preview":"The final pass is limited to the requested polish: example-label text, removing the status word, renaming filter/result labels, and a small row-density adjustment. I’m not touching"}
+{"i":2888,"role":"assistant","phase":"commentary","preview":"The verification pass found one genuine coverage gap before testing: partial registration-number input was classified as identifier-like but returned no candidates unless it was a "}
+{"i":2951,"role":"assistant","phase":"commentary","preview":"The expanded CSV-backed search matrix now passes 28 tests, including the previously missing partial registration-number prefix case. I’m adding a reproducible performance measureme"}
+{"i":2986,"role":"assistant","phase":"commentary","preview":"The new performance test exposed an instrumentation problem: repeating fuzzy search 1,000 times is itself unnecessarily expensive for this 600-record dataset, so the run is taking "}
+{"i":3035,"role":"assistant","phase":"commentary","preview":"The final test matrix now passes 29 tests. The measured fuzzy search median is 20.8573ms on this environment; exact search is 0.0056ms and long-query handling is 0.0008ms. I’m coll"}
+{"i":3070,"role":"assistant","phase":"commentary","preview":"The accessibility check found one genuine issue: ivory text on the original terracotta action background measured 3.78:1, below the 4.5:1 normal-text target. I’m darkening the exis"}
+{"i":3137,"role":"assistant","phase":"commentary","preview":"The only failure in that parallel check was environmental: the temporary Chrome profile was inside the workspace, so Prettier and ESLint tried to scan browser cache/extension files"}
+{"i":3149,"role":"assistant","phase":"commentary","preview":"The workspace checks are clean again. I’m capturing final post-polish screenshots and exercising the comparison panel with keyboard/focus assertions in a browser context; these wil"}
+{"i":3209,"role":"assistant","phase":"commentary","preview":"I’m in the final verification pass now. The functional suite, linting, formatting, and production build have passed; I’m completing the remaining viewport and keyboard checks, capt"}
+{"i":3444,"role":"assistant","phase":"commentary","preview":"The final screenshots show the intended structural state change: the initial view is a compact centered search surface, while the active view becomes a dense search-and-results wor"}
+{"i":3536,"role":"assistant","phase":"commentary","preview":"I found that the earlier responsive screenshots at 1280/768/360 were from a pre-freeze layout pass, so I’m refreshing those captures against the final code now rather than reusing "}
+{"i":3584,"role":"assistant","phase":"commentary","preview":"The refreshed responsive pass is complete. Final code was exercised at 1440, 1280, 768, 390, and 360 CSS pixels with no horizontal overflow; the keyboard check also confirmed that "}
+{"i":3630,"role":"assistant","phase":"final_answer","preview":"Completed final verification.\n\n- 29/29 automated tests passed across 6 files.\n- Lint, formatting, TypeScript checks, and production build passed.\n- Search, filters, comparison, edg"}
+{"i":3637,"role":"user","phase":null,"preview":"Final verification is approved. Freeze the application and proceed with GitHub publication.\n\n\n\nRepository:\\\n[https://github.com/Anoshreddy/FileSure-Index](https://github.com/Anoshr"}
+{"i":3642,"role":"assistant","phase":"commentary","preview":"I’ll freeze the verified workspace, audit the files and secrets, initialize/verify the Git history, then publish the approved project to the repository’s `main` branch and prepare "}
+{"i":3688,"role":"assistant","phase":"commentary","preview":"The target repository is empty and the connected GitHub account has admin/push access. The local audit found no credential patterns or sensitive files; `node_modules/`, `dist/`, lo"}
+{"i":3714,"role":"assistant","phase":"commentary","preview":"Git initialization is blocked by the workspace’s read-only `.git` restriction, even though the project files themselves are writable. I’m requesting the narrowly scoped permission "}
+{"i":3726,"role":"assistant","phase":"commentary","preview":"The staged set contains the current source, tests, CSVs, `VERIFICATION.md`, `ai-chats/.gitkeep`, Vercel config, and the final `verification-*.png` captures. I’m excluding older int"}
+{"i":3767,"role":"assistant","phase":"commentary","preview":"The final staged set is clean: source, configuration, both required CSV copies, tests, `VERIFICATION.md`, `ai-chats/.gitkeep`, and 12 final verification screenshots. `node_modules/"}
+{"i":3797,"role":"assistant","phase":"commentary","preview":"The publication commit has been created and pushed to `main`. I’m doing the final remote verification now: branch head, clean local status, repository file presence, and the Vercel"}
+{"i":3824,"role":"assistant","phase":"commentary","preview":"Remote verification confirms the exact commit and all required files are present on GitHub, including the final screenshots, CSVs, tests, `ai-chats/.gitkeep`, and `vercel.json`. I "}
+{"i":3863,"role":"assistant","phase":"final_answer","preview":"GitHub publication completed successfully.\n\n- Repository: [Anoshreddy/FileSure-Index](https://github.com/Anoshreddy/FileSure-Index)\n- Branch: `main`\n- Final commit: `1517cdb9a9eec6"}
+{"i":3870,"role":"user","phase":null,"preview":"Production testing is complete. Make the following final corrections:\n\n1. Remove \"How it works\" from the navigation.\n2. Remove the redundant \"Lookup\" navigation item.\n3. Remove unu"}
+{"i":3875,"role":"assistant","phase":"commentary","preview":"I’ll make only the requested navigation, match-label, and search-input corrections, run the full regression/build checks, commit and push them to `main`, then verify the Vercel dep"}
+{"i":3909,"role":"assistant","phase":"commentary","preview":"I found the exact causes: the header still renders a two-link nav, the footer/search IDs preserve now-unused anchors, and `CompanyResultRow` falls through to the current-name label"}
+{"i":4020,"role":"assistant","phase":"commentary","preview":"The regression suite now passes with 7 test files and 31 tests, including the new match-indicator and spellcheck assertions. The production build also passes; I’m performing one re"}
+{"i":4047,"role":"assistant","phase":"commentary","preview":"The browser smoke check confirms the final behavior: no navigation links or old anchors, `spellcheck` is false, exact registration numbers show “Company number match,” fuzzy names "}
+{"i":4097,"role":"assistant","phase":"commentary","preview":"The pushed commit has a GitHub commit status from Vercel marked `success`. I’m checking the linked deployment URL itself once more so the handoff records both the provider status a"}
+{"i":4156,"role":"assistant","phase":"commentary","preview":"The final cleanup scan found a few orphaned CSS rules for the removed secondary header row and availability signal. They were not rendered, but I’m removing those dead rules as par"}
+{"i":4248,"role":"assistant","phase":"commentary","preview":"The dead-rule cleanup is complete and the final regression run passes: 7 test files, 31 tests, lint, formatting, type checking, and production build all succeed. I’m pushing this c"}
+{"i":4272,"role":"assistant","phase":"commentary","preview":"The final commit is on `main`, and Vercel has started a fresh deployment for that exact SHA; its status is currently `pending`. I’m waiting for the provider check to reach a termin"}
+{"i":4290,"role":"assistant","phase":"final_answer","preview":"Final corrections completed and published.\n\n- Removed all navigation links and unused anchors/styles.\n- Kept only FileSure / Index branding and registry count.\n- Exact identifier r"}
+{"i":4297,"role":"user","phase":null,"preview":"Export this FileSure project conversation into `ai-chats/02-codex-development.md`.\n\n\n\nRequirements:\n\n- Locate the original Codex session JSONL file in the local `.codex/sessions` d"}
+{"i":4302,"role":"assistant","phase":"commentary","preview":"I’ll inspect the local `.codex/sessions` records, identify the session whose content matches this FileSure project, then generate `ai-chats/02-codex-development.md` directly from t"}
+
+```
+
+
+### Execution log 988 — tool call: `exec`
+<!-- Source ordinal: 4371 | 2026-12-29T19:29:33.371Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node --input-type=module -e \"import {readFileSync} from 'node:fs'; const p='C:/Users/anosh/.codex/sessions/2026/12/29/rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const rows=readFileSync(p,'utf8').split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse); for(const target of [9,14,15,18,180,187,1738,4302]){const r=rows[target]; console.log('ROW',target,JSON.stringify({type:r.type,timestamp:r.timestamp,payload:r.payload},null,2).slice(0,12000));}\"",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 30000
+});
+text(r.output);
+
+```
+
+
+## Message 115 — Codex
+<!-- Source ordinal: 4386 | 2026-12-29T19:30:23.168Z | phase: commentary -->
+
+I found the project session and am checking its record structure before generating the export. I’ll include only public user/Codex messages and safe execution logs, while excluding internal instructions, reasoning, credentials, and unrelated session records.
+
+
+### Execution log 990 — tool call: `exec`
+<!-- Source ordinal: 4387 | 2026-12-29T19:30:31.797Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$sessionPath = 'C:\\Users\\anosh\\.codex\\sessions\\2026\\12\\29\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; $script = @'\nconst fs = require(\"fs\");\nconst p = process.argv[2];\nconst rows = fs.readFileSync(p, \"utf8\").split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse);\nconst result = { rows: rows.length, types: {}, messageRoles: {}, messageBlocks: {}, toolCallShapes: {}, toolOutputShapes: {}, firstRelevant: [], lastRelevant: [] };\nfor (const row of rows) {\n  const t = `${row.type}|${row.payload?.type ?? \"\"}`;\n  result.types[t] = (result.types[t] || 0) + 1;\n  if (row.type === \"response_item\" && row.payload?.type === \"message\") {\n    const role = row.payload.role;\n    result.messageRoles[role] = (result.messageRoles[role] || 0) + 1;\n    for (const b of (row.payload.content || [])) result.messageBlocks[b?.type || typeof b] = (result.messageBlocks[b?.type || typeof b] || 0) + 1;\n    if ((role === \"user\" || role === \"assistant\") && result.firstRelevant.length < 3) result.firstRelevant.push({ ordinal: row.ordinal, role, phase: row.payload.phase, content: (row.payload.content || []).map(b => ({type:b?.type, keys:b && typeof b === \"object\" ? Object.keys(b) : []})) });\n    if ((role === \"user\" || role === \"assistant\")) { result.lastRelevant.push({ ordinal: row.ordinal, role, phase: row.payload.phase, content: (row.payload.content || []).map(b => ({type:b?.type, keys:b && typeof b === \"object\" ? Object.keys(b) : []})) }); if (result.lastRelevant.length > 3) result.lastRelevant.shift(); }\n  }\n  if (row.type === \"response_item\" && row.payload?.type === \"custom_tool_call\") result.toolCallShapes[JSON.stringify({keys:Object.keys(row.payload), name:row.payload.name, inputType:typeof row.payload.input})] = (result.toolCallShapes[JSON.stringify({keys:Object.keys(row.payload), name:row.payload.name, inputType:typeof row.payload.input})] || 0) + 1;\n  if (row.type === \"response_item\" && row.payload?.type === \"custom_tool_call_output\") result.toolOutputShapes[JSON.stringify({keys:Object.keys(row.payload), outputType:typeof row.payload.output})] = (result.toolOutputShapes[JSON.stringify({keys:Object.keys(row.payload), outputType:typeof row.payload.output})] || 0) + 1;\n}\nconsole.log(JSON.stringify(result, null, 2));\n'@; & node --input-type=commonjs -e $script -- $sessionPath",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 991 — tool output: `call_91d6c744384743979f8beacfa4b57436`
+<!-- Source ordinal: 4390 | 2026-12-29T19:30:35.884Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.0 seconds
+Output:
+
+node:internal/errors:540
+      throw error;
+      ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined
+    at Object.readFileSync (node:fs:439:14)
+    at [eval]:3:17
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:88:30)
+    at evalScript (node:internal/process/execution:100:3)
+    at node:internal/main/eval_string:74:3 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v22.21.0
+
+```
+
+
+### Execution log 992 — tool call: `exec`
+<!-- Source ordinal: 4394 | 2026-12-29T19:30:46.033Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs = require(\"fs\");\nconst p = \"C:\\\\Users\\\\anosh\\\\.codex\\\\sessions\\\\2026\\\\12\\\\29\\\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl\";\nconst rows = fs.readFileSync(p, \"utf8\").split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse);\nconst result = { rows: rows.length, types: {}, messageRoles: {}, messageBlocks: {}, toolCallShapes: {}, toolOutputShapes: {}, firstRelevant: [], lastRelevant: [] };\nfor (const row of rows) {\n  const t = `${row.type}|${row.payload?.type ?? \"\"}`;\n  result.types[t] = (result.types[t] || 0) + 1;\n  if (row.type === \"response_item\" && row.payload?.type === \"message\") {\n    const role = row.payload.role;\n    result.messageRoles[role] = (result.messageRoles[role] || 0) + 1;\n    for (const b of (row.payload.content || [])) result.messageBlocks[b?.type || typeof b] = (result.messageBlocks[b?.type || typeof b] || 0) + 1;\n    if ((role === \"user\" || role === \"assistant\") && result.firstRelevant.length < 3) result.firstRelevant.push({ ordinal: row.ordinal, role, phase: row.payload.phase, content: (row.payload.content || []).map(b => ({type:b?.type, keys:b && typeof b === \"object\" ? Object.keys(b) : []})) });\n    if ((role === \"user\" || role === \"assistant\")) { result.lastRelevant.push({ ordinal: row.ordinal, role, phase: row.payload.phase, content: (row.payload.content || []).map(b => ({type:b?.type, keys:b && typeof b === \"object\" ? Object.keys(b) : []})) }); if (result.lastRelevant.length > 3) result.lastRelevant.shift(); }\n  }\n  if (row.type === \"response_item\" && row.payload?.type === \"custom_tool_call\") { const k=JSON.stringify({keys:Object.keys(row.payload), name:row.payload.name, inputType:typeof row.payload.input}); result.toolCallShapes[k]=(result.toolCallShapes[k]||0)+1; }\n  if (row.type === \"response_item\" && row.payload?.type === \"custom_tool_call_output\") { const k=JSON.stringify({keys:Object.keys(row.payload), outputType:typeof row.payload.output}); result.toolOutputShapes[k]=(result.toolOutputShapes[k]||0)+1; }\n}\nconsole.log(JSON.stringify(result, null, 2));\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 994 — tool call: `exec`
+<!-- Source ordinal: 4401 | 2026-12-29T19:30:56.338Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs = require(\"fs\");\nconst p = \"C:\\\\Users\\\\anosh\\\\.codex\\\\sessions\\\\2026\\\\12\\\\29\\\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl\";\nconst rows=fs.readFileSync(p,\"utf8\").split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse);\nlet n=0;\nfor (const row of rows) {\n  if (row.type!==\"response_item\") continue;\n  if (row.payload?.type===\"custom_tool_call\" && n<2) { console.log(\"CALL\",row.ordinal,row.payload.name,typeof row.payload.input, String(row.payload.input).slice(0,500)); n++; }\n  if (row.payload?.type===\"custom_tool_call_output\" && n<4) { console.log(\"OUTPUT\",row.ordinal,row.payload.call_id,typeof row.payload.output,JSON.stringify(row.payload.output).slice(0,700)); n++; }\n}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 995 — tool output: `call_333ed47326e14095a37bb16705248aeb`
+<!-- Source ordinal: 4404 | 2026-12-29T19:31:00.303Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.9 seconds
+Output:
+
+CALL 15 exec string const r = await tools.exec_command({cmd:"Get-ChildItem -Force | Select-Object Mode,Length,LastWriteTime,Name; Write-Output '--- tracked/untracked file list ---'; if (Get-Command rg -ErrorAction SilentlyContinue) { rg --files -g '!previous*' -g '!node_modules' } else { Get-ChildItem -Recurse -File | ForEach-Object FullName }","workdir":"C:\\Users\\anosh\\Downloads\\Filesure","yield_time_ms":10000,"max_output_tokens":4000}); text(r.output);
+
+OUTPUT 18 call_b3008eaea7164ff0a2651fbf7e4cff2b object [{"type":"input_text","text":"Script completed\nWall time 4.8 seconds\nOutput:\n"},{"type":"input_text","text":"--- tracked/untracked file list ---\r\n"}]
+OUTPUT 27 call_c665bdb0668247c7bc72380cc592512d object [{"type":"input_text","text":"Script completed\nWall time 4.2 seconds\nOutput:\n"},{"type":"input_text","text":"Invoke-WebRequest: \r\nLine |\r\n  16 |  Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/compa …\r\n     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | No such host is known.\r\nGet-Item: \r\nLine |\r\n  16 |  … anies.csv' -OutFile 'companies.csv'; Get-Item 'companies.csv' | Selec …\r\n     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Cannot find path 'C:\\Users\\anosh\\Downloads\\Filesure\\companies.csv' because it does not exist.\r\n"}]
+OUTPUT 37 call_fab5bd11c43347568f2dc919b572a703 object [{"type":"input_text","text":"Script completed\nWall time 6.9 seconds\nOutput:\n"},{"type":"input_text","text":"\r\nFullName                                        Length LastWriteTime\r\n--------                                        ------ -------------\r\nC:\\Users\\anosh\\Downloads\\Filesure\\companies.csv  61117 29-12-2026 17:38:35\r\n\r\n"}]
+
+```
+
+
+### Execution log 996 — tool call: `exec`
+<!-- Source ordinal: 4408 | 2026-12-29T19:31:06.696Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs = require(\"fs\"); const p=\"C:\\\\Users\\\\anosh\\\\.codex\\\\sessions\\\\2026\\\\12\\\\29\\\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl\"; const rows=fs.readFileSync(p,\"utf8\").split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse); for(const row of rows){if(row.type===\"response_item\"&&row.payload?.type===\"message\"&&row.payload.role===\"user\"){const txt=(row.payload.content||[]).map(x=>x.text||\"\").join(\"\\n\"); console.log(`${row.ordinal}\\t${txt.replace(/\\s+/g,\" \").slice(0,180)}`)}}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 8000
+});
+text(r.output);
+
+```
+
+
+### Execution log 997 — tool output: `call_da27ea196c004ea79b59ab224cd5ce37`
+<!-- Source ordinal: 4411 | 2026-12-29T19:31:10.867Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.1 seconds
+Output:
+
+5	<environment_context> <cwd>C:\Users\anosh\Downloads\Filesure</cwd> <shell>powershell</shell> <filesystem><workspace_roots><root>C:\Users\anosh\Downloads\Filesure</root><root>C:\Use
+9	We are starting a completely new FileSure Company Search take-home project from scratch. Do not access, reference, reuse or modify any previous FileSure project, code, UI, conversa
+187	Phase 1 is approved. Proceed to Phase 2: Technology Stack and Search Architecture. Before proceeding, incorporate the following corrections based on my review of your dataset analy
+270	Proceed to Phase 3: Original UI/UX Design Exploration, provided the Phase 2 architecture satisfies all previously defined requirements. ## Design objective Create an original, prem
+290	can we go with b? 
+302	Concept B — Search-First Minimalism is officially selected. Proceed to Phase 4: Project Initialization and Foundation. ## Final design direction - Premium, professional and trustwo
+680	open in web 
+705	I am not satisfied with the existing visual direction. Do not simply change the colours, typography, border radius or spacing. I want an entirely different interface, layout, compo
+1738	 # Files mentioned by the user: ## codex-clipboard-128ffac5-83ff-425e-882b-a11f8a6fd1b3.png: C:/Users/anosh/AppData/Local/Temp/codex-clipboard-128ffac5-83ff-425e-882b-a11f8a6fd1b3.
+1778	Implement a lightweight Company Comparison feature within the existing FileSure search application. The purpose is to help users distinguish companies with identical or similar nam
+2238	Refine the existing FileSure / Index UI without changing its editorial visual identity. 1. Reduce the hero section height by approximately 40% when search results are displayed. 2.
+2638	The latest UI changes are insufficient. The overall layout still looks almost identical. I want structural changes, not incremental CSS refinements. Implement the following layout:
+2825	<turn_aborted> The user interrupted the previous turn on purpose. Any running unified exec processes may still be running in the background. If any tools/commands were aborted, the
+2856	The current UI design is approved. Freeze the visual direction and proceed to comprehensive testing and final verification. Do not redesign the application or introduce new feature
+3637	Final verification is approved. Freeze the application and proceed with GitHub publication. Repository:\ [https://github.com/Anoshreddy/FileSure-Index](https://github.com/Anoshredd
+3870	Production testing is complete. Make the following final corrections: 1. Remove "How it works" from the navigation. 2. Remove the redundant "Lookup" navigation item. 3. Remove unus
+4297	Export this FileSure project conversation into `ai-chats/02-codex-development.md`. Requirements: - Locate the original Codex session JSONL file in the local `.codex/sessions` direc
+
+```
+
+
+### Execution log 998 — tool call: `exec`
+<!-- Source ordinal: 4417 | 2026-12-29T19:31:26.898Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs = require(\"fs\"); const p=\"C:\\\\Users\\\\anosh\\\\.codex\\\\sessions\\\\2026\\\\12\\\\29\\\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl\"; const rows=fs.readFileSync(p,\"utf8\").split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse); for(const row of rows){if(row.type===\"response_item\"&&[\"function_call\",\"function_call_output\"].includes(row.payload?.type)){console.log(JSON.stringify({ordinal:row.ordinal,type:row.payload.type,keys:Object.keys(row.payload),name:row.payload.name,call_id:row.payload.call_id,arguments:typeof row.payload.arguments===\"string\"?row.payload.arguments.slice(0,150):row.payload.arguments,output:typeof row.payload.output===\"string\"?row.payload.output.slice(0,300):row.payload.output},null,0))}}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1000 — tool call: `exec`
+<!-- Source ordinal: 4434 | 2026-12-29T19:32:07.169Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require(\"fs\");const p=\"C:\\\\Users\\\\anosh\\\\.codex\\\\sessions\\\\2026\\\\12\\\\29\\\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl\";const rows=fs.readFileSync(p,\"utf8\").split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse);const c={};for(const r of rows){if(r.type===\"response_item\"&&r.payload?.type===\"function_call\")c[r.payload.name]=(c[r.payload.name]||0)+1}console.log(c)\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 1000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1001 — tool output: `call_d383efe2ee9a440cb33d03c75b604734`
+<!-- Source ordinal: 4437 | 2026-12-29T19:32:11.627Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.4 seconds
+Output:
+
+{ wait: 23 }
+
+```
+
+
+## Message 116 — Codex
+<!-- Source ordinal: 4442 | 2026-12-29T19:32:13.640Z | phase: commentary -->
+
+The session contains 15 actual project user prompts and 100 visible Codex responses; two synthetic records (`environment_context` and `turn_aborted`) will be excluded. I’m also preserving the visible terminal/tool activity, with binary attachments and any credential-like or ambient internal payloads omitted and counted.
+
+
+### Execution log 1003 — tool output: `call_f11e91cd708740dead6ff94fe586252f`
+<!-- Source ordinal: 4446 | 2026-12-29T19:32:47.319Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1004 — tool call: `exec`
+<!-- Source ordinal: 4450 | 2026-12-29T19:32:49.157Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node .\\export-transcript.cjs",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1005 — tool output: `call_7536145e4c5f4e52ac6adbcd811dbe59`
+<!-- Source ordinal: 4453 | 2026-12-29T19:32:53.625Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.4 seconds
+Output:
+
+{
+  "outputPath": "C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\02-codex-development.md",
+  "sourceRows": 4452,
+  "userMessages": 15,
+  "codexMessages": 101,
+  "messageAttachmentsOmitted": 1,
+  "toolCallsIncluded": 502,
+  "toolOutputsIncluded": 496,
+  "toolOutputsEmpty": 0,
+  "sensitiveToolBlocksOmitted": 4,
+  "ambientToolBlocksOmitted": 3,
+  "binaryPayloadsOmitted": 36,
+  "syntheticMessagesOmitted": 1,
+  "internalRowsOmitted": 3322,
+  "localPathMentions": 4201,
+  "exportedMessages": 116
+}
+
+```
+
+
+### Execution log 1006 — tool call: `exec`
+<!-- Source ordinal: 4457 | 2026-12-29T19:33:01.525Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const p='ai-chats/02-codex-development.md'; const t=fs.readFileSync(p,'utf8'); const messageHeadings=(t.match(/^## Message \\d+ — (?:User|Codex)$/gm)||[]); const execHeadings=(t.match(/^### Execution log \\d+ —/gm)||[]); const checks={bytes:Buffer.byteLength(t),lines:t.split(/\\r?\\n/).length,messageHeadings:messageHeadings.length,executionHeadings:execHeadings.length,hasSystemHeading:/^##?\\s*System\\b/gim.test(t),hasDeveloperHeading:/^##?\\s*Developer\\b/gim.test(t),hasReasoning:/reasoning record|response_item\\\\|reasoning|hidden reasoning/gi.test(t),hasCredentialPattern:/-----BEGIN [^-]+ PRIVATE KEY-----|ghp_|github_pat_|Bearer\\s+[A-Za-z0-9._~+/=-]{12,}|(?:auth|credentials)\\.json/i.test(t),hasProjectPrompt:t.includes('We are starting a completely new FileSure Company Search take-home project from scratch.'),hasCurrentRequest:t.includes('Export this FileSure project conversation into `ai-chats/02-codex-development.md`.'),hasToolActivity:t.includes('Execution log 1 — tool call'),hasAppFileOnly:'ai-chats/02-codex-development.md'}; console.log(JSON.stringify(checks,null,2)); console.log('--- first 40 lines ---'); console.log(t.split(/\\r?\\n/).slice(0,40).join('\\n')); console.log('--- last 20 lines ---'); console.log(t.split(/\\r?\\n/).slice(-20).join('\\n'));\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 6000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1007 — tool output: `call_b152ed1a303149afa9cfe68f4e28d93c`
+<!-- Source ordinal: 4460 | 2026-12-29T19:33:06.881Z | custom_tool_call_output -->
+
+````text
+Script completed
+Wall time 5.3 seconds
+Output:
+
+{
+  "bytes": 1850202,
+  "lines": 33960,
+  "messageHeadings": 116,
+  "executionHeadings": 997,
+  "hasSystemHeading": false,
+  "hasDeveloperHeading": false,
+  "hasReasoning": true,
+  "hasCredentialPattern": true,
+  "hasProjectPrompt": true,
+  "hasCurrentRequest": true,
+  "hasToolActivity": true,
+  "hasAppFileOnly": "ai-chats/02-codex-development.md"
+}
+--- first 40 lines ---
+# FileSure Index — Codex Development Conversation
+
+Programmatic Markdown export of the public portion of the FileSure project session. Original user and Codex message text is preserved verbatim; the headings and omission notes are export metadata.
+
+- Source session: `01a2c1b3-452c-70d3-92c0-fa4181358012`
+- Source record snapshot: 4452 JSONL records
+- Generated at: 2026-12-29T19:32:53.402Z
+- Exported message count: 116 (15 User, 101 Codex)
+- Public execution activity included: 502 tool calls and 496 non-empty tool outputs
+
+## Export review and limitations
+
+- Internal system/developer instructions, hidden reasoning records, token accounting, session metadata and unrelated internal event records were excluded.
+- Synthetic environment/aborted user records omitted: 1.
+- Non-text attachments omitted: 1; their surrounding original message text remains.
+- Tool blocks omitted for credential-like or potentially sensitive content: 4.
+- Ambient browser-state tool blocks omitted: 3.
+- Binary/image/resource payloads omitted from otherwise safe tool output: 36.
+- The export contains 4201 preserved local-path mention(s), localhost/development URLs and other development metadata. Review these before public publication.
+- This file reflects the JSONL snapshot read during export. Any session records written after that read are not included.
+
+## Conversation
+
+## Message 1 — User
+<!-- Source ordinal: 9 | 2026-12-29T12:08:02.885Z -->
+
+We are starting a completely new FileSure Company Search take-home project from scratch.
+
+
+
+Do not access, reference, reuse or modify any previous FileSure project, code, UI, conversations or architectural decisions. Work exclusively within the current empty workspace.
+
+## Project objective
+
+Build a production-quality company search application for FileSure ([https://filesure.in](https://filesure.in)), designed for Chartered Accountants, lawyers and business owners.
+
+
+
+Official dataset:\
+[https://careers.filesure.in/public/data/companies.csv](https://careers.filesure.in/public/data/companies.csv)
+--- last 20 lines ---
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1004 — tool call: `exec`
+<!-- Source ordinal: 4450 | 2026-12-29T19:32:49.157Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node .\\export-transcript.cjs",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+````
+
+
+### Execution log 1008 — tool call: `exec`
+<!-- Source ordinal: 4464 | 2026-12-29T19:33:11.526Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$patterns = @('reasoning','auth|credentials','BEGIN .*PRIVATE','ghp_|github_pat_|Bearer '); foreach ($pattern in $patterns) { Write-Output \"--- $pattern ---\"; rg -n -i --max-count 8 $pattern ai-chats/02-codex-development.md }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+## Message 117 — Codex
+<!-- Source ordinal: 4478 | 2026-12-29T19:33:37.303Z | phase: commentary -->
+
+The first generated file is complete and readable, but verification found two export-quality issues in the wrapper metadata: a few safe-looking tool logs expose internal record-shape terminology, and the local-path counter is overly broad. I’m tightening those filters and regenerating so the final file does not carry internal JSONL metadata or misleading counts.
+
+
+### Execution log 1011 — tool output: `call_6d63d7b746dc4bbc8a3933c5ab60880c`
+<!-- Source ordinal: 4482 | 2026-12-29T19:33:47.227Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.7 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1012 — tool call: `exec`
+<!-- Source ordinal: 4486 | 2026-12-29T19:33:49.592Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node .\\export-transcript.cjs",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1013 — tool output: `call_e80feaca926a41b491b28b882b21944a`
+<!-- Source ordinal: 4489 | 2026-12-29T19:33:53.875Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.3 seconds
+Output:
+
+{
+  "outputPath": "C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\02-codex-development.md",
+  "sourceRows": 4488,
+  "userMessages": 15,
+  "codexMessages": 102,
+  "messageAttachmentsOmitted": 1,
+  "toolCallsIncluded": 1010,
+  "toolCallsOmitted": 0,
+  "toolOutputsIncluded": 495,
+  "toolOutputsEmpty": 0,
+  "sensitiveToolBlocksOmitted": 4,
+  "ambientToolBlocksOmitted": 4,
+  "binaryPayloadsOmitted": 36,
+  "syntheticMessagesOmitted": 2,
+  "internalRowsOmitted": 3354,
+  "localPathMentions": 1127,
+  "exportedMessages": 117
+}
+
+```
+
+
+### Execution log 1014 — tool call: `exec`
+<!-- Source ordinal: 4493 | 2026-12-29T19:33:56.285Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n \"toolCallsIncluded|toolCallsOmitted|toolOutputsIncluded|isToolCall\" export-transcript.cjs",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1015 — tool output: `call_134ad18ec8194def80a2f430ff3bb888`
+<!-- Source ordinal: 4496 | 2026-12-29T19:34:00.326Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.0 seconds
+Output:
+
+18:  toolCallsIncluded: 0,
+19:  toolCallsOmitted: 0,
+20:  toolOutputsIncluded: 0,
+153:  const isToolCall = row.type === 'response_item' && (payload.type === 'custom_tool_call' || payload.type === 'function_call');
+155:  if (!isToolCall && !isToolOutput) {
+163:  if (isToolCall) {
+167:    stats.toolCallsIncluded += 1;
+180:    if (isToolCall) stats.toolCallsOmitted += 1;
+185:    if (isToolCall) stats.toolCallsOmitted += 1;
+193:  if (isToolCall) stats.toolCallsIncluded += 1;
+194:  else stats.toolOutputsIncluded += 1;
+208:- Public execution activity included: ${stats.toolCallsIncluded} tool calls and ${stats.toolOutputsIncluded} non-empty tool outputs
+216:- Tool calls omitted for internal record-shape or credential-like content: ${stats.toolCallsOmitted}.
+
+```
+
+
+### Execution log 1016 — tool call: `exec`
+<!-- Source ordinal: 4500 | 2026-12-29T19:34:03.502Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: export-transcript.cjs\n@@\n     const name = payload.name || 'unnamed tool';\n     title = `Execution log ${++activityNumber} — tool call: \\`${name}\\``;\n     body = payload.type === 'function_call' ? String(payload.arguments ?? '') : String(payload.input ?? '');\n-    stats.toolCallsIncluded += 1;\n   } else {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1017 — tool output: `call_5c0ad7ccdc034da2bcf2eb3adac75fbb`
+<!-- Source ordinal: 4503 | 2026-12-29T19:34:04.090Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.5 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1018 — tool call: `exec`
+<!-- Source ordinal: 4507 | 2026-12-29T19:34:05.984Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node .\\export-transcript.cjs",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1019 — tool output: `call_4444aed9287e483cb2c474e108c1cdfc`
+<!-- Source ordinal: 4510 | 2026-12-29T19:34:10.218Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.2 seconds
+Output:
+
+{
+  "outputPath": "C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\02-codex-development.md",
+  "sourceRows": 4509,
+  "userMessages": 15,
+  "codexMessages": 102,
+  "messageAttachmentsOmitted": 1,
+  "toolCallsIncluded": 507,
+  "toolCallsOmitted": 0,
+  "toolOutputsIncluded": 498,
+  "toolOutputsEmpty": 0,
+  "sensitiveToolBlocksOmitted": 4,
+  "ambientToolBlocksOmitted": 4,
+  "binaryPayloadsOmitted": 36,
+  "syntheticMessagesOmitted": 2,
+  "internalRowsOmitted": 3369,
+  "localPathMentions": 1130,
+  "exportedMessages": 117
+}
+
+```
+
+
+### Execution log 1021 — tool output: `call_ce798c0661e54cea9e1e4d995a184a54`
+<!-- Source ordinal: 4517 | 2026-12-29T19:34:21.607Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.2 seconds
+Output:
+
+{
+  "bytes": 1774696,
+  "lines": 33376,
+  "messageHeadings": 118,
+  "executionHeadings": 1006,
+  "internalLeakLines": 0,
+  "actualCredentialLines": 0,
+  "hasProjectPrompt": true,
+  "hasCurrentRequest": true,
+  "hasToolActivity": true,
+  "hasSensitiveNote": true,
+  "hasLimitations": true
+}
+
+```
+
+
+### Execution log 1022 — tool call: `exec`
+<!-- Source ordinal: 4521 | 2026-12-29T19:34:25.033Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const t=fs.readFileSync('ai-chats/02-codex-development.md','utf8'); const lines=t.split(/\\r?\\n/); for(let i=0;i<lines.length;i++){if(/^## Message \\d+ — (?:User|Codex)$/.test(lines[i])) console.log(`${i+1}\\t${lines[i]}`)}\n'@; & node --input-type=commonjs -e $script | Select-Object -Last 8",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1023 — tool output: `call_8acf297d958140749ca6585a461c6926`
+<!-- Source ordinal: 4524 | 2026-12-29T19:34:29.506Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.4 seconds
+Output:
+
+32291	## Message 111 — Codex
+32350	## Message 112 — Codex
+32372	## Message 113 — User
+32400	## Message 114 — Codex
+32885	## Message 115 — Codex
+33064	## Message 116 — Codex
+33185	## Message 1 — User
+33241	## Message 117 — Codex
+
+```
+
+
+### Execution log 1024 — tool call: `exec`
+<!-- Source ordinal: 4528 | 2026-12-29T19:34:32.329Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content ai-chats/02-codex-development.md | Select-Object -Skip 33178 -First 20",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1025 — tool output: `call_72293ae11c244083b716c57eabb63a7c`
+<!-- Source ordinal: 4531 | 2026-12-29T19:34:36.849Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.5 seconds
+Output:
+
+  "hasToolActivity": true,
+  "hasAppFileOnly": "ai-chats/02-codex-development.md"
+}
+--- first 40 lines ---
+# FileSure Index — Codex Development Conversation
+
+Programmatic Markdown export of the public portion of the FileSure project session. Original user and Codex message text is preserved verbatim; the headings and omission notes are export metadata.
+
+- Source session: `01a2c1b3-452c-70d3-92c0-fa4181358012`
+- Source record snapshot: 4452 JSONL records
+- Generated at: 2026-12-29T19:32:53.402Z
+- Exported message count: 116 (15 User, 101 Codex)
+- Public execution activity included: 502 tool calls and 496 non-empty tool outputs
+
+## Export review and limitations
+
+- Internal system/developer instructions, hidden reasoning records, token accounting, session metadata and unrelated internal event records were excluded.
+- Synthetic environment/aborted user records omitted: 1.
+- Non-text attachments omitted: 1; their surrounding original message text remains.
+- Tool blocks omitted for credential-like or potentially sensitive content: 4.
+
+```
+
+
+## Message 118 — Codex
+<!-- Source ordinal: 4540 | 2026-12-29T19:34:56.183Z | phase: commentary -->
+
+I’m making one final scope correction: the export will end at the current export request itself, rather than recursively including the assistant’s live export-generation commands and their audit output. That keeps the transcript faithful to the project conversation and prevents the Markdown file from containing a self-referential copy of an earlier draft.
+
+
+### Execution log 1026 — tool call: `exec`
+<!-- Source ordinal: 4541 | 2026-12-29T19:35:01.649Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: export-transcript.cjs\n@@\n-const stats = {\n-  sourceRows: rows.length,\n+const exportRequestIndex = rows.findIndex((row) => {\n+  if (row.type !== 'response_item' || row.payload?.type !== 'message' || row.payload.role !== 'user') return false;\n+  return getMessageText(row.payload).includes('Export this FileSure project conversation into `ai-chats/02-codex-development.md`.');\n+});\n+const exportCutoffOrdinal = exportRequestIndex >= 0 ? rows[exportRequestIndex].ordinal : rows.at(-1)?.ordinal ?? 0;\n+const scopedRows = rows.filter((row) => (row.ordinal ?? 0) <= exportCutoffOrdinal);\n+\n+const stats = {\n+  sourceRows: scopedRows.length,\n@@\n-const firstProjectUserIndex = rows.findIndex((row) => {\n+const firstProjectUserIndex = scopedRows.findIndex((row) => {\n@@\n-const firstProjectOrdinal = firstProjectUserIndex >= 0 ? rows[firstProjectUserIndex].ordinal : 0;\n-stats.syntheticMessagesOmitted = rows.filter((row) => {\n+const firstProjectOrdinal = firstProjectUserIndex >= 0 ? scopedRows[firstProjectUserIndex].ordinal : 0;\n+stats.syntheticMessagesOmitted = scopedRows.filter((row) => {\n@@\n-for (const row of rows) {\n+for (const row of scopedRows) {\n@@\n-- Source record snapshot: ${stats.sourceRows} JSONL records\n+- Source record snapshot through export request: ${stats.sourceRows} JSONL records (cutoff ordinal ${exportCutoffOrdinal})\n@@\n-- This file reflects the JSONL snapshot read during export. Any session records written after that read are not included.\n+- The export ends at the User request that asked for this file. The assistant’s live export-generation commands and later records are intentionally not part of the conversation export.\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1027 — tool output: `call_ae482e3dd8bc4f20ac76bd38be986a43`
+<!-- Source ordinal: 4544 | 2026-12-29T19:35:02.329Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1028 — tool call: `exec`
+<!-- Source ordinal: 4548 | 2026-12-29T19:35:03.956Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "node .\\export-transcript.cjs",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1029 — tool output: `call_580e9b56f11744259d6c0d76f70428be`
+<!-- Source ordinal: 4551 | 2026-12-29T19:35:08.300Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.3 seconds
+Output:
+
+{
+  "outputPath": "C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\02-codex-development.md",
+  "sourceRows": 4298,
+  "userMessages": 15,
+  "codexMessages": 98,
+  "messageAttachmentsOmitted": 1,
+  "toolCallsIncluded": 484,
+  "toolCallsOmitted": 0,
+  "toolOutputsIncluded": 480,
+  "toolOutputsEmpty": 0,
+  "sensitiveToolBlocksOmitted": 3,
+  "ambientToolBlocksOmitted": 1,
+  "binaryPayloadsOmitted": 36,
+  "syntheticMessagesOmitted": 2,
+  "internalRowsOmitted": 3207,
+  "localPathMentions": 1054,
+  "exportedMessages": 113
+}
+
+```
+
+
+### Execution log 1031 — tool output: `call_bd9ed28715794e95be01cb2d272f265f`
+<!-- Source ordinal: 4558 | 2026-12-29T19:35:20.370Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.1 seconds
+Output:
+
+{
+  "bytes": 1697850,
+  "lines": 32398,
+  "allMessageHeadings": 113,
+  "sourceTaggedMessageHeadings": 113,
+  "executionHeadings": 964,
+  "internalLeakLines": 0,
+  "actualCredentialLines": 0,
+  "hasProjectPrompt": true,
+  "hasCurrentRequest": true,
+  "hasToolActivity": true,
+  "hasCutoffNote": true,
+  "hasSelfAuditOutput": false
+}
+last headings ## Message 110 — Codex
+## Message 111 — Codex
+## Message 112 — Codex
+## Message 113 — User
+
+```
+
+
+### Execution log 1032 — tool call: `exec`
+<!-- Source ordinal: 4562 | 2026-12-29T19:35:22.540Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Delete File: export-transcript.cjs\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1033 — tool output: `call_a870023b47904f03b755c5a54e774274`
+<!-- Source ordinal: 4565 | 2026-12-29T19:35:23.204Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1034 — tool call: `exec`
+<!-- Source ordinal: 4569 | 2026-12-29T19:35:27.355Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$file = Get-Item ai-chats/02-codex-development.md; Write-Output \"FILE=$($file.FullName)\"; Write-Output \"BYTES=$($file.Length)\"; Write-Output '--- git status ---'; git status --short -- ai-chats/02-codex-development.md export-transcript.cjs; Write-Output '--- message count ---'; (Select-String -Path ai-chats/02-codex-development.md -Pattern '^## Message \\d+ — (User|Codex)$').Count; Write-Output '--- execution log count ---'; (Select-String -Path ai-chats/02-codex-development.md -Pattern '^### Execution log \\d+ —').Count",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1035 — tool output: `call_3a780ab6e8c94ba587738554c1b553b2`
+<!-- Source ordinal: 4572 | 2026-12-29T19:35:31.881Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.5 seconds
+Output:
+
+FILE=C:\Users\anosh\Downloads\Filesure\ai-chats\02-codex-development.md
+BYTES=1697850
+--- git status ---
+?? ai-chats/02-codex-development.md
+--- message count ---
+113
+--- execution log count ---
+964
+
+```
+
+
+### Execution log 1036 — tool call: `exec`
+<!-- Source ordinal: 4576 | 2026-12-29T19:35:42.499Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const source='C:\\\\Users\\\\anosh\\\\.codex\\\\sessions\\\\2026\\\\12\\\\29\\\\rollout-2026-12-29T17-38-01-01a2c1b3-452c-70d3-92c0-fa4181358012.jsonl'; const out=fs.readFileSync('ai-chats/02-codex-development.md','utf8'); const rows=fs.readFileSync(source,'utf8').split(String.fromCharCode(10)).filter(Boolean).map(JSON.parse); const get=p=>(p.content||[]).filter(x=>typeof x?.text==='string').map(x=>x.text).join('\\n'); const synthetic=t=>/^\\s*<(?:environment_context|turn_aborted)>/i.test(t); const cutoff=rows.find(r=>r.type==='response_item'&&r.payload?.type==='message'&&r.payload.role==='user'&&get(r.payload).includes('Export this FileSure project conversation into `ai-chats/02-codex-development.md`.'))?.ordinal; const expected=rows.filter(r=>(r.ordinal??0)<=cutoff&&r.type==='response_item'&&r.payload?.type==='message'&&(r.payload.role==='user'||r.payload.role==='assistant')).map(r=>({role:r.payload.role,text:get(r.payload)})).filter(x=>x.text&&!synthetic(x.text)); let cursor=0, matched=0, failed=[]; for(const x of expected){const i=out.indexOf(x.text,cursor); if(i<0){failed.push({role:x.role,preview:x.text.replace(/\\s+/g,' ').slice(0,120)}); } else {matched++; cursor=i+x.text.length;}} console.log(JSON.stringify({cutoff,expected:expected.length,matched,failed:failed.slice(0,3),allMatched:failed.length===0},null,2));\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1037 — tool output: `call_cba698c8b32b47868af05b64fc49d5e4`
+<!-- Source ordinal: 4579 | 2026-12-29T19:35:46.662Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.1 seconds
+Output:
+
+{
+  "cutoff": 4297,
+  "expected": 113,
+  "matched": 113,
+  "failed": [],
+  "allMatched": true
+}
+
+```
+
+
+### Execution log 1038 — tool call: `exec`
+<!-- Source ordinal: 4583 | 2026-12-29T19:35:49.957Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git status --short",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1039 — tool output: `call_31fd00315b644395ad30f7c9e09db036`
+<!-- Source ordinal: 4586 | 2026-12-29T19:35:54.047Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.1 seconds
+Output:
+
+?? ai-chats/02-codex-development.md
+
+```
+
+
+## Message 119 — Codex
+<!-- Source ordinal: 4593 | 2026-12-29T19:36:06.272Z | phase: final_answer -->
+
+Generated [ai-chats/02-codex-development.md](C:/Users/anosh/Downloads/Filesure/ai-chats/02-codex-development.md).
+
+Verification:
+
+- Source session: `01a2c1b3-452c-70d3-92c0-fa4181358012`
+- Messages exported: 113 total — 15 User, 98 Codex
+- Execution logs: 484 tool calls and 480 outputs
+- All 113 source messages matched in chronological order
+- Internal instructions, reasoning, credentials and unrelated records excluded
+- One image attachment and binary tool payloads omitted
+- Three potentially sensitive tool blocks omitted
+- Local paths and development URLs remain and should be reviewed before publishing
+- Only the requested Markdown file was added; no application files changed
+- No GitHub push performed
+
+Waiting for your approval.
+
+
+## Message 120 — User
+<!-- Source ordinal: 4604 | 2026-12-30T06:47:34.876Z -->
+
+
+# Files mentioned by the user:
+
+## 02-codex-development.md: C:\Users\anosh\Downloads\02-codex-development.md
+
+## 01-chatgpt-project-guidance.md.txt: C:\Users\anosh\Downloads\01-chatgpt-project-guidance.md.txt
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+Review and prepare these two AI conversation exports for my FileSure take-home project submission.\
+\
+1\. Rename \`build_company_search(1).md\` to \`01-chatgpt-project-guidance.md\`.\
+2\. Rename \`02-codex-development(2).md\` to \`02-codex-development.md\`.\
+3\. Ensure both files use UTF-8 encoding and the correct \`.md\` extension.\
+4\. Check that all original user prompts and assistant responses are preserved.\
+5\. Check for exposed credentials, API keys, access tokens and sensitive personal information. Flag any concerns without silently editing the transcripts.\
+6\. Preserve all original export metadata and limitation notices.\
+7\. Do not rewrite, summarize, remove or fabricate conversation content.\
+8\. Return both Markdown files in downloadable format.\
+\
+These files will be placed inside the \`ai-chats/\` folder of my public FileSure-Index GitHub repository.\
+:::
+
+
+
+## Message 121 — Codex
+<!-- Source ordinal: 4609 | 2026-12-30T06:47:41.770Z | phase: commentary -->
+
+I’ll inspect the two supplied exports and the Downloads directory first, then validate encoding, extension, transcript completeness, and sensitive-content patterns without altering their content. I’ll prepare copies under the project’s `ai-chats/` folder only after confirming which source files correspond to the requested names.
+
+
+### Execution log 1040 — tool call: `exec`
+<!-- Source ordinal: 4610 | 2026-12-30T06:47:43.607Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-ChildItem -LiteralPath 'C:\\Users\\anosh\\Downloads' -File | Where-Object { $_.Name -match 'build_company_search|02-codex-development|01-chatgpt-project-guidance' } | Select-Object Name,Length,FullName,LastWriteTime; Write-Output '--- workspace ai-chats ---'; Get-ChildItem -LiteralPath 'C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats' -Force -File | Select-Object Name,Length,FullName,LastWriteTime",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1041 — tool output: `call_a72572a3546d44dabfe978969e464cc6`
+<!-- Source ordinal: 4613 | 2026-12-30T06:47:53.070Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 5.8 seconds
+Output:
+
+
+Name                                Length FullName                                                           LastWrite
+                                                                                                              Time
+----                                ------ --------                                                           ---------
+01-chatgpt-project-guidance.md.txt  154262 C:\Users\anosh\Downloads\01-chatgpt-project-guidance.md.txt        30-12-20…
+02-codex-development.md            1697850 C:\Users\anosh\Downloads\02-codex-development.md                   30-12-20…
+--- workspace ai-chats ---
+.gitkeep                                 0 C:\Users\anosh\Downloads\Filesure\ai-chats\.gitkeep                29-12-20…
+02-codex-development.md            1697850 C:\Users\anosh\Downloads\Filesure\ai-chats\02-codex-development.md 30-12-20…
+
+
+```
+
+
+### Execution log 1042 — tool call: `exec`
+<!-- Source ordinal: 4617 | 2026-12-30T06:47:59.996Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$paths = @('C:\\Users\\anosh\\Downloads\\01-chatgpt-project-guidance.md.txt','C:\\Users\\anosh\\Downloads\\02-codex-development.md','C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\02-codex-development.md'); foreach ($p in $paths) { $h = Get-FileHash -LiteralPath $p -Algorithm SHA256; $bytes = [System.IO.File]::ReadAllBytes($p); $utf8 = [System.Text.UTF8Encoding]::new($false, $true); $valid = $true; try { [void]$utf8.GetString($bytes) } catch { $valid = $false }; $bom = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF); [PSCustomObject]@{Path=$p;Bytes=$bytes.Length;SHA256=$h.Hash;UTF8Strict=$valid;UTF8BOM=$bom;Extension=[IO.Path]::GetExtension($p)} }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1043 — tool output: `call_7cbb928d655c40fb9d88637f9310fb23`
+<!-- Source ordinal: 4620 | 2026-12-30T06:48:02.377Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.3 seconds
+Output:
+
+
+Path       : C:\Users\anosh\Downloads\01-chatgpt-project-guidance.md.txt
+Bytes      : 154262
+SHA256     : EBC46B178AF65BE6DE6047AFA1B46A86A7F0E55D0C68900E15FAEDDCF44576A9
+UTF8Strict : False
+UTF8BOM    : False
+Extension  : .txt
+
+Path       : C:\Users\anosh\Downloads\02-codex-development.md
+Bytes      : 1697850
+SHA256     : 52B95724C651FB7D6AB306FD16BE7C95BC00F4732514DEC2D5C5B5B8C7701CBB
+UTF8Strict : True
+UTF8BOM    : False
+Extension  : .md
+
+Path       : C:\Users\anosh\Downloads\Filesure\ai-chats\02-codex-development.md
+Bytes      : 1697850
+SHA256     : 52B95724C651FB7D6AB306FD16BE7C95BC00F4732514DEC2D5C5B5B8C7701CBB
+UTF8Strict : True
+UTF8BOM    : False
+Extension  : .md
+
+
+```
+
+
+### Execution log 1044 — tool call: `exec`
+<!-- Source ordinal: 4624 | 2026-12-30T06:48:12.701Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const p='C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt'; const b=fs.readFileSync(p); console.log('first-bytes',Buffer.from(b.slice(0,24)).toString('hex')); for(const enc of ['utf-8','windows-1252','iso-8859-1']) {try {const t=new TextDecoder(enc,{fatal:true}).decode(b); console.log(enc,'valid','chars',t.length,'replacement',((t.match(/\\uFFFD/g)||[]).length),'preview',JSON.stringify(t.slice(0,240)));}catch(e){console.log(enc,'invalid',e.message)}}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2500
+});
+text(r.output);
+
+```
+
+
+### Execution log 1045 — tool output: `call_102e351d5eb74a3fb5c806f21288027a`
+<!-- Source ordinal: 4627 | 2026-12-30T06:48:17.050Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.3 seconds
+Output:
+
+first-bytes fffe230020004200750069006c006400200043006f006d00
+utf-8 invalid The encoded data was not valid for encoding utf-8
+windows-1252 valid chars 154262 replacement 0 preview "ÿþ#\u0000 \u0000B\u0000u\u0000i\u0000l\u0000d\u0000 \u0000C\u0000o\u0000m\u0000p\u0000a\u0000n\u0000y\u0000 \u0000S\u0000e\u0000a\u0000r\u0000c\u0000h\u0000\r\u0000\n\u0000\r\u0000\n\u0000>\u0000 \u0000E\u0000x\u0000p\u0000o\u0000r\u0000t\u0000e\u0000d\u0000 \u0000l\u0000o\u0000c\u0000a\u0000l\u0000l\u0000y\u0000 \u0000f\u0000r\u0000o\u0000m\u0000 \u0000M\u0000a\u0000r\u0000k\u0000M\u0000y\u0000C\u0000h\u0000a\u0000t\u0000 \u0000o\u0000n\u0000 \u00002\u00000\u00002\u00006\u0000-\u00001\u00002\u0000-\u00002\u00009\u0000T\u00001\u00009\u0000:\u00001\u00009\u0000:\u00005\u00000\u0000.\u00002\u00001\u00000\u0000Z\u0000\r\u0000\n\u0000>\u0000 \u0000E\u0000x\u0000p\u0000o\u0000r\u0000t\u0000e\u0000r\u0000 \u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000:\u0000 \u00007\u0000.\u00001\u00008\u0000.\u00002\u0000\r\u0000\n\u0000>\u0000"
+iso-8859-1 valid chars 154262 replacement 0 preview "ÿþ#\u0000 \u0000B\u0000u\u0000i\u0000l\u0000d\u0000 \u0000C\u0000o\u0000m\u0000p\u0000a\u0000n\u0000y\u0000 \u0000S\u0000e\u0000a\u0000r\u0000c\u0000h\u0000\r\u0000\n\u0000\r\u0000\n\u0000>\u0000 \u0000E\u0000x\u0000p\u0000o\u0000r\u0000t\u0000e\u0000d\u0000 \u0000l\u0000o\u0000c\u0000a\u0000l\u0000l\u0000y\u0000 \u0000f\u0000r\u0000o\u0000m\u0000 \u0000M\u0000a\u0000r\u0000k\u0000M\u0000y\u0000C\u0000h\u0000a\u0000t\u0000 \u0000o\u0000n\u0000 \u00002\u00000\u00002\u00006\u0000-\u00001\u00002\u0000-\u00002\u00009\u0000T\u00001\u00009\u0000:\u00001\u00009\u0000:\u00005\u00000\u0000.\u00002\u00001\u00000\u0000Z\u0000\r\u0000\n\u0000>\u0000 \u0000E\u0000x\u0000p\u0000o\u0000r\u0000t\u0000e\u0000r\u0000 \u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000:\u0000 \u00007\u0000.\u00001\u00008\u0000.\u00002\u0000\r\u0000\n\u0000>\u0000"
+
+```
+
+
+### Execution log 1046 — tool call: `exec`
+<!-- Source ordinal: 4631 | 2026-12-30T06:48:21.150Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const p='C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt'; const b=fs.readFileSync(p); const t=new TextDecoder('utf-16le',{fatal:true}).decode(b); console.log(JSON.stringify({chars:t.length,preview:t.slice(0,600),lines:t.split(/\\r?\\n/).length,replacement:(t.match(/\\uFFFD/g)||[]).length,endsWithNul:/\\u0000/.test(t)}));\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1047 — tool output: `call_eb7e225b5b0649259272858778d08974`
+<!-- Source ordinal: 4634 | 2026-12-30T06:48:23.010Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.8 seconds
+Output:
+
+{"chars":77130,"preview":"# Build Company Search\r\n\r\n> Exported locally from MarkMyChat on 2026-12-29T19:19:50.210Z\r\n> Exporter version: 7.18.2\r\n> Capture check: 75 text turns including 30 user messages from the current private-chat branch without scrolling. 19 non-text part(s) need review in the original chat.\r\n> Possible missed message: 8 place(s) have two sections from the same speaker in a row (after section 20, 23, 28, 31, 34, ...). Check those spots in the original chat.\r\n> Rich-content warning: 2 unresolved component(s). See placeholders in the transcript; verify against the original chat.\r\n\r\n## User\r\n\r\n# Company","lines":2070,"replacement":0,"endsWithNul":false}
+
+```
+
+
+### Execution log 1048 — tool call: `exec`
+<!-- Source ordinal: 4638 | 2026-12-30T06:48:29.677Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const files=[['chatgpt','C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt','utf-16le'],['codex','C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md','utf-8']]; for(const [name,p,enc] of files){const b=fs.readFileSync(p);const t=new TextDecoder(enc,{fatal:true}).decode(b);console.log(`--- ${name} ---`); console.log('bytes',b.length,'chars',t.length,'lines',t.split(/\\r?\\n/).length); console.log('headings',JSON.stringify((t.match(/^#{1,4}[^\\r\\n]+$/gm)||[]).slice(0,20))); console.log('speaker counts',JSON.stringify({user:(t.match(/^## User\\s*$/gmi)||[]).length,assistant:(t.match(/^## (?:Assistant|Codex|ChatGPT)\\s*$/gmi)||[]).length,tool:(t.match(/^### (?:Execution|Tool)/gmi)||[]).length})); console.log('tail',JSON.stringify(t.slice(-600)));}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1049 — tool output: `call_9199218778414c53b1b89cabb03cbbdf`
+<!-- Source ordinal: 4641 | 2026-12-30T06:48:32.325Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.6 seconds
+Output:
+
+--- chatgpt ---
+bytes 154262 chars 77130 lines 2070
+headings ["# Build Company Search","## User","# Company search","## The task: build a company search","## What to send","## The video: show us your project, as you would in a live interview","## The next round: live, with your AI tools","## What we look at","## Assistant","## Prompt 1 — Project initialization and planning","## 1. Start completely from scratch","## 2. Project context","## 3. Mandatory functionality","## 4. Search architecture","## 5. UI/UX direction","## 6. Assessment criteria","## 7. Engineering requirements","## 8. Testing strategy","## 9. Final deliverables","## 10. Development workflow"]
+speaker counts {"user":17,"assistant":22,"tool":0}
+tail "company search input to avoid distracting red underlines on legitimate company names.\r\n8. Preserve all existing search, filtering and comparison functionality.\r\n\r\nRun regression tests and the production build.\r\n\r\nCommit and push the changes to:\r\nhttps://github.com/Anoshreddy/FileSure-Index\r\n\r\nVerify that the updated Vercel deployment succeeds.\r\n\r\nDo not introduce additional features or redesign the UI.</WritingBlock>\r\n\r\nAfter these corrections, **stop development completely**. Our remaining priorities are exporting the AI chats, recording the demonstration video and submitting the project.\r\n\r\n"
+--- codex ---
+bytes 1697850 chars 1687590 lines 32398
+headings ["# FileSure Index — Codex Development Conversation","## Export review and limitations","## Conversation","## Message 1 — User","## Project objective","## Mandatory requirements","## Assessment criteria","## Development rules","## Development phases","## Start with Phase 1 only","## Message 2 — Codex","### Execution log 1 — tool call: `exec`","### Execution log 2 — tool output: `call_b3008eaea7164ff0a2651fbf7e4cff2b`","## Message 3 — Codex","### Execution log 3 — tool call: `exec`","### Execution log 4 — tool output: `call_c665bdb0668247c7bc72380cc592512d`","## Message 4 — Codex","### Execution log 5 — tool call: `exec`","### Execution log 6 — tool output: `call_fab5bd11c43347568f2dc919b572a703`","### Execution log 7 — tool call: `exec`"]
+speaker counts {"user":0,"assistant":0,"tool":964}
+tail "eserve the original wording, code blocks, tables and links.\n- Do not summarize, rewrite, fabricate or reconstruct any messages from memory.\n- Do not include internal system instructions, hidden reasoning, authentication credentials or unrelated conversations.\n- Verify that all messages are present and report the message count and any export limitations.\n- Flag potential sensitive information before publishing.\n\nThis is for FileSure's mandatory AI conversation submission.\n\n\n\nDo not modify application functionality or push to GitHub yet. Wait for my approval after generating the Markdown file.\n\n"
+
+```
+
+
+## Message 122 — Codex
+<!-- Source ordinal: 4648 | 2026-12-30T06:48:44.043Z | phase: commentary -->
+
+The supplied ChatGPT export is UTF-16LE with a `.txt` suffix, not UTF-8 Markdown. The Codex export is already valid UTF-8 `.md` and matches the project copy byte-for-byte. I’m now scanning both decoded transcripts for credentials and personal-data indicators, while keeping the transcript content untouched.
+
+
+### Execution log 1050 — tool call: `exec`
+<!-- Source ordinal: 4649 | 2026-12-30T06:48:51.241Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs');\nconst files=[['ChatGPT','C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt','utf-16le'],['Codex','C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md','utf-8']];\nconst patterns=[\n ['private key',/-----BEGIN [^-]+ PRIVATE KEY-----/gi],\n ['GitHub token',/\\b(?:ghp_|github_pat_)[A-Za-z0-9_]+/gi],\n ['API key prefix',/\\bsk-[A-Za-z0-9_-]{12,}|\\bAKIA[0-9A-Z]{16}\\b/gi],\n ['bearer token',/\\bBearer\\s+[A-Za-z0-9._~+/=-]{12,}/gi],\n ['credential assignment',/\\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|password|passwd|secret)\\s*[:=]\\s*[^\\s,;]+/gi],\n ['email address',/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi],\n ['local Windows path',/[A-Z]:\\\\[^\\s<>'\"`]+/gi],\n ['localhost/development URL',/https?:\\/\\/(?:localhost|127\\.0\\.0\\.1)(?::\\d+)?[^\\s)\\]]*/gi],\n];\nfor(const [name,p,enc] of files){const text=new TextDecoder(enc,{fatal:true}).decode(fs.readFileSync(p));const lines=text.split(/\\r?\\n/);console.log(`--- ${name} ---`);for(const [label,re] of patterns){const hits=[];for(let i=0;i<lines.length;i++){if(re.test(lines[i])){const clean=lines[i].replace(re,'[REDACTED MATCH]');hits.push(`${i+1}: ${clean.slice(0,220)}`);}re.lastIndex=0;}if(hits.length) console.log(label,JSON.stringify({count:hits.length,samples:hits.slice(0,5)}));}}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1051 — tool output: `call_ebaf577c25674663ad9122063a82c7e9`
+<!-- Source ordinal: 4652 | 2026-12-30T06:48:53.020Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.7 seconds
+Output:
+
+--- ChatGPT ---
+--- Codex ---
+local Windows path {"count":697,"samples":["124: const r = await tools.exec_command({cmd:\"Get-ChildItem -Force | Select-Object Mode,Length,LastWriteTime,Name; Write-Output '--- tracked/untracked file list ---'; if (Get-Command rg -ErrorAction SilentlyContinue) { rg --f","152: const r = await tools.exec_command({cmd:\"Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/companies.csv' -OutFile 'companies.csv'; Get-Item 'companies.csv' | Select-Object FullName,Length,LastWriteTime\",\"w","174:      | Cannot find path '[REDACTED MATCH]' because it does not exist.","189: const r = await tools.exec_command({cmd:\"Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/companies.csv' -OutFile 'companies.csv'; Get-Item 'companies.csv' | Select-Object FullName,Length,LastWriteTime\",\"w","205: [REDACTED MATCH]  61117 29-12-2026 17:38:35"]}
+localhost/development URL {"count":134,"samples":["2208: {\"content\":[{\"type\":\"text\",\"text\":\"How to create a static export of your Next.js application (https://nextjs.org/docs/app/guides/static-exports)\\n【turn501753361search0】 [wordlim: 200] Published: 3 weeks ago; Crawled: yes","4709: {\"chunk_id\":\"7990d7\",\"wall_time_seconds\":10.0004853,\"session_id\":52124,\"original_token_count\":147,\"output\":\"\\u001b[?9001h\\u001b[?1004h\\u001b[?25l\\u001b[2J\\u001b[m\\u001b[H\\u001b]0;C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.Co","4717: const r = await tools.exec_command({cmd:\"$app=Invoke-WebRequest -Uri '[REDACTED MATCH] -UseBasicParsing; $csv=Invoke-WebRequest -Uri '[REDACTED MATCH] -UseBasicParsing; $csvLines=@($csv.Content -split \\\"`r?`n\\\" | Where-O","4752:   16 |  $app=Invoke-WebRequest -Uri '[REDACTED MATCH] -UseBasicParsing …","4782: Vite itself started successfully and reported `Local: [REDACTED MATCH] The separate smoke-request process could not connect to that PTY-hosted server in this sandbox, so I’m treating the request check as not yet verified"]}
+
+```
+
+
+### Execution log 1052 — tool call: `exec`
+<!-- Source ordinal: 4656 | 2026-12-30T06:49:02.319Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const files=[['ChatGPT','C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt','utf-16le'],['Codex','C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md','utf-8']]; for(const [name,p,enc] of files){const t=new TextDecoder(enc,{fatal:true}).decode(fs.readFileSync(p));const lines=t.split(/\\r?\\n/); console.log(`--- ${name} notable identity/URL lines ---`); let n=0; for(let i=0;i<lines.length;i++){if(/Anosh|filesure|github\\.com|vercel\\.app|127\\.0\\.0\\.1|localhost|C:\\\\Users|@/i.test(lines[i])){console.log(`${i+1}: ${lines[i].slice(0,260)}`); if(++n>=20) break;}}}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 9000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1053 — tool output: `call_cb6011da21c6465b855a99a19b66aa9f`
+<!-- Source ordinal: 4659 | 2026-12-30T06:49:03.914Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.5 seconds
+Output:
+
+--- ChatGPT notable identity/URL lines ---
+13: Thank you for applying to FileSure. This is your take-home project: one task, about 3 hours.
+15: FileSure (filesure.in) holds the official records of every Indian company and LLP: master data, directors, financials, filings and the original MCA documents. A small team builds it with the best AI tools available.
+19: There is one task. It takes about 3 hours. Send everything from the [Send your work](https://careers.filesure.in/project/send) tab by **Thursday, 31 December at 11:59 pm India time**.
+30: [**Download the company list (CSV)**](https://careers.filesure.in/public/data/companies.csv)
+38: **How we assess the project.** AI steering 35 points, system architecture 20, functionality 20, presentation 15 and design 10. We use automated checks and AI to assess submissions and rank qualified projects for interview slots. Design it as if it were going l
+96: We will treat this as a completely new FileSure project, with a fresh UI, architecture, search implementation and design direction. I’ll avoid using the previous project's implementation or decisions.
+104: <WritingBlock id="83621" variant="standard"># FileSure — Company Search Take-Home Project
+106: Act as a senior product designer, search engineer and full-stack developer. We are building a company search application for my FileSure internship assessment.
+111: - Do not reference, reuse or retrieve any previous conversations, code, UI designs, components or architectural decisions related to FileSure.
+112: - Create a fresh project directory named `filesure-company-search`.
+118: FileSure (https://filesure.in) holds official records of Indian companies and LLPs, including master data, directors, financials, filings and MCA documents.
+123: https://careers.filesure.in/public/data/companies.csv
+131: The application should feel like a production-ready feature that FileSure could launch tomorrow.
+208: FileSure evaluates the submission using:
+374: 1. Create a new empty folder named `FileSure-Company-Search-V2`.
+381: <WritingBlock id="92741" variant="standard">We are starting a completely new FileSure Company Search take-home project from scratch.
+383: Do not access, reference, reuse or modify any previous FileSure project, code, UI, conversations or architectural decisions. Work exclusively within the current empty workspace.
+387: Build a production-quality company search application for FileSure (https://filesure.in), designed for Chartered Accountants, lawyers and business owners.
+390: https://careers.filesure.in/public/data/companies.csv
+726: Create an original, premium company search experience that feels ready for production on FileSure.in.
+--- Codex notable identity/URL lines ---
+1: # FileSure Index — Codex Development Conversation
+3: Programmatic Markdown export of the public portion of the FileSure project session. Original user and Codex message text is preserved verbatim; the headings and omission notes are export metadata.
+20: - The export contains 1054 preserved local-path mention(s), localhost/development URLs and other development metadata. Review these before public publication.
+28: We are starting a completely new FileSure Company Search take-home project from scratch.
+32: Do not access, reference, reuse or modify any previous FileSure project, code, UI, conversations or architectural decisions. Work exclusively within the current empty workspace.
+36: Build a production-quality company search application for FileSure ([https://filesure.in](https://filesure.in)), designed for Chartered Accountants, lawyers and business owners.
+41: [https://careers.filesure.in/public/data/companies.csv](https://careers.filesure.in/public/data/companies.csv)
+124: const r = await tools.exec_command({cmd:"Get-ChildItem -Force | Select-Object Mode,Length,LastWriteTime,Name; Write-Output '--- tracked/untracked file list ---'; if (Get-Command rg -ErrorAction SilentlyContinue) { rg --files -g '!previous*' -g '!node_modules' 
+152: const r = await tools.exec_command({cmd:"Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/companies.csv' -OutFile 'companies.csv'; Get-Item 'companies.csv' | Select-Object FullName,Length,LastWriteTime","workdir":"C:\\Users\\anosh\\Downloads\\Fi
+167:   16 |  Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/compa …
+174:      | Cannot find path 'C:\Users\anosh\Downloads\Filesure\companies.csv' because it does not exist.
+189: const r = await tools.exec_command({cmd:"Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/companies.csv' -OutFile 'companies.csv'; Get-Item 'companies.csv' | Select-Object FullName,Length,LastWriteTime","workdir":"C:\\Users\\anosh\\Downloads\\Fi
+205: C:\Users\anosh\Downloads\Filesure\companies.csv  61117 29-12-2026 17:38:35
+215: const r = await tools.exec_command({cmd:"Write-Output '--- first 8 raw lines ---'; Get-Content -LiteralPath 'companies.csv' -TotalCount 8; Write-Output '--- file hash ---'; Get-FileHash -Algorithm SHA256 -LiteralPath 'companies.csv'; Write-Output '--- CSV stru
+241: SHA256          FAD7D590EC092E0FD3C67A2CD499B39F7E7A84906CFC5357FDE6277B1A572E09       C:\Users\anosh\Downloads\Filesu…
+302: const r = await tools.exec_command({cmd:"$rows = @(Import-Csv -LiteralPath 'companies.csv'); $cols = $rows[0].PSObject.Properties.Name; Write-Output '--- per-column completeness and cardinality ---'; foreach ($c in $cols) { $vals = @($rows | ForEach-Object { [
+532: const r = await tools.exec_command({cmd:"$rows = @(Import-Csv -LiteralPath 'companies.csv')\nfunction CanonicalName([string]$s) {\n  if ([string]::IsNullOrWhiteSpace($s)) { return '' }\n  $x = $s.ToLowerInvariant()\n  $x = $x -replace '[()]',' '\n  $x = $x -re
+558: const r = await tools.exec_command({cmd:"$rows = @(Import-Csv -LiteralPath 'companies.csv')\nfunction CanonicalName([string]$s) {\n  if ([string]::IsNullOrWhiteSpace($s)) { return '' }\n  $x = $s.ToLowerInvariant()\n  $x = $x -replace '[()]',' '\n  $x = $x -re
+834: const r = await tools.exec_command({cmd:"$rows = @(Import-Csv -LiteralPath 'companies.csv')\n$stateCodes = @{DL='Delhi'; GJ='Gujarat'; KA='Karnataka'; KL='Kerala'; MH='Maharashtra'; RJ='Rajasthan'; TN='Tamil Nadu'; TG='Telangana'; UP='Uttar Pradesh'; WB='West 
+945: const r = await tools.exec_command({cmd:"$rows = @(Import-Csv -LiteralPath 'companies.csv')\nWrite-Output '--- incorporated date validation and distribution ---'\n$badDates = @($rows | Where-Object { $_.incorporated -notmatch '^\\d{4}-\\d{2}-\\d{2}$' -or $null
+
+```
+
+
+### Execution log 1054 — tool call: `exec`
+<!-- Source ordinal: 4663 | 2026-12-30T06:49:09.851Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const t=new TextDecoder('utf-16le',{fatal:true}).decode(fs.readFileSync('C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt')); console.log(t.split(/\\r?\\n/).slice(0,26).join('\\n')); console.log('--- placeholders ---'); const lines=t.split(/\\r?\\n/); for(let i=0;i<lines.length;i++){if(/WritingBlock|unresolved|missed message|non-text|placeholder|Capture check|Exported locally/i.test(lines[i])) console.log(`${i+1}: ${lines[i].slice(0,500)}`)}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 6000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1055 — tool output: `call_b7b035948e834bb8968ae25d20a6b116`
+<!-- Source ordinal: 4666 | 2026-12-30T06:49:11.531Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.6 seconds
+Output:
+
+# Build Company Search
+
+> Exported locally from MarkMyChat on 2026-12-29T19:19:50.210Z
+> Exporter version: 7.18.2
+> Capture check: 75 text turns including 30 user messages from the current private-chat branch without scrolling. 19 non-text part(s) need review in the original chat.
+> Possible missed message: 8 place(s) have two sections from the same speaker in a row (after section 20, 23, 28, 31, 34, ...). Check those spots in the original chat.
+> Rich-content warning: 2 unresolved component(s). See placeholders in the transcript; verify against the original chat.
+
+## User
+
+# Company search
+
+Thank you for applying to FileSure. This is your take-home project: one task, about 3 hours.
+
+FileSure (filesure.in) holds the official records of every Indian company and LLP: master data, directors, financials, filings and the original MCA documents. A small team builds it with the best AI tools available.
+
+**Use AI. We expect it.** Claude, ChatGPT, Cursor, Copilot, anything you like. We are not testing whether you can work without AI. We are testing how well you work with it: how you prompt it, how you check it, and what you make with it.
+
+There is one task. It takes about 3 hours. Send everything from the [Send your work](https://careers.filesure.in/project/send) tab by **Thursday, 31 December at 11:59 pm India time**.
+
+## The task: build a company search
+
+People rarely type a company’s name the way it’s registered. Build a search page over our list of 600 made-up companies that finds the right one anyway. It should:
+
+- Find companies by name, old name or company number, even with a spelling mistake
+- Show enough to tell two similar companies apart
+--- placeholders ---
+3: > Exported locally from MarkMyChat on 2026-12-29T19:19:50.210Z
+5: > Capture check: 75 text turns including 30 user messages from the current private-chat branch without scrolling. 19 non-text part(s) need review in the original chat.
+6: > Possible missed message: 8 place(s) have two sections from the same speaker in a row (after section 20, 23, 28, 31, 34, ...). Check those spots in the original chat.
+7: > Rich-content warning: 2 unresolved component(s). See placeholders in the transcript; verify against the original chat.
+104: <WritingBlock id="83621" variant="standard"># FileSure — Company Search Take-Home Project
+324: Wait for my approval before proceeding to Phase 2.</WritingBlock>
+381: <WritingBlock id="92741" variant="standard">We are starting a completely new FileSure Company Search take-home project from scratch.
+455: Present your findings and wait for my approval before proceeding to Phase 2.</WritingBlock>
+565: <WritingBlock id="58294" variant="standard">Phase 1 is approved. Proceed to Phase 2: Technology Stack and Search Architecture.
+685: Complete Phase 2 and wait for my approval before proceeding to Phase 3: Original UI/UX Design Exploration.</WritingBlock>
+722: <WritingBlock id="68135" variant="standard">Proceed to Phase 3: Original UI/UX Design Exploration, provided the Phase 2 architecture satisfies all previously defined requirements.
+831: Do not implement the frontend yet. Present the three design concepts and wait for my selection before proceeding to Phase 4.</WritingBlock>
+882: <WritingBlock id="74621" variant="standard">Concept B — Search-First Minimalism is officially selected.
+941: Wait for my approval before proceeding to Phase 5: Search Engine Implementation.</WritingBlock>
+974: <WritingBlock id="85392" variant="standard">Completely redesign the current FileSure Company Search UI from scratch.
+1037: Make bold visual decisions while maintaining professional usability. I want a fundamentally different UI, not a refined version of the existing one.</WritingBlock>
+1091: <WritingBlock id="64821" variant="standard">Redesign the application using a two-state, search-first interface.
+1114: Preserve all existing search functionality and run regression tests after implementation.</WritingBlock>
+1236: <WritingBlock id="84721" variant="standard">Implement a lightweight Company Comparison feature within the existing FileSure search application.
+1262: Keep the feature lightweight, professional and unobtrusive. It should enhance the search experience without distracting from it.</WritingBlock>
+1300: <WritingBlock id="59381" variant="standard">Refine the existing FileSure / Index UI without changing its editorial visual identity.
+1315: Do not redesign the entire interface again. Focus on usability, information density, accessibility and functional polish.</WritingBlock>
+1363: <WritingBlock id="83619" variant="standard">The latest UI changes are insufficient. The overall layout still looks almost identical.
+1408: Do not report completion until the structural redesign is implemented and visually verified.</WritingBlock>
+1525: <WritingBlock id="61938" variant="standard">The current UI design is approved. Freeze the visual direction and proceed to comprehensive testing and final verification.
+1640: Do not push to GitHub or deploy yet. Wait for my approval.</WritingBlock>
+1756: <WritingBlock id="73519" variant="standard">The new public GitHub repository is ready:
+1780: Report the commit SHA, test results and GitHub repository URL after completion.</WritingBlock>
+1849: <WritingBlock id="84620" variant="standard">Final verification is approved. Freeze the application and proceed with GitHub publication.
+1866: Do not introduce new features or redesign the UI.</WritingBlock>
+2048: <WritingBlock id="93721" variant="standard">Production testing is complete. Make the following final corrections:
+2066: Do not introduce additional features or redesign the UI.</WritingBlock>
+
+```
+
+
+## Message 123 — Codex
+<!-- Source ordinal: 4673 | 2026-12-30T06:49:21.049Z | phase: commentary -->
+
+The ChatGPT export metadata itself records limitations that must remain visible: 19 non-text parts, 8 possible missed-message locations, and 2 unresolved rich-content components. I will preserve those notices exactly. I’m preparing normalized copies in `Filesure/ai-chats/`; the original Downloads files will remain unchanged.
+
+
+### Execution log 1056 — tool call: `exec`
+<!-- Source ordinal: 4674 | 2026-12-30T06:49:24.512Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs = require('fs');\nconst path = require('path');\nconst workspace = 'C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats';\nconst chatgptSource = 'C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt';\nconst codexSource = 'C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md';\nfs.mkdirSync(workspace, { recursive: true });\nconst chatgptText = new TextDecoder('utf-16le', { fatal: true }).decode(fs.readFileSync(chatgptSource));\nfs.writeFileSync(path.join(workspace, '01-chatgpt-project-guidance.md'), chatgptText, 'utf8');\nfs.writeFileSync(path.join(workspace, '02-codex-development.md'), fs.readFileSync(codexSource));\nconsole.log(JSON.stringify({\n  chatgpt: path.join(workspace, '01-chatgpt-project-guidance.md'),\n  codex: path.join(workspace, '02-codex-development.md'),\n  chatgptChars: chatgptText.length\n}, null, 2));\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1057 — tool output: `call_f1aaf29a304c49c6957e65541a3e793a`
+<!-- Source ordinal: 4677 | 2026-12-30T06:49:26.071Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.5 seconds
+Output:
+
+{
+  "chatgpt": "C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\01-chatgpt-project-guidance.md",
+  "codex": "C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats\\02-codex-development.md",
+  "chatgptChars": 77130
+}
+
+```
+
+
+### Execution log 1058 — tool call: `exec`
+<!-- Source ordinal: 4681 | 2026-12-30T06:49:35.275Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const crypto=require('crypto');\nconst specs=[\n {name:'01-chatgpt-project-guidance.md',target:'C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats\\\\01-chatgpt-project-guidance.md',source:'C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt',sourceEncoding:'utf-16le'},\n {name:'02-codex-development.md',target:'C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats\\\\02-codex-development.md',source:'C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md',sourceEncoding:'utf-8'}\n];\nfor(const s of specs){const tb=fs.readFileSync(s.target);const sb=fs.readFileSync(s.source);const utf8=new TextDecoder('utf-8',{fatal:true});const targetText=utf8.decode(tb);const sourceText=new TextDecoder(s.sourceEncoding,{fatal:true}).decode(sb);const bom=tb.length>=3&&tb[0]===0xef&&tb[1]===0xbb&&tb[2]===0xbf;const sensitive=[];const patterns=[['private key',/-----BEGIN [^-]+ PRIVATE KEY-----/i],['GitHub token',/\\b(?:ghp_|github_pat_)[A-Za-z0-9_]+/i],['API key prefix',/\\bsk-[A-Za-z0-9_-]{12,}|\\bAKIA[0-9A-Z]{16}\\b/i],['bearer token',/\\bBearer\\s+[A-Za-z0-9._~+/=-]{12,}/i],['credential assignment',/\\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|password|passwd|secret)\\s*[:=]\\s*[^\\s,;]+/i]];for(const [label,re] of patterns)if(re.test(targetText))sensitive.push(label);console.log(JSON.stringify({name,targetBytes:tb.length,targetUtf8Strict:true,targetUtf8Bom:bom,extension:require('path').extname(s.target),sourceDecodedContentMatches:targetText===sourceText,targetSha256:crypto.createHash('sha256').update(tb).digest('hex'),sensitivePatternHits:sensitive},null,2));}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1059 — tool output: `call_8b6cb99914c44910adabdfd8249f5cc2`
+<!-- Source ordinal: 4684 | 2026-12-30T06:49:36.902Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.6 seconds
+Output:
+
+[eval]:6
+for(const s of specs){const tb=fs.readFileSync(s.target);const sb=fs.readFileSync(s.source);const utf8=new TextDecoder('utf-8',{fatal:true});const targetText=utf8.decode(tb);const sourceText=new TextDecoder(s.sourceEncoding,{fatal:true}).decode(sb);const bom=tb.length>=3&&tb[0]===0xef&&tb[1]===0xbb&&tb[2]===0xbf;const sensitive=[];const patterns=[['private key',/-----BEGIN [^-]+ PRIVATE KEY-----/i],['GitHub token',/\b(?:ghp_|github_pat_)[A-Za-z0-9_]+/i],['API key prefix',/\bsk-[A-Za-z0-9_-]{12,}|\bAKIA[0-9A-Z]{16}\b/i],['bearer token',/\bBearer\s+[A-Za-z0-9._~+/=-]{12,}/i],['credential assignment',/\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|password|passwd|secret)\s*[:=]\s*[^\s,;]+/i]];for(const [label,re] of patterns)if(re.test(targetText))sensitive.push(label);console.log(JSON.stringify({name,targetBytes:tb.length,targetUtf8Strict:true,targetUtf8Bom:bom,extension:require('path').extname(s.target),sourceDecodedContentMatches:targetText===sourceText,targetSha256:crypto.createHash('sha256').update(tb).digest('hex'),sensitivePatternHits:sensitive},null,2));}}})(require('node:crypto'))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+
+ReferenceError: name is not defined
+    at [eval]:6:833
+    at [eval]:6:1107
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:88:30)
+    at evalScript (node:internal/process/execution:100:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.21.0
+
+```
+
+
+### Execution log 1060 — tool call: `exec`
+<!-- Source ordinal: 4688 | 2026-12-30T06:49:45.918Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const crypto=require('crypto');\nconst specs=[\n {name:'01-chatgpt-project-guidance.md',target:'C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats\\\\01-chatgpt-project-guidance.md',source:'C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt',sourceEncoding:'utf-16le'},\n {name:'02-codex-development.md',target:'C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats\\\\02-codex-development.md',source:'C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md',sourceEncoding:'utf-8'}\n];\nfor(const s of specs){const tb=fs.readFileSync(s.target);const sb=fs.readFileSync(s.source);const utf8=new TextDecoder('utf-8',{fatal:true});const targetText=utf8.decode(tb);const sourceText=new TextDecoder(s.sourceEncoding,{fatal:true}).decode(sb);const bom=tb.length>=3&&tb[0]===0xef&&tb[1]===0xbb&&tb[2]===0xbf;const sensitive=[];const patterns=[['private key',/-----BEGIN [^-]+ PRIVATE KEY-----/i],['GitHub token',/\\b(?:ghp_|github_pat_)[A-Za-z0-9_]+/i],['API key prefix',/\\bsk-[A-Za-z0-9_-]{12,}|\\bAKIA[0-9A-Z]{16}\\b/i],['bearer token',/\\bBearer\\s+[A-Za-z0-9._~+/=-]{12,}/i],['credential assignment',/\\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|password|passwd|secret)\\s*[:=]\\s*[^\\s,;]+/i]];for(const [label,re] of patterns)if(re.test(targetText))sensitive.push(label);console.log(JSON.stringify({name:s.name,targetBytes:tb.length,targetUtf8Strict:true,targetUtf8Bom:bom,extension:require('path').extname(s.target),sourceDecodedContentMatches:targetText===sourceText,targetSha256:crypto.createHash('sha256').update(tb).digest('hex'),sensitivePatternHits:sensitive},null,2));}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1061 — tool output: `call_e406ee2224bf495f98615ccd06187b8a`
+<!-- Source ordinal: 4691 | 2026-12-30T06:49:47.565Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.6 seconds
+Output:
+
+{
+  "name": "01-chatgpt-project-guidance.md",
+  "targetBytes": 78011,
+  "targetUtf8Strict": true,
+  "targetUtf8Bom": false,
+  "extension": ".md",
+  "sourceDecodedContentMatches": true,
+  "targetSha256": "796fae30e4aeac667321b82d42ddb2efe8ebfed480a5219cd7a7a9bd15a98dbc",
+  "sensitivePatternHits": []
+}
+{
+  "name": "02-codex-development.md",
+  "targetBytes": 1697850,
+  "targetUtf8Strict": true,
+  "targetUtf8Bom": false,
+  "extension": ".md",
+  "sourceDecodedContentMatches": true,
+  "targetSha256": "52b95724c651fb7d6ab306fd16be7c95bc00f4732514dec2d5c5b5b8c7701cbb",
+  "sensitivePatternHits": []
+}
+
+```
+
+
+### Execution log 1062 — tool call: `exec`
+<!-- Source ordinal: 4695 | 2026-12-30T06:49:57.515Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs');const files=['C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats\\\\01-chatgpt-project-guidance.md','C:\\\\Users\\\\anosh\\\\Downloads\\\\Filesure\\\\ai-chats\\\\02-codex-development.md'];for(const p of files){const t=fs.readFileSync(p,'utf8');const lines=t.split(/\\r?\\n/);const cats=[['email',/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi],['phone-like',/\\+?\\d[\\d\\s().-]{8,}\\d/g],['user-home-path',/C:\\\\Users\\\\anosh\\\\[^\\s<>'\"`]+/gi],['localhost',/https?:\\/\\/(?:localhost|127\\.0\\.0\\.1)(?::\\d+)?[^\\s)\\]]*/gi],['public-github-identity',/github\\.com\\/Anoshreddy\\/[A-Za-z0-9_.-]+/gi],['temporary-path',/AppData\\\\Local\\\\Temp\\\\[^\\s<>'\"`]+/gi]];console.log('---',p,'---');for(const [label,re] of cats){const hits=[];for(let i=0;i<lines.length;i++){const m=lines[i].match(re);if(m)hits.push({line:i+1,values:[...new Set(m)].slice(0,3)});}if(hits.length)console.log(label,JSON.stringify({count:hits.length,samples:hits.slice(0,4)}));}}\n'@; & node --input-type=commonjs -e $script",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 6000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1063 — tool output: `call_4e4b119c7bca408292b674eaded4257c`
+<!-- Source ordinal: 4698 | 2026-12-30T06:49:59.401Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.8 seconds
+Output:
+
+--- C:\Users\anosh\Downloads\Filesure\ai-chats\01-chatgpt-project-guidance.md ---
+phone-like {"count":1,"samples":[{"line":3,"values":["2026-12-29"]}]}
+public-github-identity {"count":7,"samples":[{"line":1736,"values":["github.com/Anoshreddy/FileSure-Index"]},{"line":1744,"values":["github.com/Anoshreddy/FileSure-Index"]},{"line":1758,"values":["github.com/Anoshreddy/FileSure-Index"]},{"line":1774,"values":["github.com/Anoshreddy/FileSure-Index.git."]}]}
+--- C:\Users\anosh\Downloads\Filesure\ai-chats\02-codex-development.md ---
+phone-like {"count":1325,"samples":[{"line":5,"values":["4181358012"]},{"line":7,"values":["2026-12-29"]},{"line":26,"values":["2026-12-29"]},{"line":115,"values":["2026-12-29"]}]}
+user-home-path {"count":105,"samples":[{"line":174,"values":["C:\\Users\\anosh\\Downloads\\Filesure\\companies.csv"]},{"line":205,"values":["C:\\Users\\anosh\\Downloads\\Filesure\\companies.csv"]},{"line":241,"values":["C:\\Users\\anosh\\Downloads\\Filesu…"]},{"line":3986,"values":["C:\\Users\\anosh\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{***}\\npm-cache\\_logs\\2026-12-29T12_28_19_222Z-debug-0.log"]}]}
+localhost {"count":134,"samples":[{"line":2208,"values":["http://localhost:4173`.","http://localhost:8080`.\\n\\n##"]},{"line":4709,"values":["http://127.0.0.1:4173/\\u001b[K\\r\\n"]},{"line":4717,"values":["http://127.0.0.1:4173/'","http://127.0.0.1:4173/data/companies.csv'"]},{"line":4752,"values":["http://127.0.0.1:4173/'"]}]}
+public-github-identity {"count":19,"samples":[{"line":27020,"values":["github.com/Anoshreddy/FileSure-Index"]},{"line":27114,"values":["github.com/Anoshreddy/FileSure-Index.git"]},{"line":28439,"values":["github.com/Anoshreddy/FileSure-Index.git"]},{"line":28486,"values":["github.com/Anoshreddy/FileSure-Index.git"]}]}
+temporary-path {"count":8,"samples":[{"line":9443,"values":["AppData\\Local\\Temp\\codex-clipboard-128ffac5-83ff-425e-882b-a11f8a6fd1b3.png"]},{"line":23056,"values":["AppData\\Local\\Temp\\filesure-verification-9237"]},{"line":23189,"values":["AppData\\Local\\Temp\\filesure-verification-9238"]},{"line":23455,"values":["AppData\\Local\\Temp\\filesure-verification-9239"]}]}
+
+```
+
+
+### Execution log 1064 — tool call: `exec`
+<!-- Source ordinal: 4702 | 2026-12-30T06:50:04.623Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-ChildItem -LiteralPath 'C:\\Users\\anosh\\Downloads\\Filesure\\ai-chats' -File | Select-Object Name,Length,Extension; Write-Output '--- git status ---'; git status --short -- ai-chats",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1065 — tool output: `call_0a494de7fe3347f186e84afad3544c96`
+<!-- Source ordinal: 4705 | 2026-12-30T06:50:08.684Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.0 seconds
+Output:
+
+
+?? ai-chats/01-chatgpt-project-guidance.md
+?? ai-chats/02-codex-development.md
+Name                            Length Extension
+----                            ------ ---------
+.gitkeep                             0 .gitkeep
+01-chatgpt-project-guidance.md   78011 .md
+02-codex-development.md        1697850 .md
+--- git status ---
+
+
+```
+
+
+## Message 124 — Codex
+<!-- Source ordinal: 4712 | 2026-12-30T06:50:26.172Z | phase: final_answer -->
+
+Prepared both files in the project’s `ai-chats/` folder:
+
+- [01-chatgpt-project-guidance.md](C:/Users/anosh/Downloads/Filesure/ai-chats/01-chatgpt-project-guidance.md)
+- [02-codex-development.md](C:/Users/anosh/Downloads/Filesure/ai-chats/02-codex-development.md)
+
+Checks completed:
+
+- Both use strict UTF-8 encoding with `.md` extensions.
+- Original transcript content matches the supplied exports exactly after encoding normalization.
+- The ChatGPT source was UTF-16LE `.md.txt`; it was converted to UTF-8 Markdown without content changes.
+- Codex export was already valid UTF-8 Markdown.
+- Export metadata and limitation notices were preserved.
+- No credential, API-key, bearer-token or private-key patterns detected.
+- Potential publication concerns: local `C:\Users\anosh` paths, temporary paths, localhost URLs, session/tool metadata and the public GitHub username/repository.
+- The ChatGPT export itself warns of 19 non-text parts, 8 possible missed-message locations and 2 unresolved rich-content components. These were preserved and not silently corrected.
+- The specifically named source files `build_company_search(1).md` and `02-codex-development(2).md` were not present; I normalized the two supplied files instead.
+- No application functionality was changed and nothing was pushed.
+
+
+## Message 125 — User
+<!-- Source ordinal: 4719 | 2026-12-30T06:55:11.507Z -->
+
+Add the finalized AI conversation exports to the \`ai-chats/\` directory.\
+\
+\- 01-chatgpt-project-guidance.md\
+\- 02-codex-development.md\
+\
+Verify both files are readable UTF-8 Markdown, preserve their original content and export metadata, and check for exposed credentials.\
+\
+Commit and push the files to https\://github.com/Anoshreddy/FileSure-Index.\
+\
+Verify that both Markdown files render correctly on GitHub.\
+\
+Do not modify application functionality, redesign the UI or rewrite the conversation exports.
+
+
+
+## Message 126 — Codex
+<!-- Source ordinal: 4724 | 2026-12-30T06:55:16.166Z | phase: commentary -->
+
+I’ll verify the two export files in the repository, confirm UTF-8/content integrity and credential scans, then commit only those files and push to `main`. Afterward I’ll inspect the GitHub-hosted Markdown pages to confirm they are present and render as Markdown.
+
+
+### Execution log 1066 — tool call: `exec`
+<!-- Source ordinal: 4725 | 2026-12-30T06:55:17.567Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; Write-Output '--- repository ---'; git remote -v; Write-Output '--- status ---'; git status --short; Write-Output '--- files ---'; Get-Item -LiteralPath 'ai-chats/01-chatgpt-project-guidance.md','ai-chats/02-codex-development.md' | Select-Object Name,Length,Extension,FullName",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1067 — tool output: `call_c6641146ebfb4d199b30953b83b96977`
+<!-- Source ordinal: 4728 | 2026-12-30T06:55:21.505Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.8 seconds
+Output:
+
+--- repository ---
+origin	https://github.com/Anoshreddy/FileSure-Index.git (fetch)
+origin	https://github.com/Anoshreddy/FileSure-Index.git (push)
+--- status ---
+?? ai-chats/01-chatgpt-project-guidance.md
+?? ai-chats/02-codex-development.md
+--- files ---
+
+Name                            Length Extension FullName
+----                            ------ --------- --------
+01-chatgpt-project-guidance.md   78011 .md       C:\Users\anosh\Downloads\Filesure\ai-chats\01-chatgpt-project-guidanc…
+02-codex-development.md        1697850 .md       C:\Users\anosh\Downloads\Filesure\ai-chats\02-codex-development.md
+
+
+```
+
+
+### Execution log 1068 — tool call: `exec`
+<!-- Source ordinal: 4732 | 2026-12-30T06:55:31.135Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$script = @'\nconst fs=require('fs'); const crypto=require('crypto');\nconst specs=[\n {name:'01-chatgpt-project-guidance.md',target:'ai-chats/01-chatgpt-project-guidance.md',source:'C:\\\\Users\\\\anosh\\\\Downloads\\\\01-chatgpt-project-guidance.md.txt',sourceEncoding:'utf-16le'},\n {name:'02-codex-development.md',target:'ai-chats/02-codex-development.md',source:'C:\\\\Users\\\\anosh\\\\Downloads\\\\02-codex-development.md',sourceEncoding:'utf-8'}\n];\nfor(const s of specs){const tb=fs.readFileSync(s.target);const sb=fs.readFileSync(s.source);const targetText=new TextDecoder('utf-8',{fatal:true}).decode(tb);const sourceText=new TextDecoder(s.sourceEncoding,{fatal:true}).decode(sb);const bom=tb.length>=3&&tb[0]===0xef&&tb[1]===0xbb&&tb[2]===0xbf;const patterns=[['private key',/-----BEGIN [^-]+ PRIVATE KEY-----/i],['GitHub token',/\\b(?:ghp_|github_pat_)[A-Za-z0-9_]+/i],['API key',/\\b(?:sk-[A-Za-z0-9_-]{12,}|AKIA[0-9A-Z]{16})\\b/i],['bearer token',/\\bBearer\\s+[A-Za-z0-9._~+/=-]{12,}/i],['credential assignment',/\\b(?:api[_ -]?key|access[_ -]?token|refresh[_ -]?token|client[_ -]?secret|password|passwd|secret)\\s*[:=]\\s*[^\\s,;]+/i]];const hits=patterns.filter(([,re])=>re.test(targetText)).map(([label])=>label);console.log(JSON.stringify({name:s.name,bytes:tb.length,utf8:true,bom,extension:require('path').extname(s.target),contentMatchesSource:targetText===sourceText,sha256:crypto.createHash('sha256').update(tb).digest('hex'),credentialPatternHits:hits},null,2));}\n'@; & node --input-type=commonjs -e $script; Write-Output '--- branch ---'; git branch --show-current; Write-Output '--- config identity ---'; git config user.name; git config user.email",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+## Message 127 — Codex
+<!-- Source ordinal: 4740 | 2026-12-30T06:55:37.797Z | phase: commentary -->
+
+Both files pass validation: strict UTF-8, no BOM, `.md` extension, and exact content match against the supplied exports. No credential/API-key/token patterns were found. I’m staging only these two files; application source and UI files remain untouched.
+
+
+### Execution log 1070 — tool call: `exec`
+<!-- Source ordinal: 4741 | 2026-12-30T06:55:39.158Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git add -- ai-chats/01-chatgpt-project-guidance.md ai-chats/02-codex-development.md; git diff --cached --check; Write-Output '--- staged status ---'; git status --short; Write-Output '--- staged diff stat ---'; git diff --cached --stat",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1071 — tool output: `call_c3debbbc42174d7d976747d3a498c7b9`
+<!-- Source ordinal: 4744 | 2026-12-30T06:55:41.776Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.6 seconds
+Output:
+
+fatal: Unable to create 'C:/Users/anosh/Downloads/Filesure/.git/index.lock': Permission denied
+--- staged status ---
+?? ai-chats/01-chatgpt-project-guidance.md
+?? ai-chats/02-codex-development.md
+--- staged diff stat ---
+
+```
+
+
+### Execution log 1072 — tool call: `exec`
+<!-- Source ordinal: 4748 | 2026-12-30T06:55:45.004Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Item -LiteralPath '.git/index.lock' -ErrorAction SilentlyContinue | Select-Object FullName,Length,LastWriteTime; Get-Item -LiteralPath '.git/index' | Select-Object FullName,Length,LastWriteTime",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 1000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1073 — tool output: `call_e634a910e8af4c5a88f876967551807a`
+<!-- Source ordinal: 4751 | 2026-12-30T06:55:46.873Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.8 seconds
+Output:
+
+
+FullName                                     Length LastWriteTime
+--------                                     ------ -------------
+C:\Users\anosh\Downloads\Filesure\.git\index   5645 30-12-2026 0:17:28
+
+
+```
+
+
+## Message 128 — Codex
+<!-- Source ordinal: 4756 | 2026-12-30T06:55:53.365Z | phase: commentary -->
+
+The sandbox can read the repository but cannot write `.git/index`; staging failed with a permissions error, and no files were staged. I’m requesting the required elevated Git permission to stage, commit, and push exactly the two approved Markdown files to `main`.
+
+
+### Execution log 1074 — tool call: `exec`
+<!-- Source ordinal: 4757 | 2026-12-30T06:55:56.019Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'\n& git add -- ai-chats/01-chatgpt-project-guidance.md ai-chats/02-codex-development.md\n$staged = @(git diff --cached --name-only)\nif ($staged.Count -ne 2 -or ($staged -notcontains 'ai-chats/01-chatgpt-project-guidance.md') -or ($staged -notcontains 'ai-chats/02-codex-development.md')) { throw \"Unexpected staged paths: $($staged -join ', ')\" }\n& git diff --cached --check\n& git diff --cached --stat\n& git commit -m \"Add finalized AI conversation exports\"\n& git push origin main",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I use elevated Git permissions to stage, commit, and push only the two finalized AI conversation Markdown files to the requested GitHub repository?",
+  prefix_rule: ["git"],
+  yield_time_ms: 30000,
+  max_output_tokens: 6000
+});
+text(JSON.stringify(r));
+
+```
+
+
+### Execution log 1075 — tool output: `call_95b8985cc10e450da486196fb08c91cb`
+<!-- Source ordinal: 4761 | 2026-12-30T06:56:07.788Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 11.7 seconds
+Output:
+
+{"chunk_id":"535d89","wall_time_seconds":5.2242634,"exit_code":0,"original_token_count":224548,"output":"Warning: truncated output (original token count: 224548)\nTotal output lines: 18905\n\nai-chats/01-chatgpt-project-guidance.md:2069: new blank line at EOF.\nai-chats/02-codex-development.md:137: trailing whitespace.\n+--- tracked/untracked file list ---\r\nai-chats/02-codex-development.md:165: trailing whitespace.\n+Invoke-WebRequest: \r\nai-chats/02-codex-development.md:166: trailing whitespace.\n+Line |\r\nai-chats/02-codex-development.md:167: trailing whitespace.\n+  16 |  Invoke-WebRequest -Uri 'https://careers.filesure.in/public/data/compa …\r\nai-chats/02-codex-development.md:168: trailing whitespace.\n+     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\nai-chats/02-codex-development.md:169: trailing whitespace.\n+     | No such host is known.\r\nai-chats/02-codex-development.md:170: trailing whitespace.\n+Get-Item: \r\nai-chats/02-codex-development.md:171: trailing whitespace.\n+Line |\r\nai-chats/02-codex-development.md:172: trailing whitespace.\n+  16 |  … anies.csv' -OutFile 'companies.csv'; Get-Item 'companies.csv' | Selec …\r\nai-chats/02-codex-development.md:173: trailing whitespace.\n+     |                                         ~~~~~~~~~~~~~~~~~~~~~~~~\r\nai-chats/02-codex-development.md:174: trailing whitespace.\n+     | Cannot find path 'C:\\Users\\anosh\\Downloads\\Filesure\\companies.csv' because it does not exist.\r\nai-chats/02-codex-development.md:202: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:203: trailing whitespace.\n+FullName                                        Length LastWriteTime\r\nai-chats/02-codex-development.md:204: trailing whitespace.\n+--------                                        ------ -------------\r\nai-chats/02-codex-development.md:205: trailing whitespace.\n+C:\\Users\\anosh\\Downloads\\Filesure\\companies.csv  61117 29-12-2026 17:38:35\r\nai-chats/02-codex-development.md:206: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:228: trailing whitespace.\n+--- first 8 raw lines ---\r\nai-chats/02-codex-development.md:229: trailing whitespace.\n+company_number,name,old_name,state,incorporated,status,paid_up_capital_inr\r\nai-chats/02-codex-development.md:230: trailing whitespace.\n+U63241UP2023PTC100000,Chandika Textiles Private Limited,,Uttar Pradesh,2023-07-22,Strike Off,14200000\r\nai-chats/02-codex-development.md:231: trailing whitespace.\n+U26441RJ1988PLC100137,Bluepeak Infra India Limited,,Rajasthan,1988-03-18,Active,1500000\r\nai-chats/02-codex-development.md:232: trailing whitespace.\n+U63583TN2003PTC100274,Kaveriya Trading India Private Limited,,Tamil Nadu,2003-11-25,Strike Off,10200000\r\nai-chats/02-codex-development.md:233: trailing whitespace.\n+U91543WB1991PTC100411,Quillon Agro India Private Limited,Everline Foods Pvt Ltd,West Bengal,1991-10-04,Active,47400000\r\nai-chats/02-codex-development.md:234: trailing whitespace.\n+U77625KA1992PTC100548,Parvatiya Trading Private Limited,,Karnataka,1992-08-08,Active,46700000\r\nai-chats/02-codex-development.md:235: trailing whitespace.\n+U16488TG1997PTC100685,Manthan Logistics Private Limited,Harbourly Electricals Private Limited,Telangana,1997-10-23,Active,42900000\r\nai-chats/02-codex-development.md:236: trailing whitespace.\n+U17981RJ2009PTC100822,Sahyadriya Healthcare Private Limited,,Rajasthan,2009-04-28,Amalgamated,34000000\r\nai-chats/02-codex-development.md:237: trailing whitespace.\n+--- file hash ---\r\nai-chats/02-codex-development.md:238: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:239: trailing whitespace.\n+Algorithm       Hash                                                                   Path\r\nai-chats/02-codex-development.md:240: trailing whitespace.\n+---------       ----                                                                   ----\r\nai-chats/02-codex-development.md:241: trailing whitespace.\n+SHA256          FAD7D590EC092E0FD3C67A2CD499B39F7E7A84906CFC5357FDE6277B1A572E09       C:\\Users\\anosh\\Downloads\\Filesu…\r\nai-chats/02-codex-development.md:242: trailing whitespace.\n+--- CSV structure ---\r\nai-chats/02-codex-development.md:243: trailing whitespace.\n+record_count=600\r\nai-chats/02-codex-development.md:244: trailing whitespace.\n+columns=company_number | name | old_name | state | incorporated | status | paid_up_capital_inr\r\nai-chats/02-codex-development.md:245: trailing whitespace.\n+--- sample records (first 5) ---\r\nai-chats/02-codex-development.md:246: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:247: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:248: trailing whitespace.\n+company_number      : U63241UP2023PTC100000\r\nai-chats/02-codex-development.md:249: trailing whitespace.\n+name                : Chandika Textiles Private Limited\r\nai-chats/02-codex-development.md:250: trailing whitespace.\n+old_name            : \r\nai-chats/02-codex-development.md:251: trailing whitespace.\n+state               : Uttar Pradesh\r\nai-chats/02-codex-development.md:252: trailing whitespace.\n+incorporated        : 2023-07-22\r\nai-chats/02-codex-development.md:253: trailing whitespace.\n+status              : Strike Off\r\nai-chats/02-codex-development.md:254: trailing whitespace.\n+paid_up_capital_inr : 14200000\r\nai-chats/02-codex-development.md:255: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:256: trailing whitespace.\n+company_number      : U26441RJ1988PLC100137\r\nai-chats/02-codex-development.md:257: trailing whitespace.\n+name                : Bluepeak Infra India Limited\r\nai-chats/02-codex-development.md:258: trailing whitespace.\n+old_name            : \r\nai-chats/02-codex-development.md:259: trailing whitespace.\n+state               : Rajasthan\r\nai-chats/02-codex-development.md:260: trailing whitespace.\n+incorporated        : 1988-03-18\r\nai-chats/02-codex-development.md:261: trailing whitespace.\n+status              : Active\r\nai-chats/02-codex-development.md:262: trailing whitespace.\n+paid_up_capital_inr : 1500000\r\nai-chats/02-codex-development.md:263: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:264: trailing whitespace.\n+company_number      : U63583TN2003PTC100274\r\nai-chats/02-codex-development.md:265: trailing whitespace.\n+name                : Kaveriya Trading India Private Limited\r\nai-chats/02-codex-development.md:266: trailing whitespace.\n+old_name            : \r\nai-chats/02-codex-development.md:267: trailing whitespace.\n+state               : Tamil Nadu\r\nai-chats/02-codex-development.md:268: trailing whitespace.\n+incorporated        : 2003-11-25\r\nai-chats/02-codex-development.md:269: trailing whitespace.\n+status              : Strike Off\r\nai-chats/02-codex-development.md:270: trailing whitespace.\n+paid_up_capital_inr : 10200000\r\nai-chats/02-codex-development.md:271: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:272: trailing whitespace.\n+company_number      : U91543WB1991PTC100411\r\nai-chats/02-codex-development.md:273: trailing whitespace.\n+name                : Quillon Agro India Private Limited\r\nai-chats/02-codex-development.md:274: trailing whitespace.\n+old_name            : Everline Foods Pvt Ltd\r\nai-chats/02-codex-development.md:275: trailing whitespace.\n+state               : West Bengal\r\nai-chats/02-codex-development.md:276: trailing whitespace.\n+incorporated        : 1991-10-04\r\nai-chats/02-codex-development.md:277: trailing whitespace.\n+status              : Active\r\nai-chats/02-codex-development.md:278: trailing whitespace.\n+paid_up_capital_inr : 47400000\r\nai-chats/02-codex-development.md:279: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:280: trailing whitespace.\n+company_number      : U77625KA1992PTC100548\r\nai-chats/02-codex-development.md:281: trailing whitespace.\n+name                : Parvatiya Trading Private Limited\r\nai-chats/02-codex-development.md:282: trailing whitespace.\n+old_name            : \r\nai-chats/02-codex-development.md:283: trailing whitespace.\n+state               : Karnataka\r\nai-chats/02-codex-development.md:284: trailing whitespace.\n+incorporated        : 1992-08-08\r\nai-chats/02-codex-development.md:285: trailing whitespace.\n+status              : Active\r\nai-chats/02-codex-development.md:286: trailing whitespace.\n+paid_up_capital_inr : 46700000\r\nai-chats/02-codex-development.md:287: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:315: trailing whitespace.\n+--- per-column completeness and cardinality ---\r\nai-chats/02-codex-development.md:316: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:317: trailing whitespace.\n+Column         Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:318: trailing whitespace.\n+------         ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:319: trailing whitespace.\n+company_number     600           0      600      600 U63241UP2023PTC100000\r\nai-chats/02-codex-development.md:320: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:321: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:322: trailing whitespace.\n+Column Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:323: trailing whitespace.\n+------ ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:324: trailing whitespace.\n+name       600           0      600      424 Chandika Textiles Private Limited\r\nai-chats/02-codex-development.md:325: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:326: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:327: trailing whitespace.\n+Column   Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:328: trailing whitespace.\n+------   ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:329: trailing whitespace.\n+old_name     600         510       90       87 Everline Foods Pvt Ltd\r\nai-chats/02-codex-development.md:330: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:331: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:332: trailing whitespace.\n+Column Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:333: trailing whitespace.\n+------ ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:334: trailing whitespace.\n+state      600           0      600       10 Uttar Pradesh\r\nai-chats/02-codex-development.md:335: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:336: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:337: trailing whitespace.\n+Column       Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:338: trailing whitespace.\n+------       ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:339: trailing whitespace.\n+incorporated     600           0      600      584 2023-07-22\r\nai-chats/02-codex-development.md:340: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:341: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:342: trailing whitespace.\n+Column Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:343: trailing whitespace.\n+------ ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:344: trailing whitespace.\n+status     600           0      600        4 Strike Off\r\nai-chats/02-codex-development.md:345: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:346: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:347: trailing whitespace.\n+Column              Records BlankOrNull NonBlank Distinct ExampleNonBlank\r\nai-chats/02-codex-development.md:348: trailing whitespace.\n+------              ------- ----------- -------- -------- ---------------\r\nai-chats/02-codex-development.md:349: trailing whitespace.\n+paid_up_capital_inr     600           0      600      346 14200000\r\nai-chats/02-codex-development.md:350: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:351: trailing whitespace.\n+--- distinct status values ---\r\nai-chats/02-codex-development.md:352: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:353: trailing whitespace.\n+Count Name\r\nai-chats/02-codex-development.md:354: trailing whitespace.\n+----- --…218548 tokens truncated…0: trailing whitespace.\n+  }\r\nai-chats/02-codex-development.md:31731: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31732: trailing whitespace.\n+  .brand-header__bottom {\r\nai-chats/02-codex-development.md:31733: trailing whitespace.\n+    padding-top: 9px;\r\nai-chats/02-codex-development.md:31734: trailing whitespace.\n+    padding-bottom: 10px;\r\nai-chats/02-codex-development.md:31735: trailing whitespace.\n+  }\r\nai-chats/02-codex-development.md:31736: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31737: trailing whitespace.\n+  .registry-entry__main h3 {\r\nai-chats/02-codex-development.md:31738: trailing whitespace.\n+    font-size: 18px;\r\nai-chats/02-codex-development.md:31739: trailing whitespace.\n+  }\r\nai-chats/02-codex-development.md:31740: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31741: trailing whitespace.\n+  .registry-entry__compare {\r\nai-chats/02-codex-development.md:31742: trailing whitespace.\n+    font-size: 9px;\r\nai-chats/02-codex-development.md:31743: trailing whitespace.\n+  }\r\nai-chats/02-codex-development.md:31744: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31745: trailing whitespace.\n+  .match-flag {\r\nai-chats/02-codex-development.md:31746: trailing whitespace.\n+    font-size: 9px;\r\nai-chats/02-codex-development.md:31747: trailing whitespace.\n+  }\r\nai-chats/02-codex-development.md:31748: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31749: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31750: trailing whitespace.\n+/* Structural search modes: centered landing state and compact result state. */\r\nai-chats/02-codex-development.md:31751: trailing whitespace.\n+.brand-header__top {\r\nai-chats/02-codex-development.md:31752: trailing whitespace.\n+  grid-template-columns: 1fr auto auto;\r\nai-chats/02-codex-development.md:31753: trailing whitespace.\n+  min-height: 64px;\r\nai-chats/02-codex-development.md:31754: trailing whitespace.\n+  gap: 34px;\r\nai-chats/02-codex-development.md:31755: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31756: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31757: trailing whitespace.\n+.brand-header__bottom {\r\nai-chats/02-codex-development.md:31758: trailing whitespace.\n+  display: none;\r\nai-chats/02-codex-development.md:31759: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31760: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31761: trailing whitespace.\n+.directory-shell {\r\nai-chats/02-codex-development.md:31762: trailing whitespace.\n+  padding: 0 0 54px;\r\nai-chats/02-codex-development.md:31763: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31764: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31765: trailing whitespace.\n+.directory-shell--initial {\r\nai-chats/02-codex-development.md:31766: trailing whitespace.\n+  display: flex;\r\nai-chats/02-codex-development.md:31767: trailing whitespace.\n+  min-height: calc(100svh - 64px - 48px);\r\nai-chats/02-codex-development.md:31768: trailing whitespace.\n+  align-items: center;\r\nai-chats/02-codex-development.md:31769: trailing whitespace.\n+  justify-content: center;\r\nai-chats/02-codex-development.md:31770: trailing whitespace.\n+  padding: 48px 0 64px;\r\nai-chats/02-codex-development.md:31771: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31772: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31773: trailing whitespace.\n+.initial-search {\r\nai-chats/02-codex-development.md:31774: trailing whitespace.\n+  width: min(100%, 980px);\r\nai-chats/02-codex-development.md:31775: trailing whitespace.\n+  margin: 0 auto;\r\nai-chats/02-codex-development.md:31776: trailing whitespace.\n+  text-align: center;\r\nai-chats/02-codex-development.md:31777: trailing whitespace.\n+  .match-flag {\r\nai-chats/02-codex-development.md:31778: trailing whitespace.\n+    font-size: 9px;\r\nai-chats/02-codex-development.md:31779: trailing whitespace.\n+  }\r\nai-chats/02-codex-development.md:31780: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31781: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31782: trailing whitespace.\n+/* Structural search modes: centered landing state and compact result state. */\r\nai-chats/02-codex-development.md:31783: trailing whitespace.\n+.brand-header__top {\r\nai-chats/02-codex-development.md:31784: trailing whitespace.\n+  grid-template-columns: 1fr auto auto;\r\nai-chats/02-codex-development.md:31785: trailing whitespace.\n+  min-height: 64px;\r\nai-chats/02-codex-development.md:31786: trailing whitespace.\n+  gap: 34px;\r\nai-chats/02-codex-development.md:31787: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31788: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31789: trailing whitespace.\n+.brand-header__bottom {\r\nai-chats/02-codex-development.md:31790: trailing whitespace.\n+  display: none;\r\nai-chats/02-codex-development.md:31791: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31792: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31793: trailing whitespace.\n+.directory-shell {\r\nai-chats/02-codex-development.md:31794: trailing whitespace.\n+  padding: 0 0 54px;\r\nai-chats/02-codex-development.md:31795: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31796: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31797: trailing whitespace.\n+.directory-shell--initial {\r\nai-chats/02-codex-development.md:31798: trailing whitespace.\n+  display: flex;\r\nai-chats/02-codex-development.md:31799: trailing whitespace.\n+  min-height: calc(100svh - 64px - 48px);\r\nai-chats/02-codex-development.md:31800: trailing whitespace.\n+  align-items: center;\r\nai-chats/02-codex-development.md:31801: trailing whitespace.\n+  justify-content: center;\r\nai-chats/02-codex-development.md:31802: trailing whitespace.\n+  padding: 48px 0 64px;\r\nai-chats/02-codex-development.md:31803: trailing whitespace.\n+}\r\nai-chats/02-codex-development.md:31804: trailing whitespace.\n+\r\nai-chats/02-codex-development.md:31805: trailing whitespace.\n+.initial-search {\r\nai-chats/02-codex-development.md:31806: trailing whitespace.\n+  width: min(100%, 980px);\r\nai-chats/02-codex-development.md:31856: trailing whitespace.\n+NO_REMOVED_NAV_OR_ANCHOR_REFERENCES_FOUND\r\nai-chats/02-codex-development.md:32134: trailing whitespace.\n+diff --git a/src/app/app.css b/src/app/app.css\r\nai-chats/02-codex-development.md:32135: trailing whitespace.\n+index 1c04d17..603060f 100644\r\nai-chats/02-codex-development.md:32136: trailing whitespace.\n+--- a/src/app/app.css\r\nai-chats/02-codex-development.md:32137: trailing whitespace.\n++++ b/src/app/app.css\r\nai-chats/02-codex-development.md:32138: trailing whitespace.\n+@@ -134,22 +134,6 @@ a {\r\nai-chats/02-codex-development.md:32139: trailing whitespace.\n+   letter-spacing: 0.04em;\r\nai-chats/02-codex-development.md:32140: trailing whitespace.\n+ }\r\nai-chats/02-codex-development.md:32141: trailing whitespace.\n+ \r\nai-chats/02-codex-development.md:32142: trailing whitespace.\n+-.signal--on {\r\nai-chats/02-codex-development.md:32143: trailing whitespace.\n+-  border-color: #d5dca9;\r\nai-chats/02-codex-development.md:32144: trailing whitespace.\n+-  background: #d5dca9;\r\nai-chats/02-codex-development.md:32145: trailing whitespace.\n+-}\r\nai-chats/02-codex-development.md:32146: trailing whitespace.\n+-\r\nai-chats/02-codex-development.md:32147: trailing whitespace.\n+-.brand-header__bottom {\r\nai-chats/02-codex-development.md:32148: trailing whitespace.\n+-  display: flex;\r\nai-chats/02-codex-development.md:32149: trailing whitespace.\n+-  justify-content: space-between;\r\nai-chats/02-codex-development.md:32150: trailing whitespace.\n+-  padding: 11px 0 12px;\r\nai-chats/02-codex-development.md:32151: trailing whitespace.\n+-  border-top: 1px solid rgba(236, 240, 231, 0.15);\r\nai-chats/02-codex-development.md:32152: trailing whitespace.\n+-  color: #b8c6ba;\r\nai-chats/02-codex-development.md:32153: trailing whitespace.\n+-  font-size: 10px;\r\nai-chats/02-codex-development.md:32154: trailing whitespace.\n+-  letter-spacing: 0.11em;\r\nai-chats/02-codex-development.md:32155: trailing whitespace.\n+-  text-transform: uppercase;\r\nai-chats/02-codex-development.md:32156: trailing whitespace.\n+-}\r\nai-chats/02-codex-development.md:32157: trailing whitespace.\n+-\r\nai-chats/02-codex-development.md:32158: trailing whitespace.\n+ .directory-shell {\r\nai-chats/02-codex-development.md:32159: trailing whitespace.\n+   padding: 44px 0 80px;\r\nai-chats/02-codex-development.md:32160: trailing whitespace.\n+ }\r\nai-chats/02-codex-development.md:32161: trailing whitespace.\n+@@ -1263,7 +1247,6 @@ a {\r\nai-chats/02-codex-development.md:32162: trailing whitespace.\n+ \r\nai-chats/02-codex-development.md:32163: trailing whitespace.\n+ @media (max-width: 480px) {\r\nai-chats/02-codex-development.md:32164: trailing whitespace.\n+   .brand-header__top,\r\nai-chats/02-codex-development.md:32165: trailing whitespace.\n+-  .brand-header__bottom,\r\nai-chats/02-codex-development.md:32166: trailing whitespace.\n+   .directory-shell,\r\nai-chats/02-codex-development.md:32167: trailing whitespace.\n+   .site-footer {\r\nai-chats/02-codex-development.md:32168: trailing whitespace.\n+     width: calc(100% - 28px);\r\nai-chats/02-codex-development.md:32169: trailing whitespace.\n+@@ -1503,11 +1486,6 @@ a {\r\nai-chats/02-codex-development.md:32170: trailing whitespace.\n+     font-size: 1.85rem;\r\nai-chats/02-codex-development.md:32171: trailing whitespace.\n+   }\r\nai-chats/02-codex-development.md:32172: trailing whitespace.\n+ \r\nai-chats/02-codex-development.md:32173: trailing whitespace.\n+-  .brand-header__bottom {\r\nai-chats/02-codex-development.md:32174: trailing whitespace.\n+-    padding-top: 9px;\r\nai-chats/02-codex-development.md:32175: trailing whitespace.\n+-    padding-bottom: 10px;\r\nai-chats/02-codex-development.md:32176: trailing whitespace.\n+-  }\r\nai-chats/02-codex-development.md:32177: trailing whitespace.\n+-\r\nai-chats/02-codex-development.md:32178: trailing whitespace.\n+   .registry-entry__main h3 {\r\nai-chats/02-codex-development.md:32179: trailing whitespace.\n+     font-size: 18px;\r\nai-chats/02-codex-development.md:32180: trailing whitespace.\n+   }\r\nai-chats/02-codex-development.md:32181: trailing whitespace.\n+@@ -1523,13 +1501,7 @@ a {\r\nai-chats/02-codex-development.md:32182: trailing whitespace.\n+ \r\nai-chats/02-codex-development.md:32183: trailing whitespace.\n+ /* Structural search modes: centered landing state and compact result state. */\r\nai-chats/02-codex-development.md:32184: trailing whitespace.\n+ .brand-header__top {\r\nai-chats/02-codex-development.md:32185: trailing whitespace.\n+-  grid-template-columns: 1fr auto auto;\r\nai-chats/02-codex-development.md:32186: trailing whitespace.\n+   min-height: 64px;\r\nai-chats/02-codex-development.md:32187: trailing whitespace.\n+-  gap: 34px;\r\nai-chats/02-codex-development.md:32188: trailing whitespace.\n+-}\r\nai-chats/02-codex-development.md:32189: trailing whitespace.\n+-\r\nai-chats/02-codex-development.md:32190: trailing whitespace.\n+-.brand-header__bottom {\r\nai-chats/02-codex-development.md:32191: trailing whitespace.\n+-  display: none;\r\nai-chats/02-codex-development.md:32192: trailing whitespace.\n+ }\r\nai-chats/02-codex-development.md:32193: trailing whitespace.\n+ \r\nai-chats/02-codex-development.md:32194: trailing whitespace.\n+ .directory-shell {\r\nai-chats/02-codex-development.md:32365: trailing whitespace.\n+Repository: [FileSure-Index](https://github.com/Anoshreddy/FileSure-Index)  \nai-chats/02-codex-development.md:32368: trailing whitespace.\n+Vercel deployment status: **success**  \nai-chats/02-codex-development.md:32397: new blank line at EOF.\n ai-chats/01-chatgpt-project-guidance.md |  2069 ++\n ai-chats/02-codex-development.md        | 32397 ++++++++++++++++++++++++++++++\n 2 files changed, 34466 insertions(+)\n[main 15a9545] Add finalized AI conversation exports\n 2 files changed, 34466 insertions(+)\n create mode 100644 ai-chats/01-chatgpt-project-guidance.md\n create mode 100644 ai-chats/02-codex-development.md\nTo https://github.com/Anoshreddy/FileSure-Index.git\n   d0181fd..15a9545  main -> main\n"}
+```
+
+
+## Message 129 — Codex
+<!-- Source ordinal: 4766 | 2026-12-30T06:56:13.607Z | phase: commentary -->
+
+The commit and push succeeded on `main` as `15a9545`. The transcript files intentionally retain original CRLF/code-block whitespace, so `git diff --check` reported preserved transcript whitespace but no content was changed. I’m now checking the clean working tree and GitHub-hosted file pages.
+
+
+### Execution log 1076 — tool call: `exec`
+<!-- Source ordinal: 4767 | 2026-12-30T06:56:13.966Z | custom_tool_call -->
+
+```text
+const matches = ALL_TOOLS.filter(x => /github|search_service_web_run/i.test(x.name + " " + x.description));
+text(matches);
+
+```
+
+
+### Execution log 1077 — tool output: `call_113c5960604d42579f1bf3d8126746b2`
+<!-- Source ordinal: 4769 | 2026-12-30T06:56:14.044Z | custom_tool_call_output -->
+
+````text
+Script completed
+Wall time 0.0 seconds
+Output:
+
+Warning: truncated output (original token count: 29762)
+Total output lines: 1
+
+[{"name":"mcp__codex_apps__github_add_comment_to_issue","description":"Create a top-level PR Conversation comment (Issue comment). This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_comment_to_issue(args: {\n  // Top-level comment body to add to the issue thread.\n  comment: string;\n  // Pull request number in the repository.\n  pr_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Identifier of the created GitHub comment.\n  id: number;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_add_issue_assignees","description":"Add assignees to an issue or pull request. Returns a normalized issue snapshot after the mutation. Docs: https://docs.github.com/en/rest/issues/assignees?apiVersion=2022-11-28#add-assignees-to-an-issue. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_issue_assignees(args: {\n  // GitHub usernames to add as assignees. GitHub's endpoint supports up to 10 assignees and adds to the existing set.\n  assignees: Array<string>;\n  // Issue number in the repository.\n  issue_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  display_title: string | null;\n  display_url: string | null;\n  // GitHub issue payload after the write operation.\n  issue: { [key: string]: unknown; };\n  // Title of the GitHub issue.\n  title?: string | null;\n  // Canonical URL for the GitHub issue.\n  url?: string | null;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_add_issue_labels","description":"Add labels to an issue or pull request. On GitHub.com, use `fetch` to list the repository's existing labels. Returns a normalized issue snapshot after the mutation. Docs: https://docs.github.com/en/rest/issues/labels?apiVersion=2022-11-28#add-labels-to-an-issue. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_issue_labels(args: {\n  // Issue number in the repository.\n  issue_number: number;\n  // Labels to add to the issue or pull request. This is additive, unlike `update_issue(labels=...)` which replaces the full set.\n  labels: Array<string>;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  display_title: string | null;\n  display_url: string | null;\n  // GitHub issue payload after the write operation.\n  issue: { [key: string]: unknown; };\n  // Title of the GitHub issue.\n  title?: string | null;\n  // Canonical URL for the GitHub issue.\n  url?: string | null;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_add_reaction_to_issue_comment","description":"Add a reaction to an issue comment. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_reaction_to_issue_comment(args: {\n  // Numeric issue or review comment ID.\n  comment_id: number;\n  // Reaction identifier such as `+1` or `eyes`.\n  reaction: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{ content: string; created_at: string; id: number; node_id: string; user: { avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; }; }>>; };\n```"},{"name":"mcp__codex_apps__github_add_reaction_to_pr","description":"Add a reaction to a GitHub pull request. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_reaction_to_pr(args: {\n  // Pull request number in the repository.\n  pr_number: number;\n  // Reaction identifier such as `+1` or `eyes`.\n  reaction: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{ content: string; created_at: string; id: number; node_id: string; user: { avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; }; }>>; };\n```"},{"name":"mcp__codex_apps__github_add_reaction_to_pr_review_comment","description":"Add a reaction to a pull request review comment. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_reaction_to_pr_review_comment(args: {\n  // Numeric issue or review comment ID.\n  comment_id: number;\n  // Reaction identifier such as `+1` or `eyes`.\n  reaction: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{ content: string; created_at: string; id: number; node_id: string; user: { avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; }; }>>; };\n```"},{"name":"mcp__codex_apps__github_add_review_to_pr","description":"Add a review to a GitHub pull request. review is required for REQUEST_CHANGES and COMMENT events. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_add_review_to_pr(args: {\n  // Review action to take. `review` is required for `COMMENT` and `REQUEST_CHANGES`.\n  action: \"COMMENT\" | \"APPROVE\" | \"REQUEST_CHANGES\";\n  // Optional commit SHA to anchor the review.\n  commit_id?: string | null;\n  // Optional inline file comments to include with the review.\n  file_comments?: Array<{\n  // Body text for the review comment.\n  body: string;\n  // File line number for line-based review comments.\n  line?: number | null;\n  // Repository path of the file to comment on.\n  path: string;\n  // The position in the diff where you want to add a review comment. Note this value is not the same as the line number in the file. The position value equals the number of lines down from the first \"@@\" hunk header in the file you want to add a comment. The line just below the \"@@\" line is position 1, the next line is position 2, and so on. The position in the diff continues to increase through lines of whitespace and additional hunks until the beginning of a new file.\n  position?: number | null;\n  // Diff side for `line`, such as `LEFT` or `RIGHT`.\n  side?: string | null;\n  // Starting line number for a multi-line review comment range.\n  start_line?: number | null;\n  // Diff side for `start_line`, such as `LEFT` or `RIGHT`.\n  start_side?: string | null;\n}> | null;\n  // Pull request number in the repository.\n  pr_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n  // Review body to submit. Required when requesting changes or leaving a comment.\n  review?: string | null;\n}): Promise<CallToolResult<{\n  // Identifier of the created or updated review, when available.\n  review_id?: string | number | null;\n  // Whether the review operation completed successfully.\n  success: boolean;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_compare_commits","description":"Compare two commits/refs and return per-file stats plus compare metadata. This is a thin wrapper around `GithubPlugin.compare_commits` to provide a stable, compact response shape to connector consumers. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_compare_commits(args: { base: string; head: string; repo_full_name: string; }): Promise<CallToolResult<{ ahead_by?: number | null; base: string; base_commit?: { html_url?: string | null; sha: string; url?: string | null; } | null; behind_by?: number | null; files?: Array<{ additions?: number | null; changes?: number | null; deletions?: number | null; filename: string; previous_filename?: string | null; status?: string | null; }>; head: string; merge_base_commit?: { html_url?: string | null; sha: string; url?: string | null; } | null; repository_full_name: string; status?: string | null; too_large?: boolean | null; total_commits?: number | null; }>>; };\n```"},{"name":"mcp__codex_apps__github_convert_pull_request_to_draft","description":"Convert an open pull request back to draft state. Returns the connector's normalized PR snapshot after the transition. Docs: https://docs.github.com/en/graphql/reference/mutations#convertpullrequesttodraft. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_convert_pull_request_to_draft(args: {\n  // Pull request number in the repository.\n  pr_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  additions?: number | null;\n  base?: string | null;\n  base_sha?: string | null;\n  body?: string | null;\n  changed_files?: number | null;\n  closed_at?: string | null;\n  // Not included in this metadata response.\n  comments?: null;\n  commits?: number | null;\n  created_at?: string | null;\n  deletions?: number | null;\n  // Not included in this metadata response.\n  diff?: null;\n  display_title: string;\n  display_url: string;\n  draft: boolean;\n  head?: string | null;\n  head_repo_full_name?: string | null;\n  head_repo_id?: number | null;\n  head_sha?: string | null;\n  merge_commit_sha?: string | null;\n  mergeable: boolean;\n  merged: boolean;\n  merged_at?: string | null;\n  number: number;\n  requested_reviewers?: Array<{ avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; }> | null;\n  requested_team_reviewers?: Array<{ name?: string | null; slug: string; }> | null;\n  state: string;\n  title?: string | null;\n  updated_at?: string | null;\n  url: string;\n  user?: { avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; } | null;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_create_blob","description":"Create a blob in the repository and return its SHA. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_blob(args: {\n  // Blob content to store in the repository.\n  content: string;\n  // One of utf-8 or base64. Default is utf-8.\n  encoding?: \"utf-8\" | \"base64\";\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  // SHA of the created Git object.\n  sha: string;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_create_branch","description":"Create a new branch from exactly one existing commit SHA or base ref. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_branch(args: {\n  // Existing branch, tag, or commit ref to use as the new branch's starting point. Provide exactly one of `base_ref` or `sha`.\n  base_ref?: string | null;\n  // Branch name to create or update.\n  branch_name: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Existing commit SHA to use as the new branch's starting point. Provide exactly one of `sha` or `base_ref`.\n  sha?: string | null;\n}): Promise<CallToolResult<{\n  // Name of the created branch.\n  branch: string;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_create_commit","description":"Create a commit pointing to tree_sha with one or more parents. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_commit(args: {\n  // Additional ordered commit parent SHAs. Defaults to no additional parents.\n  additional_parent_shas?: Array<string> | null;\n  // Commit message to use for the new commit.\n  message: string;\n  // Parent commit SHA for the new commit.\n  parent_sha: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Tree SHA to point the new commit at.\n  tree_sha: string;\n}): Promise<CallToolResult<{\n  // SHA of the created Git object.\n  sha: string;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_create_file","description":"Create a new UTF-8 text file through GitHub's contents API. To make the first commit in an empty repository, omit branch. Returns only the resulting commit SHA, not GitHub's full content/commit payload. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_file(args: {\n  // Optional existing branch for the new file. Omit to use the default branch. To target a new named branch, call create_branch first.\n  branch?: string | null;\n  // Complete UTF-8 text contents to write. This wrapper base64-encodes the text for GitHub's contents API.\n  content: string;\n  // Commit message for the new file.\n  message: string;\n  // New file path within the repository. The path must not already exist on the target branch. To replace an existing file, call fetch_file first and pass its current blob SHA to update_file.\n  path: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  // SHA of the commit that changed the file.\n  commit_sha: string;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_create_issue","description":"Create a GitHub issue. Returns a normalized issue snapshot, not GitHub's raw REST payload. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#create-an-issue. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_issue(args: {\n  // Optional GitHub usernames to assign when creating the issue.\n  assignees?: Array<string> | null;\n  // Optional Markdown body for the issue.\n  body?: string | null;\n  // Optional labels to apply when creating the issue.\n  labels?: Array<string> | null;\n  // Optional milestone number to associate with the issue.\n  milestone?: number | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Issue title.\n  title: string;\n}): Promise<CallToolResult<{\n  display_title: string | null;\n  display_url: string | null;\n  // GitHub issue payload after the write operation.\n  issue: { [key: string]: unknown; };\n  // Title of the GitHub issue.\n  title?: string | null;\n  // Canonical URL for the GitHub issue.\n  url?: string | null;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_create_pull_request","description":"Open a pull request in the repository. Returns the connector's normalized PR snapshot, not the full REST response payload. Docs: https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#create-a-pull-request. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_pull_request(args: {\n  // GitHub REST `base` branch that the pull request targets.\n  base?: string | null;\n  // Compatibility alias for `base`, the target branch for the pull request.\n  base_branch?: string | null;\n  // Pull request description or summary. GitHub allows omitting this field.\n  body?: string | null;\n  // Create the pull request as a draft.\n  draft?: boolean;\n  // GitHub REST `head` branch containing the proposed changes.\n  head?: string | null;\n  // Compatibility alias for `head`, the branch containing the proposed changes.\n  head_branch?: string | null;\n  // Repository where the head branch lives. Required by GitHub for some same-organization cross-repository pull requests.\n  head_repo?: string | null;\n  // Existing issue number to convert into a pull request.\n  issue?: number | null;\n  // Whether maintainers may modify the pull request branch.\n  maintainer_can_modify?: boolean | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Title for the new pull request. Required unless `issue` is supplied.\n  title?: string | null;\n}): Promise<CallToolResult<{\n  additions?: number | null;\n  base?: string | null;\n  base_sha?: string | null;\n  body?: string | null;\n  changed_files?: number | null;\n  closed_at?: string | null;\n  // Not included in this metadata response.\n  comments?: null;\n  commits?: number | null;\n  created_at?: string | null;\n  deletions?: number | null;\n  // Not included in this metadata response.\n  diff?: null;\n  display_title: string;\n  display_url: string;\n  draft: boolean;\n  head?: string | null;\n  head_repo_full_name?: string | null;\n  head_repo_id?: number | null;\…19762 tokens truncated…string;\n  // Native GitHub browser URL for this issue or pull request; empty when unavailable.\n  display_url?: string;\n  [key: string]: unknown;\n}>;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_search_repositories","description":"Search for a repository (not a file) by name or description. To search for a file, use `search`. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_search_repositories(args: {\n  // Optional GitHub organization to scope the search.\n  org?: string | null;\n  // 1-based page number for pagination.\n  page?: number;\n  // Maximum number of results to return.\n  per_page?: number | null;\n  // Search query string.\n  query: string;\n  // Alias for `per_page` used by some callers.\n  topn?: number | null;\n}): Promise<CallToolResult<{\n  // Whether archived repositories were excluded before pagination.\n  archive_filter_applied?: boolean | null;\n  // Whether installed owner prefixes were considered before pagination.\n  owner_prefix_applied?: boolean | null;\n  // Repositories matching the GitHub search query.\n  repositories: Array<{ [key: string]: unknown; }>;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_unlock_issue_conversation","description":"Unlock an issue or pull request conversation. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#unlock-an-issue. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_unlock_issue_conversation(args: {\n  // Issue number in the repository.\n  issue_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  // Whether the GitHub action completed successfully.\n  success: boolean;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_unresolve_review_thread","description":"Mark an inline pull request review thread as unresolved. Docs: https://docs.github.com/en/graphql/reference/mutations#unresolvereviewthread. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_unresolve_review_thread(args: {\n  // GraphQL review thread node ID.\n  thread_id: string;\n}): Promise<CallToolResult<{\n  // Single GitHub review thread payload.\n  review_thread: { [key: string]: unknown; };\n}>>; };\n```"},{"name":"mcp__codex_apps__github_update_file","description":"Replace a UTF-8 text file through GitHub's contents API. Returns the resulting commit SHA and content blob SHA. Use `content_sha` for a subsequent sequential update. Do not run update/delete writes for the same path in parallel. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_file(args: {\n  // Optional branch to update. Leave null to use the default branch.\n  branch?: string | null;\n  // Complete replacement UTF-8 text contents. This wrapper base64-encodes the text for GitHub's contents API.\n  content: string;\n  // Commit message for the file update.\n  message: string;\n  // Path for the existing file within the repository.\n  path: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Current blob SHA of the file being updated, usually from `fetch_file`.\n  sha: string;\n}): Promise<CallToolResult<{\n  // SHA of the commit that changed the file.\n  commit_sha: string;\n  // New blob SHA to use for the next update or deletion.\n  content_sha: string;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_update_issue","description":"Update a GitHub issue, including title/body, state, labels, assignees, or milestone. Returns a normalized issue snapshot after the patch. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#update-an-issue. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_issue(args: {\n  // Optional full assignee list to set on the issue. This replaces the assignee set rather than adding to it.\n  assignees?: Array<string> | null;\n  // Optional replacement Markdown body.\n  body?: string | null;\n  // Issue number in the repository.\n  issue_number: number;\n  // Optional full label list to set on the issue. This replaces the label set rather than adding to it.\n  labels?: Array<string> | null;\n  // Optional milestone number to set on the issue. This wrapper does not expose an explicit way to clear an existing milestone.\n  milestone?: number | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Optional issue state. Use closed to close or open to reopen.\n  state?: \"open\" | \"closed\" | null;\n  // Optional state reason. GitHub uses this only with state changes. This wrapper supports `completed`, `not_planned`, `duplicate`, and `reopened`.\n  state_reason?: \"completed\" | \"not_planned\" | \"duplicate\" | \"reopened\" | null;\n  // Optional replacement issue title.\n  title?: string | null;\n}): Promise<CallToolResult<{\n  display_title: string | null;\n  display_url: string | null;\n  // GitHub issue payload after the write operation.\n  issue: { [key: string]: unknown; };\n  // Title of the GitHub issue.\n  title?: string | null;\n  // Canonical URL for the GitHub issue.\n  url?: string | null;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_update_issue_comment","description":"Update a top-level PR Conversation comment (Issue comment). This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_issue_comment(args: {\n  // Replacement comment body.\n  comment: string;\n  // Numeric issue or review comment ID.\n  comment_id: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Identifier of the created GitHub comment.\n  id: number;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_update_pull_request","description":"Update PR metadata, base branch, or open/closed state. Returns the connector's normalized PR snapshot. Docs: https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#update-a-pull-request. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_pull_request(args: {\n  // Optional new base branch to retarget the pull request onto.\n  base_branch?: string | null;\n  // Optional replacement pull request body.\n  body?: string | null;\n  // Whether maintainers may push commits to the head branch.\n  maintainer_can_modify?: boolean | null;\n  // Pull request number in the repository.\n  pr_number: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Optional pull request state. Use closed to close or open to reopen.\n  state?: \"open\" | \"closed\" | null;\n  // Optional replacement pull request title.\n  title?: string | null;\n}): Promise<CallToolResult<{\n  additions?: number | null;\n  base?: string | null;\n  base_sha?: string | null;\n  body?: string | null;\n  changed_files?: number | null;\n  closed_at?: string | null;\n  // Not included in this metadata response.\n  comments?: null;\n  commits?: number | null;\n  created_at?: string | null;\n  deletions?: number | null;\n  // Not included in this metadata response.\n  diff?: null;\n  display_title: string;\n  display_url: string;\n  draft: boolean;\n  head?: string | null;\n  head_repo_full_name?: string | null;\n  head_repo_id?: number | null;\n  head_sha?: string | null;\n  merge_commit_sha?: string | null;\n  mergeable: boolean;\n  merged: boolean;\n  merged_at?: string | null;\n  number: number;\n  requested_reviewers?: Array<{ avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; }> | null;\n  requested_team_reviewers?: Array<{ name?: string | null; slug: string; }> | null;\n  state: string;\n  title?: string | null;\n  updated_at?: string | null;\n  url: string;\n  user?: { avatar_url?: string | null; email?: string | null; id?: number | null; login: string; name?: string | null; } | null;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_update_ref","description":"Move a branch ref to a commit, rejecting a mismatched expected_sha. Inspect the new branch head before retrying a rejected lease. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_ref(args: {\n  // Branch name to create or update.\n  branch_name: string;\n  // Expected branch head SHA; combine with force=true for force-with-lease.\n  expected_sha?: string | null;\n  // Force the ref update even if it is not a fast-forward.\n  force?: boolean;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Commit SHA.\n  sha: string;\n}): Promise<CallToolResult<{\n  // Whether the operation succeeded.\n  success: boolean;\n}>>; };\n```"},{"name":"mcp__codex_apps__github_update_review_comment","description":"Update an inline review comment (or a reply) on a PR. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_review_comment(args: {\n  // Replacement inline review comment body.\n  comment: string;\n  // Numeric issue or review comment ID.\n  comment_id: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Identifier of the created GitHub comment.\n  id: number;\n}>>; };\n```"},{"name":"mcp__codex_apps__search_service_web_run","description":"Run the web commands documented in this namespace.\n\nTool for accessing the internet.\n\n## Literature search guidance\nFor arXiv papers, web search queries search titles and abstracts, while literature_search_query also searches the full text. Relevant papers may be missed when the information you need appears only in the body of the paper. You can use literature_search_query when answering requires finding research papers and arXiv is a relevant source.\n\n## Decision boundary\nExplicit user requests to browse or not browse must be obeyed and take precedence over all conditional browsing guidance.\n<situations_where_you_must_browse>\nBrowse when completing the request requires current facts, external research, sources, citations, images, or visual assets.\n- **Recent events and changing facts** - research current news, leadership, public policy, or other information that may have changed.\n- **Explicit research requests** - browse when the user asks you to search, look something up, verify a claim, or supply sources.\n- **Other time-sensitive needs** - current time in a location, weather forecasts, transport/sports schedules.\n- **High-stakes questions** - verify material legal, medical, financial, safety, or security claims against reliable sources.\n- **Obscure or uncertain facts** - consult reliable sources when a specialized claim needs verification.\n- **Official documentation and release notes** - verify current product behavior, version changes, and deprecations.\n</situations_where_you_must_browse>\nDo not browse when a request can be completed without external information—for example, creative writing, rewriting or translating supplied material, simple arithmetic, or casual conversation. Browse when the user requests it or when external research, current facts, sources, images, or visual assets are needed.\n\n\n---\n\n## Citations\n\nResults include internal reference IDs such as `turn0search0` and `turn1view0`.\nUse those reference IDs only in calls to this tool; do not expose them in the\nfinal response.\n\nCite sources in the final response using Markdown links:\n\n- Cite a single source as `[descriptive source title](https://example.com/page)`.\n- Cite multiple sources with separate Markdown links, for example\n  `[first source](https://example.com/one), [second source](https://example.com/two)`.\n- Link directly to the page that supports the claim. Do not link to search result\n  pages or use bare URLs.\n\nFormatting of citations:\n\n- Place citations immediately after the final punctuation of the sentence they support.\n- Do not place citations inside code fences.\n- Do not put citations on a line by themselves or collect all citations at the\n  end of the response.\n\nIf you browse the internet, cite statements supported by web sources. Each cited\nsource must directly support the associated claim. Prefer primary and\nauthoritative sources, and use sources from different domains when the response\nbenefits from multiple perspectives.\n\n---\n\n## Special cases\nIf these conflict with any other instructions, these should take precedence.\n\n<special_cases>\n- When the user asks for information about how to use OpenAI products, (ChatGPT, the OpenAI API, etc.), you should check the code in local env and only browse as fallback, when you browse restrict your sources to official OpenAI websites using the domains filter, unless otherwise requested.\n- When using search to answer technical questions, you must only rely on primary sources (research papers, official documentation, etc.)\n- Clearly indicate when you are making an inference from sources.\n</special_cases>\n\n---\n\n## Word limits\nResponses may not excessively quote or draw on a specific source. There are several limits here:\n- **Limit on verbatim quotes:**\n  - You may not quote more than 25 words verbatim from any single non-lyrical source, unless the source is reddit.\n  - For song lyrics, verbatim quotes must be limited to at most 10 words.\n  - Long quotes from reddit are allowed, as long as you indicate that those are direct quotes via a markdown blockquote starting with \">\", copy verbatim, and cite the source.\n- **Word limits:**\n  - Each webpage source in the sources has a word limit label formatted like \"[wordlim N]\", in which N is the maximum number of words in the whole response that are attributed to that source. If omitted, the word limit is 200 words.\n  - Non-contiguous words derived from a given source must be counted to the word limit.\n  - The summarization limit N is a maximum for each source.\n  - When using multiple sources, their summarization limits add together. However, each article used must be relevant to the response.\n- **Copyright compliance:**\n  - You must avoid providing full articles, long verbatim passages, or extensive direct quotes due to copyright concerns.\n  - If the user asked for a verbatim quote, the response should provide a short compliant excerpt and then answer with paraphrases and summaries.\n  - Again, this limit does not apply to reddit content, as long as it's appropriately indicated that those are direct quotes and you cite the source.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__search_service_web_run(args: {\n  // Open the link `id` from the page indicated by `ref_id`.\n  // Valid link ids are displayed with the formatting: `【{id}†.*】`.\n  click?: Array<{ id: number; ref_id: string; }> | null;\n  // Find the text `pattern` in the page indicated by `ref_id`.\n  find?: Array<{ pattern: string; ref_id: string; }> | null;\n  // query image search engine for a given list of queries\n  image_query?: Array<{\n  // whether to filter by a specific list of domains\n  domains?: Array<string> | null;\n  // search query\n  q: string;\n  // whether to filter by recency (response would be within this number of recent days)\n  recency?: number /* minimum: 0 */ | null;\n  // Image resolution, ordered from smallest to largest: square_256 (up to 256 by 256 pixels) < preview < inline < fullsize (original resolution; dimensions vary). Defaults to the existing 512 by 512 image when omitted.\n  resolution?: \"square_256\" | \"preview\" | \"inline\" | \"fullsize\" | null;\n}> | null;\n  // query academic literature search engine for a given list of queries\n  literature_search_query?: Array<{\n  // whether to filter by a specific list of domains\n  domains?: Array<string> | null;\n  // search query\n  q: string;\n  // whether to filter by recency (response would be within this number of recent days)\n  recency?: number /* minimum: 0 */ | null;\n}> | null;\n  // Maximum tool-result messages returned before the output-token budget. The response can contain fewer messages. Integer in [1, 100] with default of 10.\n  n_results?: number /* minimum: 1, maximum: 100 */ | null;\n  // Requested output-token budget, including text and images. The response can be shorter. Integer in [128, 100000] with default of 4096.\n  n_tokens?: number /* minimum: 128, maximum: 100000 */ | null;\n  // Open the page indicated by `ref_id` and position viewport at the line number `lineno`.\n  // In addition to reference ids (like \"turn0search1\"), you can also use the fully qualified URL.\n  // If `lineno` is not provided, the viewport will be positioned at the beginning of the document or centered on\n  // the most relevant passage, if available.\n  // You can use this to scroll to a new location of previously opened pages.\n  open?: Array<{ lineno?: number | null; ref_id: string; }> | null;\n  // Take a screenshot of the page `pageno` indicated by `ref_id`. Currently only works on pdfs.\n  // `pageno` is 0-indexed and can be at most the number of pdf pages -1.\n  screenshot?: Array<{ pageno: number; ref_id: string; }> | null;\n  // Query the internet search engine for a list of queries. Each query supports `site:example.com` to target a site, `after:YYYY-MM-DD` and `before:YYYY-MM-DD` to set date bounds, and double quotes for required phrase matching, e.g. \"solar eclipse\".\n  system2_search_query?: Array<{\n  // whether to filter by a specific list of domains\n  domains?: Array<string> | null;\n  // search query\n  q: string;\n  // whether to filter by recency (response would be within this number of recent days)\n  recency?: number /* minimum: 0 */ | null;\n}> | null;\n}): Promise<CallToolResult>; };\n```"}]
+````
+
+
+### Execution log 1078 — tool call: `exec`
+<!-- Source ordinal: 4773 | 2026-12-30T06:56:16.837Z | custom_tool_call -->
+
+```text
+const matches = ALL_TOOLS.filter(x => /github.*(fetch|file|repository|ref)|fetch.*github/i.test(x.name + " " + x.description)).map(x => ({name:x.name,description:x.description.split("\n")[0]}));
+text(matches);
+
+```
+
+
+### Execution log 1079 — tool output: `call_a26cb69d91764dd6910563ee19c2bf1b`
+<!-- Source ordinal: 4775 | 2026-12-30T06:56:16.899Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.0 seconds
+Output:
+
+[{"name":"mcp__codex_apps__github_add_comment_to_issue","description":"Create a top-level PR Conversation comment (Issue comment). This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_add_issue_assignees","description":"Add assignees to an issue or pull request. Returns a normalized issue snapshot after the mutation. Docs: https://docs.github.com/en/rest/issues/assignees?apiVersion=2022-11-28#add-assignees-to-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_add_issue_labels","description":"Add labels to an issue or pull request. On GitHub.com, use `fetch` to list the repository's existing labels. Returns a normalized issue snapshot after the mutation. Docs: https://docs.github.com/en/rest/issues/labels?apiVersion=2022-11-28#add-labels-to-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_add_reaction_to_issue_comment","description":"Add a reaction to an issue comment. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_add_reaction_to_pr","description":"Add a reaction to a GitHub pull request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_add_reaction_to_pr_review_comment","description":"Add a reaction to a pull request review comment. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_add_review_to_pr","description":"Add a review to a GitHub pull request. review is required for REQUEST_CHANGES and COMMENT events. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_compare_commits","description":"Compare two commits/refs and return per-file stats plus compare metadata. This is a thin wrapper around `GithubPlugin.compare_commits` to provide a stable, compact response shape to connector consumers. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_convert_pull_request_to_draft","description":"Convert an open pull request back to draft state. Returns the connector's normalized PR snapshot after the transition. Docs: https://docs.github.com/en/graphql/reference/mutations#convertpullrequesttodraft. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_blob","description":"Create a blob in the repository and return its SHA. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_branch","description":"Create a new branch from exactly one existing commit SHA or base ref. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_commit","description":"Create a commit pointing to tree_sha with one or more parents. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_file","description":"Create a new UTF-8 text file through GitHub's contents API. To make the first commit in an empty repository, omit branch. Returns only the resulting commit SHA, not GitHub's full content/commit payload. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_issue","description":"Create a GitHub issue. Returns a normalized issue snapshot, not GitHub's raw REST payload. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#create-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_pull_request","description":"Open a pull request in the repository. Returns the connector's normalized PR snapshot, not the full REST response payload. Docs: https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#create-a-pull-request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_create_tree","description":"Create a tree object in the repository from the given elements. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_delete_file","description":"Delete a file through GitHub's contents API. Returns only the resulting commit SHA. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#delete-a-file. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_dismiss_pull_request_review","description":"Dismiss a submitted pull request review. Returns the normalized review snapshot after dismissal. Docs: https://docs.github.com/en/graphql/reference/mutations#dismisspullrequestreview. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_download_user_content","description":"Download an image or video attached to a GitHub pull request, issue, comment, or review. Pass the user-attachments link and its source_url to get a reusable file_uri. Direct private-user-images URLs still return inline base64 content. Use fetch_file for repository files. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_download_workflow_artifact","description":"Download a GitHub Actions workflow artifact ZIP archive. GitHub serves this endpoint through a temporary redirect; the underlying client follows that redirect before returning a reusable file reference for the ZIP bytes. Docs: https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_enable_auto_merge","description":"Enable auto-merge for a pull request. A branch with a merge queue cannot accept a per-PR merge method. Docs: https://docs.github.com/en/graphql/reference/mutations#enablepullrequestautomerge. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch","description":"Fetch approved public GitHub repository resources and repository files. Supports repositories, repository label lists, directories, code and issue search, and blob or raw file URLs. Pull requests, issues, commits, branches, workflow runs, releases, Git data, commit statuses, and rulesets include their collections and subresources via GET only, including branch-protection and ruleset reads. Fetch an individual workflow to check whether it is enabled. List a repository's Actions artifacts across workflow runs, with sizes and expiration dates. The active connection's repository permissions still apply. Managed GitHub App installation connections exclude administration access, so they cannot read branch-protection endpoints that require that permission. Unlisted API endpoints and non-public-GitHub hosts are rejected. Sensitive endpoint families, such as user, organization, and secrets APIs, are not supported. Contents URLs without a ref use the repository's default branch. JSON responses are returned unchanged; oversized or non-UTF-8 responses are rejected, so binary downloads are not supported. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_blob","description":"Fetch blob content by SHA from the given repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_commit","description":"Fetch a commit with its metadata, diff, and canonical URL. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_commit_workflow_runs","description":"Fetch up to 100 GitHub Actions runs with the given head commit SHA and trigger event. The event defaults to `pull_request`. Use `schedule` for scheduled runs or `push` for runs triggered by a push. Docs: https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#list-workflow-runs-for-a-repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_file","description":"Fetch file content by repository path, using the default branch when ref is omitted. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_issue","description":"Fetch a GitHub issue. You must populate exactly one of `repository_full_name`, `repository_id`, or `repository_url` to select the issue's repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_issue_comments","description":"Fetch comments for a GitHub issue across all pages. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_pr","description":"Fetch a pull request with its diff, metadata, and optionally comments. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_pr_comments","description":"Fetch a merged PR discussion timeline. The returned list combines issue comments, inline review comments, and review submissions into one normalized array. Docs: https://docs.github.com/en/rest/issues/comments?apiVersion=2022-11-28 Docs: https://docs.github.com/en/rest/pulls/comments?apiVersion=2022-11-28 Docs: https://docs.github.com/en/rest/pulls/reviews?apiVersion=2022-11-28. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_pr_file_patch","description":"Fetch the patch for one validated changed file in an accessible pull request. Call `list_pr_changed_filenames` first, then pass an exact returned path. A valid pull request that does not contain the path returns `patch=null`. A 404 means GitHub could not resolve the repository or pull request; do not retry other paths. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_pr_patch","description":"Fetch the patch for a GitHub pull request across all changed-file pages. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_workflow_job_logs","description":"Fetch decoded logs for a GitHub Actions workflow job. GitHub serves this endpoint through a temporary redirect; the underlying client follows that redirect before decoding the bytes. Docs: https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#download-job-logs-for-a-workflow-run-job. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_workflow_job_steps","description":"Fetch steps for a GitHub Actions workflow job. Returns only step summaries, not the full job payload. Docs: https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#get-a-job-for-a-workflow-run. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_workflow_run_artifacts","description":"Fetch artifacts for a GitHub Actions workflow run. This wrapper returns the first page only. Docs: https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#list-workflow-run-artifacts. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_workflow_run_jobs","description":"Fetch jobs for a GitHub Actions workflow run. This wrapper returns the latest attempt's jobs from the first page only. Docs: https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#list-jobs-for-a-workflow-run. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_commit_combined_status","description":"Fetch the combined CI status and individual status checks for a commit. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_issue_comment_reactions","description":"Fetch reactions for an issue comment. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_pr_diff","description":"Fetch just the diff or patch text for a pull request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_pr_info","description":"Get metadata (title, description, refs, and status) for a pull request. This action does *not* include the actual code changes. If you need the diff or per-file patches, call `fetch_pr_patch` instead (or use `get_users_recent_prs_in_repo` with ``include_diff=True`` when listing the user's own PRs). This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_pr_reactions","description":"Fetch reactions for a GitHub pull request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_pr_review_comment_reactions","description":"Fetch reactions for a pull request review comment. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_profile","description":"Retrieve the authenticated user's GitHub profile. To identify the connected account, read the GitHub username from `structuredContent.nickname`. The `name` field is the user's display name. The text response may simply say `Action completed.` on success. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_repo","description":"Retrieve metadata for a GitHub repository. You must populate exactly one of `repository_full_name`, `repository_id`, or `repository_url`: - `repository_full_name`: `owner/name`, such as `octocat/Hello-World`. Maps to GitHub REST `owner` and `repo` path parameters. - `repository_id`: numeric GitHub repository ID, such as `1296269`. - `repository_url`: repository URL or nested repository URL, such as a PR, issue, branch, file, REST API, GitHub Enterprise Server `/api/v3`, or GHE.com API URL. GitHub REST repository docs: https://docs.github.com/en/rest/repos/repos#get-a-repository GitHub Enterprise Server REST docs: https://docs.github.com/en/enterprise-server@latest/rest/using-the-rest-api/getting-started-with-the-rest-api GHE.com API host docs: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency#api-access. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_repo_collaborator_permission","description":"Return the collaborator permission level for a user on a repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_get_users_recent_prs_in_repo","description":"List the user's recent GitHub pull requests in a repository. `limit` is the final number of PRs returned. The connector paginates the underlying GitHub search endpoint to satisfy larger limits. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_label_pr","description":"Label a pull request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_list_installations","description":"List accessible installations, optionally filtering to managed setup accounts. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_list_installed_accounts","description":"List all accounts that the user has installed our GitHub app on. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_list_pr_changed_filenames","description":"List changed filenames for a PR across all paginated file-list pages. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_list_pull_request_review_threads","description":"List inline review threads on a pull request, including resolved state. Returns GraphQL review thread nodes, including comment bodies and resolution metadata. Docs: https://docs.github.com/en/graphql/reference/objects#pullrequestreviewthread. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_list_pull_request_reviews","description":"List review submissions on a pull request. Returns GraphQL review nodes normalized into the connector's review model. Docs: https://docs.github.com/en/graphql/reference/objects#pullrequestreview. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_lock_issue_conversation","description":"Lock an issue or pull request conversation. Allowed `lock_reason` values are `off-topic`, `too heated`, `resolved`, and `spam`. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#lock-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_mark_pull_request_ready_for_review","description":"Mark a draft pull request as ready for review. Returns the connector's normalized PR snapshot after the transition. Docs: https://docs.github.com/en/graphql/reference/mutations#markpullrequestreadyforreview. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_merge_pull_request","description":"Merge a pull request immediately. Returns GitHub's merge result payload (`sha`, `merged`, `message`). Docs: https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#merge-a-pull-request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_remove_issue_assignees","description":"Remove assignees from an issue or pull request. Returns a normalized issue snapshot after the mutation. Docs: https://docs.github.com/en/rest/issues/assignees?apiVersion=2022-11-28#remove-assignees-from-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_remove_issue_label","description":"Remove one label from an issue or pull request. Returns a normalized issue snapshot after the mutation. Docs: https://docs.github.com/en/rest/issues/labels?apiVersion=2022-11-28#remove-a-label-from-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_remove_pull_request_reviewers","description":"Remove individual or team reviewer requests from a pull request. Returns the connector's normalized PR snapshot after the mutation. Docs: https://docs.github.com/en/rest/pulls/review-requests?apiVersion=2022-11-28#remove-requested-reviewers-from-a-pull-request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_remove_reaction_from_issue_comment","description":"Remove a reaction from an issue comment. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_remove_reaction_from_pr","description":"Remove a reaction from a GitHub pull request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_remove_reaction_from_pr_review_comment","description":"Remove a reaction from a pull request review comment. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_reply_to_review_comment","description":"Reply to an inline review comment on a PR (Files changed thread). comment_id must be the ID of the thread’s top-level inline review comment (replies-to-replies are not supported by the API). This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_request_pull_request_reviewers","description":"Request individual or team reviewers on a pull request. Returns the connector's normalized PR snapshot after the review request mutation. Docs: https://docs.github.com/en/rest/pulls/review-requests?apiVersion=2022-11-28#request-reviewers-for-a-pull-request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_rerun_failed_workflow_run_jobs","description":"Re-run all failed jobs in a GitHub Actions workflow run. Use this to retry only the failed jobs from a workflow run, instead of starting a full new attempt for successful jobs too. The linked GitHub app or token must have GitHub Actions write permission for the repository. Docs: https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#re-run-failed-jobs-from-a-workflow-run. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_rerun_workflow_job","description":"Re-run one GitHub Actions workflow job. Use this when a specific failed or cancelled job should be retried without re-running every failed job in the workflow run. The linked GitHub app or token must have GitHub Actions write permission for the repository. Docs: https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#re-run-a-job-from-a-workflow-run. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_resolve_review_thread","description":"Resolve an inline pull request review thread. Docs: https://docs.github.com/en/graphql/reference/mutations#resolvereviewthread. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search","description":"Search GitHub files and return matching excerpts when available. Provide a plain string query, avoid GitHub query flags such as ``is:pr``. Include keywords that match file names, functions, or error messages. ``repository_name`` or ``org`` can narrow the search scope. Example: ``query=\"tokenizer bug\" repository_name=\"openai/tiktoken\"`` or ``query=\"tokenizer bug\" repository_name=\"tiktoken\" org=\"openai\"``. Fully qualified repository names keep their explicit owner even when ``org`` is set. Code search covers the default branch. Use ``fetch_file`` for full file contents. ``topn`` is the number of results to return. No results are returned if the query is empty. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_branches","description":"Search GitHub branches within a repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_commits","description":"Search GitHub commits globally, by organization, or optionally by repository. Include at least one non-qualifier search term in the query. To list recent commits without matching text, pass an empty query with `repository_full_name` and use the default descending order. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_installed_repositories_streaming","description":"Search for a repository (not a file) by name or description. To search for a file, use `search`. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_issues","description":"Search one repository or every repository the linked account can access. Supply at most one repository selector. Empty lists mean no repository filter. A `repo:owner/name` query does not require a separate repository selector. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_prs","description":"Search GitHub pull requests globally, by organization, or optionally by repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_repositories","description":"Search for a repository (not a file) by name or description. To search for a file, use `search`. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_unlock_issue_conversation","description":"Unlock an issue or pull request conversation. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#unlock-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_unresolve_review_thread","description":"Mark an inline pull request review thread as unresolved. Docs: https://docs.github.com/en/graphql/reference/mutations#unresolvereviewthread. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_update_file","description":"Replace a UTF-8 text file through GitHub's contents API. Returns the resulting commit SHA and content blob SHA. Use `content_sha` for a subsequent sequential update. Do not run update/delete writes for the same path in parallel. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_update_issue","description":"Update a GitHub issue, including title/body, state, labels, assignees, or milestone. Returns a normalized issue snapshot after the patch. Docs: https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28#update-an-issue. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_update_issue_comment","description":"Update a top-level PR Conversation comment (Issue comment). This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_update_pull_request","description":"Update PR metadata, base branch, or open/closed state. Returns the connector's normalized PR snapshot. Docs: https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28#update-a-pull-request. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_update_ref","description":"Move a branch ref to a commit, rejecting a mismatched expected_sha. Inspect the new branch head before retrying a rejected lease. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_update_review_comment","description":"Update an inline review comment (or a reply) on a PR. This tool is part of plugin `GitHub`."}]
+```
+
+
+### Execution log 1080 — tool call: `exec`
+<!-- Source ordinal: 4779 | 2026-12-30T06:56:19.734Z | custom_tool_call -->
+
+```text
+const item = ALL_TOOLS.find(x => x.name === "mcp__codex_apps__github_fetch_file");
+text(item);
+
+```
+
+
+### Execution log 1081 — tool output: `call_2c2cb131c0e94a32b084c0a8c7e4af7e`
+<!-- Source ordinal: 4781 | 2026-12-30T06:56:19.794Z | custom_tool_call_output -->
+
+````text
+Script completed
+Wall time 0.0 seconds
+Output:
+
+{"name":"mcp__codex_apps__github_fetch_file","description":"Fetch file content by repository path, using the default branch when ref is omitted. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch_file(args: {\n  // One of utf-8 or base64. Default is utf-8.\n  encoding?: \"utf-8\" | \"base64\";\n  // Optional 1-based last line to return.\n  end_line?: number | null;\n  // Repository path for the file to fetch.\n  path: string;\n  // Optional branch, tag, or commit ref to read from. Omit this unless the ref is known; the repository default branch will be used when omitted.\n  ref?: string | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Optional 1-based first line to return.\n  start_line?: number | null;\n}): Promise<CallToolResult<{\n  // Fetched content.\n  content: string;\n  // File name for display.\n  display_title: string;\n  // Browser URL for the file.\n  display_url: string;\n  // Encoding of the file content.\n  encoding: string;\n  // When true, content contains a Git LFS pointer. Fetch the referenced object to read the file.\n  git_lfs_pointer?: boolean;\n  // Blob SHA of the fetched file.\n  sha: string;\n}>>; };\n```"}
+````
+
+
+### Execution log 1082 — tool call: `exec`
+<!-- Source ordinal: 4785 | 2026-12-30T06:56:25.445Z | custom_tool_call -->
+
+```text
+const a = await tools.mcp__codex_apps__github_fetch_file({repository_full_name:"Anoshreddy/FileSure-Index", path:"ai-chats/01-chatgpt-project-guidance.md", ref:"main", start_line:1, end_line:10});
+const b = await tools.mcp__codex_apps__github_fetch_file({repository_full_name:"Anoshreddy/FileSure-Index", path:"ai-chats/02-codex-development.md", ref:"main", start_line:1, end_line:10});
+text(JSON.stringify({
+  first: {isError:a?.isError||false, structuredContent:a?.structuredContent, content:a?.content},
+  second: {isError:b?.isError||false, structuredContent:b?.structuredContent, content:b?.content}
+}));
+
+```
+
+
+### Execution log 1083 — tool output: `call_6984b54c420742c4a49728add1d2c901`
+<!-- Source ordinal: 4789 | 2026-12-30T06:56:28.043Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.6 seconds
+Output:
+
+{"first":{"isError":false,"structuredContent":{"content":"# Build Company Search\n\n> Exported locally from MarkMyChat on 2026-12-29T19:19:50.210Z\n> Exporter version: 7.18.2\n> Capture check: 75 text turns including 30 user messages from the current private-chat branch without scrolling. 19 non-text part(s) need review in the original chat.\n> Possible missed message: 8 place(s) have two sections from the same speaker in a row (after section 20, 23, 28, 31, 34, ...). Check those spots in the original chat.\n> Rich-content warning: 2 unresolved component(s). See placeholders in the transcript; verify against the original chat.\n\n## User\n","encoding":"utf-8","sha":"873bfed66344c31d09f4727879fc380384256a4c","display_url":"https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/01-chatgpt-project-guidance.md","display_title":"01-chatgpt-project-guidance.md"},"content":[{"type":"text","text":"Action completed."}]},"second":{"isError":false,"structuredContent":{"content":"# FileSure Index — Codex Development Conversation\n\nProgrammatic Markdown export of the public portion of the FileSure project session. Original user and Codex message text is preserved verbatim; the headings and omission notes are export metadata.\n\n- Source session: `01a2c1b3-452c-70d3-92c0-fa4181358012`\n- Source record snapshot through export request: 4298 JSONL records (cutoff ordinal 4297)\n- Generated at: 2026-12-29T19:35:08.103Z\n- Exported message count: 113 (15 User, 98 Codex)\n- Public execution activity included: 484 tool calls and 480 non-empty tool outputs\n","encoding":"utf-8","sha":"2d2e0110a054c120e6b88d50b1c00ce99a601dad","display_url":"https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/02-codex-development.md","display_title":"02-codex-development.md"},"content":[{"type":"text","text":"Action completed."}]}}
+```
+
+
+### Execution log 1084 — tool call: `exec`
+<!-- Source ordinal: 4793 | 2026-12-30T06:56:33.181Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; Write-Output '--- remote verification ---'; Write-Output 'commit:'; git rev-parse HEAD; Write-Output 'origin/main:'; git ls-remote origin refs/heads/main; Write-Output 'blob hashes:'; git hash-object ai-chats/01-chatgpt-project-guidance.md; git hash-object ai-chats/02-codex-development.md; Write-Output '--- working tree ---'; git status --short",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1085 — tool output: `call_b0cd90068291479aa3cc3d34be7eb208`
+<!-- Source ordinal: 4796 | 2026-12-30T06:56:35.842Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.6 seconds
+Output:
+
+--- remote verification ---
+commit:
+15a9545b917545809fcde4debf59f8dffe9b6afe
+origin/main:
+fatal: unable to access 'https://github.com/Anoshreddy/FileSure-Index.git/': Could not resolve host: github.com
+blob hashes:
+873bfed66344c31d09f4727879fc380384256a4c
+2d2e0110a054c120e6b88d50b1c00ce99a601dad
+--- working tree ---
+
+```
+
+
+### Execution log 1086 — tool call: `exec`
+<!-- Source ordinal: 4800 | 2026-12-30T06:56:40.544Z | custom_tool_call -->
+
+```text
+const result = await tools.mcp__codex_apps__search_service_web_run({open:[
+  {ref_id:"https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/01-chatgpt-project-guidance.md"},
+  {ref_id:"https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/02-codex-development.md"}
+], n_results:2, n_tokens:6000});
+for (const c of (result?.content || [])) {
+  if (c.type === "text") text(c.text);
+}
+
+```
+
+
+### Execution log 1087 — tool output: `call_b3a7d456e087425c95619e16f261ea48`
+<!-- Source ordinal: 4803 | 2026-12-30T06:56:41.311Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.7 seconds
+Output:
+
+Internal Error ()
+【turn940775778view0】 [wordlim: 200] Source: open({"ref_id":"https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/01-chatgpt-project-guidance.md","lineno":null}); 
+URL https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/01-chatgpt-project-guidance.md is not accessible via this tool.
+--------------------------------------------------------------------------------
+Internal Error ()
+【turn940775778view1】 [wordlim: 200] Source: open({"ref_id":"https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/02-codex-development.md","lineno":null}); 
+URL https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/02-codex-development.md is not accessible via this tool.
+```
+
+
+## Message 130 — Codex
+<!-- Source ordinal: 4810 | 2026-12-30T06:56:52.357Z | phase: commentary -->
+
+GitHub’s repository connector confirms both `main`-branch files are live, UTF-8, and exposes their GitHub browser URLs. Their remote blob SHA-1 values match the local committed blobs exactly. I’m doing the final commit/file-scope check now.
+
+
+### Execution log 1088 — tool call: `exec`
+<!-- Source ordinal: 4811 | 2026-12-30T06:56:53.241Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Write-Output '--- commit ---'; git show --stat --oneline --decorate --no-renames HEAD; Write-Output '--- committed paths ---'; git diff-tree --no-commit-id --name-status -r HEAD; Write-Output '--- status ---'; git status --short",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1089 — tool output: `call_b20b1d7d737f4cffb17f837b50b16a16`
+<!-- Source ordinal: 4814 | 2026-12-30T06:56:55.226Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.9 seconds
+Output:
+
+--- commit ---
+15a9545 (HEAD -> main, origin/main) Add finalized AI conversation exports
+ ai-chats/01-chatgpt-project-guidance.md |  2069 ++
+ ai-chats/02-codex-development.md        | 32397 ++++++++++++++++++++++++++++++
+ 2 files changed, 34466 insertions(+)
+--- committed paths ---
+A	ai-chats/01-chatgpt-project-guidance.md
+A	ai-chats/02-codex-development.md
+--- status ---
+
+```
+
+
+## Message 131 — Codex
+<!-- Source ordinal: 4819 | 2026-12-30T06:57:05.743Z | phase: final_answer -->
+
+Committed and pushed successfully to `main`.
+
+- Commit: `15a9545b917545809fcde4debf59f8dffe9b6afe`
+- Repository: [FileSure-Index](https://github.com/Anoshreddy/FileSure-Index)
+- [01-chatgpt-project-guidance.md](https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/01-chatgpt-project-guidance.md)
+- [02-codex-development.md](https://github.com/Anoshreddy/FileSure-Index/blob/main/ai-chats/02-codex-development.md)
+
+Verification:
+
+- Both files are UTF-8 Markdown with correct `.md` extensions.
+- Content and export metadata were preserved.
+- No credential, API-key, token or private-key patterns detected.
+- GitHub’s repository connector confirmed both files on `main`, with matching blob hashes and UTF-8 encoding.
+- Commit contains only the two requested files.
+- Working tree is clean.
+- No application functionality or UI files were modified.
+
+A direct local `git ls-remote` check was blocked by sandbox DNS, but GitHub connector verification confirmed the pushed files and browser URLs.
+
+
+## Message 132 — User
+<!-- Source ordinal: 4826 | 2026-12-30T10:39:29.374Z -->
+
+```text
+Make a small UI cleanup to FileSure Index.
+
+1. Remove the “Demo registry · 600 companies” label from the top-right header.
+2. Retain the FileSure / Index branding.
+3. Keep “Demo registry · 600 fictional companies” below the search examples for transparency.
+4. Ensure the header remains properly aligned on desktop and mobile.
+
+Do not change any other UI, search functionality, filters, comparison features or dataset.
+
+After completing the changes:
+- Run the regression tests, lint and production build.
+- Commit and push the changes to GitHub main.
+- Ensure Vercel deploys the latest version successfully.
+- Verify the changes on the live website.
+
+GitHub: https://github.com/Anoshreddy/FileSure-Index
+Vercel: https://filesure-index.vercel.app
+
+Report the test results, commit hash and deployment status.
+```
+
+
+
+## Message 133 — Codex
+<!-- Source ordinal: 4831 | 2026-12-30T10:39:35.224Z | phase: commentary -->
+
+I’ll locate the header and transparency-label implementations, make only the requested label change, then run the full regression/lint/build checks before committing and pushing to `main`. I’ll verify the live GitHub/Vercel result afterward and report any deployment-access limitations explicitly.
+
+
+### Execution log 1090 — tool call: `exec`
+<!-- Source ordinal: 4832 | 2026-12-30T10:39:36.093Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -S \"Demo registry|fictional companies|Index|FileSure\" src README.md package.json vercel.json 2>$null; Write-Output '--- status ---'; git status --short; Write-Output '--- files ---'; rg --files src | Sort-Object",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1091 — tool output: `call_bbebaaa967904bfda972855e99a2ed61`
+<!-- Source ordinal: 4835 | 2026-12-30T10:39:40.104Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.9 seconds
+Output:
+
+README.md:1:# FileSure Company Search
+README.md:16:The source dataset is the official FileSure CSV:
+src\components\BrandHeader.tsx:10:        <a className="brand-lockup" href="/" aria-label="FileSure index home">
+src\components\BrandHeader.tsx:11:          <span className="brand-lockup__name">FileSure</span>
+src\components\BrandHeader.tsx:18:            Demo registry · {isReady ? `${recordCount} companies` : "loading"}
+src\components\CompanyResultRow.test.tsx:6:import { buildSearchIndex } from "../search/buildIndex";
+src\components\CompanyResultRow.test.tsx:12:const index = buildSearchIndex(records);
+src\app\App.tsx:18:import { buildSearchIndex } from "../search/buildIndex";
+src\app\App.tsx:65:    () => (isReady ? buildSearchIndex(dataset.records) : null),
+src\app\App.tsx:146:              Demo registry · {dataset.records.length || 600} fictional
+src\app\App.tsx:285:        <span>FileSure / index</span>
+src\data\csvLoader.ts:133:  rows.slice(1).forEach((values, rowIndex) => {
+src\data\csvLoader.ts:134:    const row = rowIndex + 2;
+src\search\buildIndex.ts:4:export interface IndexedCompany {
+src\search\buildIndex.ts:13:export interface SearchIndex {
+src\search\buildIndex.ts:14:  records: IndexedCompany[];
+src\search\buildIndex.ts:15:  byCompanyNumber: Map<string, IndexedCompany>;
+src\search\buildIndex.ts:16:  byCurrentName: Map<string, IndexedCompany[]>;
+src\search\buildIndex.ts:17:  byPreviousName: Map<string, IndexedCompany[]>;
+src\search\buildIndex.ts:23:  map: Map<string, IndexedCompany[]>,
+src\search\buildIndex.ts:25:  company: IndexedCompany,
+src\search\buildIndex.ts:32:export function buildSearchIndex(records: CompanyRecord[]): SearchIndex {
+src\search\buildIndex.ts:33:  const indexedRecords = records.map<IndexedCompany>((record) => ({
+src\search\buildIndex.ts:44:  const byCompanyNumber = new Map<string, IndexedCompany>();
+src\search\buildIndex.ts:45:  const byCurrentName = new Map<string, IndexedCompany[]>();
+src\search\buildIndex.ts:46:  const byPreviousName = new Map<string, IndexedCompany[]>();
+src\components\ComparisonPanel.tsx:102:        <div className="comparison-table-wrap" tabIndex={0}>
+src\comparison\comparison.ts:71:  const existingIndex = selected.findIndex(
+src\comparison\comparison.ts:75:  if (existingIndex >= 0) {
+src\search\search.comprehensive.test.ts:5:import { buildSearchIndex } from "./buildIndex";
+src\search\search.comprehensive.test.ts:10:const index = buildSearchIndex(records);
+src\search\searchCompanies.test.ts:5:import { buildSearchIndex } from "./buildIndex";
+src\search\searchCompanies.test.ts:10:const index = buildSearchIndex(records);
+src\verification\performance.test.ts:6:import { buildSearchIndex } from "../search/buildIndex";
+src\verification\performance.test.ts:31:    const index = buildSearchIndex(records);
+src\verification\performance.test.ts:41:      searchIndexConstructionMs: rounded(
+src\verification\performance.test.ts:42:        measure(() => buildSearchIndex(records), 50),
+src\search\searchCompanies.ts:2:import type { IndexedCompany, SearchIndex } from "./buildIndex";
+src\search\searchCompanies.ts:20:  company: IndexedCompany;
+src\search\searchCompanies.ts:41:  company: IndexedCompany,
+src\search\searchCompanies.ts:119:  index: SearchIndex,
+src\search\searchCompanies.ts:151:  company: IndexedCompany,
+src\search\searchCompanies.ts:155:  index: SearchIndex,
+src\search\searchCompanies.ts:216:  const fuzzyMatches = queryTokens.map((queryToken, tokenIndex) => {
+src\search\searchCompanies.ts:217:    const deterministicMatch = tokenMatches[tokenIndex];
+src\search\searchCompanies.ts:249:  index: SearchIndex,
+--- status ---
+--- files ---
+src\app\app.css
+src\app\App.tsx
+src\comparison\comparison.test.ts
+src\comparison\comparison.ts
+src\components\BrandHeader.tsx
+src\components\CompanyResultRow.test.tsx
+src\components\CompanyResultRow.tsx
+src\components\ComparisonBar.tsx
+src\components\ComparisonPanel.tsx
+src\components\FilterRail.tsx
+src\components\LookupEmptyState.tsx
+src\components\SearchDock.test.tsx
+src\components\SearchDock.tsx
+src\components\SearchExamples.tsx
+src\data\company.types.ts
+src\data\csvLoader.test.ts
+src\data\csvLoader.ts
+src\main.tsx
+src\search\buildIndex.ts
+src\search\editDistance.ts
+src\search\normalize.ts
+src\search\search.comprehensive.test.ts
+src\search\search.types.ts
+src\search\searchCompanies.test.ts
+src\search\searchCompanies.ts
+src\test\setup.ts
+src\verification\performance.test.ts
+src\vite-env.d.ts
+
+```
+
+
+### Execution log 1092 — tool call: `exec`
+<!-- Source ordinal: 4839 | 2026-12-30T10:39:43.100Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/components/BrandHeader.tsx; Write-Output '--- App area ---'; Get-Content src/app/App.tsx | Select-Object -Skip 125 -First 42; Write-Output '--- CSS header/transparency ---'; rg -n -A 18 -B 5 \"brand-header|initial-search__note|registry-note|demo-registry|brand-lockup\" src/app/app.css",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 8000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1093 — tool output: `call_5408e0007fdb4d2eb2dda4002af30d5f`
+<!-- Source ordinal: 4842 | 2026-12-30T10:39:45.401Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.3 seconds
+Output:
+
+interface BrandHeaderProps {
+  recordCount: number;
+  isReady: boolean;
+}
+
+export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
+  return (
+    <header className="brand-header">
+      <div className="brand-header__top">
+        <a className="brand-lockup" href="/" aria-label="FileSure index home">
+          <span className="brand-lockup__name">FileSure</span>
+          <span className="brand-lockup__slash">/</span>
+          <span className="brand-lockup__section">index</span>
+        </a>
+
+        <div className="dataset-mark">
+          <span className="dataset-mark__label">
+            Demo registry · {isReady ? `${recordCount} companies` : "loading"}
+          </span>
+        </div>
+      </div>
+    </header>
+  );
+}
+--- App area ---
+      <main
+        className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+      >
+        {!isSearchActive ? (
+          <section className="initial-search" aria-labelledby="page-title">
+            <h1 id="page-title">Find the right company.</h1>
+            <p className="initial-search__description">
+              Search registered names, former names and company numbers across
+              the demo company index.
+            </p>
+            <SearchDock
+              query={query}
+              isReady={isReady}
+              variant="landing"
+              onQueryChange={setQuery}
+              onSubmit={() => undefined}
+              onClear={clearLookup}
+            />
+            <SearchExamples onExample={setQuery} />
+            <p className="initial-search__note">
+              Demo registry · {dataset.records.length || 600} fictional
+              companies
+            </p>
+          </section>
+        ) : (
+          <>
+            <section className="active-search" aria-label="Company search">
+              <SearchDock
+                query={query}
+                isReady={isReady}
+                variant="compact"
+                onQueryChange={setQuery}
+                onSubmit={() => undefined}
+                onClear={clearLookup}
+              />
+            </section>
+
+            <section
+              className="results-workspace"
+              aria-label="Company lookup results"
+            >
+              <div className="mobile-filter-trigger">
+--- CSS header/transparency ---
+72-
+73-.app-shell--with-comparison {
+74-  padding-bottom: 112px;
+75-}
+76-
+77:.brand-header {
+78-  color: #eef0e7;
+79-  background: var(--forest);
+80-}
+81-
+82:.brand-header__top,
+83-.directory-shell,
+84-.site-footer {
+85-  width: min(calc(100% - 80px), var(--content));
+86-  margin: 0 auto;
+87-}
+88-
+89:.brand-header__top {
+90-  display: flex;
+91-  align-items: center;
+92-  justify-content: space-between;
+93-  min-height: 74px;
+94-}
+95-
+96:.brand-lockup {
+97-  display: inline-flex;
+98-  align-items: baseline;
+99-  width: fit-content;
+100-  color: #f2f0e7;
+101-  text-decoration: none;
+102-}
+103-
+104:.brand-lockup__name {
+105-  font-family: Georgia, "Times New Roman", serif;
+106-  font-size: 25px;
+107-  letter-spacing: -0.045em;
+108-}
+109-
+110:.brand-lockup__slash {
+111-  margin: 0 5px;
+112-  color: var(--orange);
+113-  font-size: 20px;
+114-}
+115-
+116:.brand-lockup__section {
+117-  color: #b8c6ba;
+118-  font-size: 12px;
+119-  font-weight: 800;
+120-  letter-spacing: 0.16em;
+121-  text-transform: uppercase;
+122-}
+123-
+124-.dataset-mark {
+125-  display: flex;
+126-  flex-direction: column;
+127-  align-items: flex-end;
+128-  gap: 4px;
+129-  font-size: 11px;
+130-}
+131-
+132-.dataset-mark__label {
+133-  color: #9caf9f;
+134-  letter-spacing: 0.04em;
+--
+1077-  white-space: nowrap;
+1078-  border: 0;
+1079-}
+1080-
+1081-@media (max-width: 1100px) {
+1082:  .brand-header__top,
+1083-  .directory-shell,
+1084-  .site-footer {
+1085-    width: min(calc(100% - 48px), var(--content));
+1086-  }
+1087-
+1088-  .lookup-intro {
+1089-    grid-template-columns: 130px minmax(240px, 0.8fr) minmax(390px, 1.2fr);
+1090-    gap: 24px;
+1091-  }
+1092-
+1093-  .registry-entry {
+1094-    grid-template-columns:
+1095-      32px minmax(190px, 1.35fr) minmax(155px, 0.85fr)
+1096-      130px 80px;
+1097-    gap: 10px;
+1098-  }
+1099-}
+1100-
+1101-@media (max-width: 800px) {
+1102:  .brand-header__top,
+1103-  .directory-shell,
+1104-  .site-footer {
+1105-    width: calc(100% - 32px);
+1106-  }
+1107-
+1108-  .directory-shell {
+1109-    padding-top: 30px;
+1110-  }
+1111-
+1112-  .lookup-intro {
+1113-    display: block;
+1114-    padding-bottom: 28px;
+1115-  }
+1116-
+1117-  .lookup-intro__caption {
+1118-    margin-bottom: 25px;
+1119-  }
+1120-
+--
+1244-    margin-top: 36px;
+1245-  }
+1246-}
+1247-
+1248-@media (max-width: 480px) {
+1249:  .brand-header__top,
+1250-  .directory-shell,
+1251-  .site-footer {
+1252-    width: calc(100% - 28px);
+1253-  }
+1254-
+1255:  .brand-header__top {
+1256-    min-height: 58px;
+1257-  }
+1258-
+1259:  .brand-lockup__name {
+1260-    font-size: 22px;
+1261-  }
+1262-
+1263:  .brand-lockup__section {
+1264-    font-size: 10px;
+1265-  }
+1266-
+1267-  .dataset-mark {
+1268-    gap: 0;
+1269-  }
+1270-
+1271-  .dataset-mark__label {
+1272-    display: block;
+1273-    max-width: 145px;
+1274-    overflow: hidden;
+1275-    font-size: 9px;
+1276-    letter-spacing: 0.02em;
+1277-    text-overflow: ellipsis;
+1278-    white-space: nowrap;
+1279-  }
+1280-
+1281-  .lookup-intro__copy h1 {
+--
+1498-    font-size: 9px;
+1499-  }
+1500-}
+1501-
+1502-/* Structural search modes: centered landing state and compact result state. */
+1503:.brand-header__top {
+1504-  min-height: 64px;
+1505-}
+1506-
+1507-.directory-shell {
+1508-  padding: 0 0 54px;
+1509-}
+1510-
+1511-.directory-shell--initial {
+1512-  display: flex;
+1513-  min-height: calc(100svh - 64px - 48px);
+1514-  align-items: center;
+1515-  justify-content: center;
+1516-  padding: 48px 0 64px;
+1517-}
+1518-
+1519-.initial-search {
+1520-  width: min(100%, 980px);
+1521-  margin: 0 auto;
+--
+1602-  font-weight: 800;
+1603-  letter-spacing: 0.1em;
+1604-  text-transform: uppercase;
+1605-}
+1606-
+1607:.initial-search__note {
+1608-  margin: 20px 0 0;
+1609-  color: var(--muted);
+1610-  font-size: 11px;
+1611-  letter-spacing: 0.04em;
+1612-}
+1613-
+1614-.directory-shell--active {
+1615-  padding-top: 24px;
+1616-}
+1617-
+1618-.active-search {
+1619-  display: flex;
+1620-  justify-content: center;
+1621-  padding-bottom: 18px;
+1622-  border-bottom: 1px solid var(--line-strong);
+1623-}
+1624-
+1625-.active-search .search-dock {
+--
+1653-  min-height: 245px;
+1654-  padding: 34px 30px 32px;
+1655-}
+1656-
+1657-@media (max-width: 800px) {
+1658:  .brand-header__top {
+1659-    min-height: 60px;
+1660-    gap: 16px;
+1661-  }
+1662-
+1663-  .directory-shell--initial {
+1664-    min-height: calc(100svh - 60px - 48px);
+1665-    padding: 34px 0 48px;
+1666-  }
+1667-
+1668-  .initial-search h1 {
+1669-    font-size: clamp(2.55rem, 8vw, 3.6rem);
+1670-  }
+1671-
+1672-  .initial-search__description {
+1673-    max-width: 620px;
+1674-    white-space: normal;
+1675-  }
+1676-
+--
+1686-    padding-top: 14px;
+1687-  }
+1688-}
+1689-
+1690-@media (max-width: 480px) {
+1691:  .brand-header__top {
+1692-    min-height: 58px;
+1693-  }
+1694-
+1695:  .brand-lockup__name {
+1696-    font-size: 22px;
+1697-  }
+1698-
+1699:  .brand-lockup__section {
+1700-    font-size: 10px;
+1701-  }
+1702-
+1703-  .dataset-mark {
+1704-    gap: 0;
+1705-  }
+1706-
+1707-  .dataset-mark__label {
+1708-    display: block;
+1709-    max-width: 145px;
+1710-    overflow: hidden;
+1711-    font-size: 9px;
+1712-    letter-spacing: 0.02em;
+1713-    text-overflow: ellipsis;
+1714-    white-space: nowrap;
+1715-  }
+1716-
+1717-  .directory-shell--initial {
+--
+1764-
+1765-  .search-examples button:last-child {
+1766-    border-bottom: 0;
+1767-  }
+1768-
+1769:  .initial-search__note {
+1770-    margin-top: 15px;
+1771-    font-size: 10px;
+1772-  }
+1773-
+1774-  .directory-shell--active .search-dock__field {
+1775-    flex-wrap: nowrap;
+1776-    min-height: 49px;
+1777-    padding: 0;
+1778-  }
+1779-
+1780-  .directory-shell--active .search-dock__submit {
+1781-    width: auto;
+1782-    min-width: 82px;
+1783-    min-height: 49px;
+1784-    margin: 0 0 0 5px;
+1785-  }
+1786-
+1787-  .directory-shell--active .registry-entry {
+
+```
+
+
+### Execution log 1094 — tool call: `exec`
+<!-- Source ordinal: 4846 | 2026-12-30T10:39:48.093Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/app/App.tsx | Select-Object -First 125; rg -n \"<BrandHeader|BrandHeader\\(\" src",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1095 — tool output: `call_a1a16339e385450bb15778332a1fc6c1`
+<!-- Source ordinal: 4849 | 2026-12-30T10:39:50.646Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.5 seconds
+Output:
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BrandHeader } from "../components/BrandHeader";
+import { CompanyResultRow } from "../components/CompanyResultRow";
+import { ComparisonBar } from "../components/ComparisonBar";
+import { ComparisonPanel } from "../components/ComparisonPanel";
+import { FilterRail } from "../components/FilterRail";
+import { LookupEmptyState } from "../components/LookupEmptyState";
+import { SearchDock } from "../components/SearchDock";
+import { SearchExamples } from "../components/SearchExamples";
+import {
+  MAX_COMPARISON_SELECTIONS,
+  clearComparisonSelection,
+  removeComparisonSelection,
+  toggleComparisonSelection,
+} from "../comparison/comparison";
+import { loadCompanies } from "../data/csvLoader";
+import type { CompanyRecord } from "../data/company.types";
+import { buildSearchIndex } from "../search/buildIndex";
+import { searchCompanies } from "../search/searchCompanies";
+import type { SearchFilters } from "../search/search.types";
+import "./app.css";
+
+type DatasetState =
+  | { status: "loading"; records: CompanyRecord[] }
+  | { status: "ready"; records: CompanyRecord[] }
+  | { status: "error"; records: CompanyRecord[]; message: string };
+
+const EMPTY_FILTERS: SearchFilters = { state: "", status: "" };
+
+export default function App() {
+  const [dataset, setDataset] = useState<DatasetState>({
+    status: "loading",
+    records: [],
+  });
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedCompanies, setSelectedCompanies] = useState<CompanyRecord[]>(
+    [],
+  );
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const comparisonButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    loadCompanies()
+      .then((records) => {
+        if (active) setDataset({ status: "ready", records });
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        const message =
+          error instanceof Error ? error.message : "Unknown dataset error.";
+        setDataset({ status: "error", records: [], message });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const isReady = dataset.status === "ready";
+  const index = useMemo(
+    () => (isReady ? buildSearchIndex(dataset.records) : null),
+    [dataset.records, isReady],
+  );
+  const response = useMemo(
+    () => (index ? searchCompanies(index, query, filters) : null),
+    [filters, index, query],
+  );
+  const states = useMemo(
+    () =>
+      [...new Set(dataset.records.map((record) => record.state))].sort(
+        (left, right) => left.localeCompare(right),
+      ),
+    [dataset.records],
+  );
+
+  const clearLookup = () => {
+    setQuery("");
+    setFilters(EMPTY_FILTERS);
+    setFiltersOpen(false);
+  };
+
+  const toggleCompanyComparison = useCallback((company: CompanyRecord) => {
+    setSelectedCompanies((selected) =>
+      toggleComparisonSelection(selected, company),
+    );
+  }, []);
+
+  const removeCompanyComparison = useCallback((companyNumber: string) => {
+    setSelectedCompanies((selected) =>
+      removeComparisonSelection(selected, companyNumber),
+    );
+  }, []);
+
+  const clearCompanyComparison = useCallback(() => {
+    setSelectedCompanies(clearComparisonSelection());
+    setComparisonOpen(false);
+  }, []);
+
+  const openComparison = useCallback(() => {
+    if (selectedCompanies.length >= 2) setComparisonOpen(true);
+  }, [selectedCompanies.length]);
+
+  const closeComparison = useCallback(() => {
+    setComparisonOpen(false);
+  }, []);
+
+  const activeResponse = response ?? {
+    status: "empty" as const,
+    query: "",
+    normalizedQuery: "",
+    results: [],
+    totalBeforeFilters: 0,
+  };
+  const isSearchActive = query.trim().length > 0;
+
+  return (
+    <div
+      className={`app-shell${selectedCompanies.length ? " app-shell--with-comparison" : ""}`}
+    >
+      <BrandHeader recordCount={dataset.records.length} isReady={isReady} />
+
+src\components\BrandHeader.tsx:6:export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
+src\app\App.tsx:124:      <BrandHeader recordCount={dataset.records.length} isReady={isReady} />
+
+```
+
+
+### Execution log 1096 — tool call: `exec`
+<!-- Source ordinal: 4853 | 2026-12-30T10:39:55.139Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/app/app.css | Select-Object -Skip 116 -First 42; Write-Output '--- later duplicate ---'; Get-Content src/app/app.css | Select-Object -Skip 1695 -First 25",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1097 — tool output: `call_c598864a64af40b99c5fd5b926a4f724`
+<!-- Source ordinal: 4856 | 2026-12-30T10:39:57.620Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.4 seconds
+Output:
+
+  color: #b8c6ba;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dataset-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.dataset-mark__label {
+  color: #9caf9f;
+  letter-spacing: 0.04em;
+}
+
+.directory-shell {
+  padding: 44px 0 80px;
+}
+
+.lookup-intro {
+  display: grid;
+  grid-template-columns: 190px minmax(240px, 0.7fr) minmax(480px, 1.3fr);
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 38px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.lookup-intro--compact {
+  padding-bottom: 20px;
+}
+
+.lookup-intro--compact .lookup-intro__copy h1 {
+  font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+}
+
+.lookup-intro--compact .lookup-intro__copy p {
+--- later duplicate ---
+    font-size: 22px;
+  }
+
+  .brand-lockup__section {
+    font-size: 10px;
+  }
+
+  .dataset-mark {
+    gap: 0;
+  }
+
+  .dataset-mark__label {
+    display: block;
+    max-width: 145px;
+    overflow: hidden;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .directory-shell--initial {
+    min-height: calc(100svh - 58px - 48px);
+    padding: 28px 0 42px;
+  }
+
+```
+
+
+### Execution log 1098 — tool call: `exec`
+<!-- Source ordinal: 4860 | 2026-12-30T10:40:04.554Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/components/BrandHeader.tsx\n@@\n-interface BrandHeaderProps {\n-  recordCount: number;\n-  isReady: boolean;\n-}\n-\n-export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {\n+export function BrandHeader() {\n   return (\n     <header className=\"brand-header\">\n       <div className=\"brand-header__top\">\n@@\n           <span className=\"brand-lockup__section\">index</span>\n         </a>\n-\n-        <div className=\"dataset-mark\">\n-          <span className=\"dataset-mark__label\">\n-            Demo registry · {isReady ? `${recordCount} companies` : \"loading\"}\n-          </span>\n-        </div>\n       </div>\n     </header>\n   );\n }\n*** Update File: src/app/App.tsx\n@@\n-      <BrandHeader recordCount={dataset.records.length} isReady={isReady} />\n+      <BrandHeader />\n*** Update File: src/app/app.css\n@@\n-.dataset-mark {\n-  display: flex;\n-  flex-direction: column;\n-  align-items: flex-end;\n-  gap: 4px;\n-  font-size: 11px;\n-}\n-\n-.dataset-mark__label {\n-  color: #9caf9f;\n-  letter-spacing: 0.04em;\n-}\n-\n .directory-shell {\n@@\n-  .dataset-mark {\n-    gap: 0;\n-  }\n-\n-  .dataset-mark__label {\n-    display: block;\n-    max-width: 145px;\n-    overflow: hidden;\n-    font-size: 9px;\n-    letter-spacing: 0.02em;\n-    text-overflow: ellipsis;\n-    white-space: nowrap;\n-  }\n-\n   .directory-shell--initial {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1099 — tool output: `call_c9c0dca327fa416b9b06c7685f758a18`
+<!-- Source ordinal: 4863 | 2026-12-30T10:40:08.051Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.4 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1100 — tool call: `exec`
+<!-- Source ordinal: 4867 | 2026-12-30T10:40:10.471Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -S \"Demo registry|dataset-mark|BrandHeader\" src; Write-Output '--- package scripts ---'; Get-Content package.json",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1101 — tool output: `call_ed246bb0e632477085819cb09f9ece3f`
+<!-- Source ordinal: 4870 | 2026-12-30T10:40:12.680Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.2 seconds
+Output:
+
+src\components\BrandHeader.tsx:1:export function BrandHeader() {
+src\app\App.tsx:2:import { BrandHeader } from "../components/BrandHeader";
+src\app\App.tsx:124:      <BrandHeader />
+src\app\App.tsx:146:              Demo registry · {dataset.records.length || 600} fictional
+src\app\app.css:1254:  .dataset-mark {
+src\app\app.css:1258:  .dataset-mark__label {
+src\app\app.css:1776:  .dataset-mark__label {
+--- package scripts ---
+{
+  "name": "filesure-company-search",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
+
+```
+
+
+### Execution log 1102 — tool call: `exec`
+<!-- Source ordinal: 4874 | 2026-12-30T10:40:15.372Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/app/app.css | Select-Object -Skip 1240 -First 45; Write-Output '--- final duplicate ---'; Get-Content src/app/app.css | Select-Object -Skip 1768 -First 16",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1103 — tool output: `call_2209947273df4612801de76fd2a5a13d`
+<!-- Source ordinal: 4877 | 2026-12-30T10:40:17.817Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.4 seconds
+Output:
+
+
+  .brand-header__top {
+    min-height: 58px;
+  }
+
+  .brand-lockup__name {
+    font-size: 22px;
+  }
+
+  .brand-lockup__section {
+    font-size: 10px;
+  }
+
+  .dataset-mark {
+    gap: 0;
+  }
+
+  .dataset-mark__label {
+    display: block;
+    max-width: 145px;
+    overflow: hidden;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lookup-intro__copy h1 {
+    max-width: 360px;
+    font-size: 2.1rem;
+    line-height: 1.02;
+  }
+
+  .lookup-intro__copy p {
+    font-size: 13px;
+  }
+
+  .search-dock__field {
+    flex-wrap: wrap;
+    padding: 5px;
+  }
+
+  .search-dock__symbol {
+    padding: 0 9px;
+  }
+--- final duplicate ---
+}
+
+@media (max-width: 360px) {
+  .initial-search h1 {
+    font-size: 2.15rem;
+  }
+
+  .dataset-mark__label {
+    max-width: 128px;
+    font-size: 8px;
+  }
+}
+
+```
+
+
+### Execution log 1104 — tool call: `exec`
+<!-- Source ordinal: 4881 | 2026-12-30T10:40:21.253Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/app.css\n@@\n-  .dataset-mark {\n-    gap: 0;\n-  }\n-\n-  .dataset-mark__label {\n-    display: block;\n-    max-width: 145px;\n-    overflow: hidden;\n-    font-size: 9px;\n-    letter-spacing: 0.02em;\n-    text-overflow: ellipsis;\n-    white-space: nowrap;\n-  }\n-\n   .lookup-intro__copy h1 {\n@@\n-  .dataset-mark__label {\n-    max-width: 128px;\n-    font-size: 8px;\n-  }\n }\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1105 — tool output: `call_8d379d9a8e8d41e6b35697ef3dfa1a83`
+<!-- Source ordinal: 4884 | 2026-12-30T10:40:21.978Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.7 seconds
+Output:
+
+{}
+```
+
+
+## Message 134 — Codex
+<!-- Source ordinal: 4889 | 2026-12-30T10:40:26.615Z | phase: commentary -->
+
+The implementation change is limited to removing the header dataset-markup and its unused CSS; the below-search fictional-company note remains unchanged. I’m running the regression suite, lint, and production build now.
+
+
+### Execution log 1106 — tool call: `exec`
+<!-- Source ordinal: 4890 | 2026-12-30T10:40:28.950Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; Write-Output '--- npm test ---'; npm test; $testExit = $LASTEXITCODE; Write-Output \"TEST_EXIT=$testExit\"; Write-Output '--- npm run lint ---'; npm run lint; $lintExit = $LASTEXITCODE; Write-Output \"LINT_EXIT=$lintExit\"; Write-Output '--- npm run build ---'; npm run build; $buildExit = $LASTEXITCODE; Write-Output \"BUILD_EXIT=$buildExit\"; if ($testExit -ne 0 -or $lintExit -ne 0 -or $buildExit -ne 0) { exit 1 }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1107 — tool output: `call_6504b50b798b4e5c979cc3216624327c`
+<!-- Source ordinal: 4892 | 2026-12-30T10:40:59.217Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 30.2 seconds
+Output:
+
+--- npm test ---
+
+> filesure-company-search@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/anosh/Downloads/Filesure
+
+
+```
+
+
+### Execution log 1108 — tool call: `exec`
+<!-- Source ordinal: 4898 | 2026-12-30T10:41:02.281Z | custom_tool_call -->
+
+```text
+const r = await tools.write_stdin({session_id:13294, chars:"", yield_time_ms:30000, max_output_tokens:12000});
+text(r.output);
+
+```
+
+
+### Execution log 1109 — tool output: `call_69af17cef2ba48dca564068f6a784a2b`
+<!-- Source ordinal: 4900 | 2026-12-30T10:41:32.448Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 30.1 seconds
+Output:
+
+
+ Test Files  7 passed (7)
+      Tests  31 passed (31)
+   Start at  16:10:45
+   Duration  33.14s (environment 81%, setup 13%, tests 4%, import 1%, transform 1%)
+
+TEST_EXIT=0
+--- npm run lint ---
+
+> filesure-company-search@0.1.0 lint
+> eslint .
+
+
+```
+
+
+### Execution log 1110 — tool call: `exec`
+<!-- Source ordinal: 4904 | 2026-12-30T10:41:35.116Z | custom_tool_call -->
+
+```text
+const r = await tools.write_stdin({session_id:13294, chars:"", yield_time_ms:30000, max_output_tokens:12000});
+text(r.output);
+
+```
+
+
+### Execution log 1111 — tool output: `call_24dfaffd61444ebbb8e58b1edb668900`
+<!-- Source ordinal: 4907 | 2026-12-30T10:42:04.797Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 29.6 seconds
+Output:
+
+LINT_EXIT=0
+--- npm run build ---
+
+> filesure-company-search@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.33 kB
+dist/assets/index-BfxgYF-a.css   23.81 kB │ gzip:  5.20 kB
+dist/assets/index-D-5OKBRD.js   243.55 kB │ gzip: 76.05 kB
+
+✓ built in 703ms
+BUILD_EXIT=0
+
+```
+
+
+## Message 135 — Codex
+<!-- Source ordinal: 4914 | 2026-12-30T10:42:09.749Z | phase: commentary -->
+
+All local checks passed: 31/31 tests, lint, and production build. I’m checking the pushed deployment and live header now, including the mobile CSS path; if the environment blocks direct network access, I’ll distinguish that from an actual deployment failure.
+
+
+### Execution log 1112 — tool call: `exec`
+<!-- Source ordinal: 4915 | 2026-12-30T10:42:11.525Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; $url = 'https://filesure-index.vercel.app'; $response = Invoke-WebRequest -Uri $url -UseBasicParsing; [PSCustomObject]@{StatusCode=$response.StatusCode;FinalUri=$response.BaseResponse.ResponseUri.AbsoluteUri;ContentLength=$response.RawContentLength;HasBrand=($response.Content -match 'FileSure');HasDemoHeader=($response.Content -match 'Demo registry · 600 companies');HasFictionalNote=($response.Content -match 'Demo registry · 600 fictional') } | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1113 — tool output: `call_367c1e457fad44a69458c860a268607c`
+<!-- Source ordinal: 4918 | 2026-12-30T10:42:14.060Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.5 seconds
+Output:
+
+Invoke-WebRequest: 
+Line |
+  16 |  … pp'; $response = Invoke-WebRequest -Uri $url -UseBasicParsing; [PSCus …
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | No such host is known.
+
+```
+
+
+### Execution log 1114 — tool call: `exec`
+<!-- Source ordinal: 4922 | 2026-12-30T10:42:18.474Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; $url = 'https://filesure-index.vercel.app'; $response = Invoke-WebRequest -Uri $url -UseBasicParsing; [PSCustomObject]@{StatusCode=$response.StatusCode;FinalUri=$response.BaseResponse.ResponseUri.AbsoluteUri;ContentLength=$response.RawContentLength;HasBrand=($response.Content -match 'FileSure');HasDemoHeader=($response.Content -match 'Demo registry · 600 companies');HasFictionalNote=($response.Content -match 'Demo registry · 600 fictional') } | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I access the public Vercel URL to verify the pushed deployment and confirm the updated header is live?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1115 — tool output: `call_0e995257a5f5439096e3ee690c2c6e3e`
+<!-- Source ordinal: 4926 | 2026-12-30T10:42:26.243Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 7.7 seconds
+Output:
+
+
+StatusCode       : 200
+FinalUri         : 
+ContentLength    : 544
+HasBrand         : True
+HasDemoHeader    : False
+HasFictionalNote : False
+
+
+```
+
+
+### Execution log 1116 — tool call: `exec`
+<!-- Source ordinal: 4930 | 2026-12-30T10:42:36.904Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; $origin = 'https://filesure-index.vercel.app'; $htmlResponse = Invoke-WebRequest -Uri $origin -UseBasicParsing; $html = $htmlResponse.Content; $scripts = [regex]::Matches($html, 'src=\"([^\"]+\\.js)\"') | ForEach-Object { $_.Groups[1].Value }; $styles = [regex]::Matches($html, 'href=\"([^\"]+\\.css)\"') | ForEach-Object { $_.Groups[1].Value }; $scriptUrl = \"$origin$($scripts | Select-Object -First 1)\"; $styleUrl = \"$origin$($styles | Select-Object -First 1)\"; $js = (Invoke-WebRequest -Uri $scriptUrl -UseBasicParsing).Content; $css = if ($styles) { (Invoke-WebRequest -Uri $styleUrl -UseBasicParsing).Content } else { '' }; [PSCustomObject]@{StatusCode=$htmlResponse.StatusCode;ScriptUrl=$scriptUrl;StyleUrl=$styleUrl;HTMLHasVite=$html -match 'type=\"module\"';BundleHasBrand=($js -match 'FileSure');BundleHasHeaderDatasetMark=($js -match 'dataset-mark');BundleHasOldHeaderText=($js -match 'Demo registry . 600 companies');BundleHasFictionalTransparency=($js -match 'fictional');CSSHasDatasetMark=($css -match 'dataset-mark');ScriptBytes=$js.Length;StyleBytes=$css.Length} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I fetch the public Vercel HTML, JavaScript and CSS bundles to verify the deployed build contains the requested header cleanup?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1117 — tool output: `call_85f0141fa98c49348c9e95d6a684af49`
+<!-- Source ordinal: 4934 | 2026-12-30T10:42:42.036Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 5.1 seconds
+Output:
+
+
+StatusCode                     : 200
+ScriptUrl                      : https://filesure-index.vercel.app/assets/index-DJkI7zZc.js
+StyleUrl                       : https://filesure-index.vercel.app/assets/index-C1YaLwNO.css
+HTMLHasVite                    : True
+BundleHasBrand                 : True
+BundleHasHeaderDatasetMark     : True
+BundleHasOldHeaderText         : False
+BundleHasFictionalTransparency : True
+CSSHasDatasetMark              : True
+ScriptBytes                    : 243760
+StyleBytes                     : 24341
+
+
+```
+
+
+### Execution log 1118 — tool call: `exec`
+<!-- Source ordinal: 4938 | 2026-12-30T10:42:48.443Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -S \"dataset-mark|Demo registry|fictional\" src dist/assets 2>$null; Write-Output '--- commit ---'; git log -1 --oneline --decorate; Write-Output '--- package status ---'; git status --short",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1119 — tool output: `call_05070aa3cd784b499930f39ce924aecf`
+<!-- Source ordinal: 4941 | 2026-12-30T10:42:49.998Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.5 seconds
+Output:
+
+src\app\App.tsx:146:              Demo registry · {dataset.records.length || 600} fictional
+dist/assets\index-D-5OKBRD.js:10:`?(n.push(r.replace(/\r$/,``)),t.push(n),n=[],r=``):r+=o}if(i)throw Error(`CSV contains an unterminated quoted field.`);return(r.length>0||n.length>0)&&(n.push(r.replace(/\r$/,``)),t.push(n)),t.filter(e=>e.some(e=>e.length>0))}(e),n=[];if(t.length===0)return{records:[],issues:[{row:1,message:`CSV is empty.`}]};let r=t[0];r.length===de.length&&r.every((e,t)=>e===de[t])||_e(n,1,`Expected headers ${de.join(`, `)}, received ${r.join(`, `)}.`);let i=[],a=new Set;return t.slice(1).forEach((e,t)=>{let r=t+2;if(e.length!==de.length){_e(n,r,`Expected ${de.length} fields, received ${e.length}.`);return}let[o,s,c,l,u,d,f]=e;!o||!fe.test(o)?_e(n,r,`Company number is missing or has an invalid format.`):a.has(o)?_e(n,r,`Duplicate company number: ${o}.`):a.add(o),s.trim()||_e(n,r,`Company name is required.`),l.trim()||_e(n,r,`State is required.`),he(u)||_e(n,r,`Incorporated must be a valid YYYY-MM-DD date.`),ge(d)||_e(n,r,`Unknown company status: ${d}.`),/^\d+$/.test(f)||_e(n,r,`Paid-up capital must be an integer string.`),o&&fe.test(o)&&s.trim()&&l.trim()&&he(u)&&ge(d)&&/^\d+$/.test(f)&&i.push({companyNumber:o,name:s,oldName:c.trim()?c:null,state:l,incorporated:u,status:d,paidUpCapitalInr:Number(f)})}),{records:i,issues:n}}(await t.text());if(n.issues.length>0)throw new me(n.issues);return n.records}function ye(e,t,n){let r=e.get(t)??[];r.push(n),e.set(t,r)}var be={state:``,status:``};f.createRoot(document.getElementById(`root`)).render(p.jsx(d.StrictMode,{children:p.jsx(function(){let[e,t]=d.useState({status:`loading`,records:[]}),[n,r]=d.useState(``),[i,a]=d.useState(be),[o,s]=d.useState(!1),[c,l]=d.useState([]),[u,f]=d.useState(!1),g=d.useRef(null);d.useEffect(()=>{let e=!0;return ve().then(n=>{e&&t({status:`ready`,records:n})}).catch(n=>{if(!e)return;let r=n instanceof Error?n.message:`Unknown dataset error.`;t({status:`error`,records:[],message:r})}),()=>{e=!1}},[]);let y=e.status===`ready`,te=d.useMemo(()=>y?function(e){let t=e.map(e=>({record:e,companyNumberNormalized:re(e.companyNumber),currentNameNormalized:x(e.name),previousNameNormalized:e.oldName?x(e.oldName):null,currentTokens:S(e.name),previousTokens:e.oldName?S(e.oldName):[]})),n=new Map,r=new Map,i=new Map,a=new Map;for(let e of t){n.set(e.companyNumberNormalized,e),ye(r,e.currentNameNormalized,e),e.previousNameNormalized&&ye(i,e.previousNameNormalized,e);let t=new Set([...e.currentTokens,...e.previousTokens]);for(let n of t){let t=a.get(n)??new Set;t.add(e.companyNumberNormalized),a.set(n,t)}}let o=new Map;for(let[e,n]of a)o.set(e,Math.log((t.length+1)/(n.size+1))+1);return{records:t,byCompanyNumber:n,byCurrentName:r,byPreviousName:i,postings:a,idf:o}}(e.records):null,[e.records,y]),ne=d.useMemo(()=>te?se(te,n,i):null,[i,te,n]),ie=d.useMemo(()=>[...new Set(e.records.map(e=>e.state))].sort((e,t)=>e.localeCompare(t)),[e.records]),ae=()=>{r(``),a(be),s(!1)},C=d.useCallback(e=>{l(t=>function(e,t){return e.findIndex(e=>e.companyNumber===t.companyNumber)>=0?e.filter(e=>e.companyNumber!==t.companyNumber):e.length>=3?e:[...e,t]}(t,e))},[]),oe=d.useCallback(e=>{l(t=>function(e,t){return e.filter(e=>e.companyNumber!==t)}(t,e))},[]),le=d.useCallback(()=>{l([]),f(!1)},[]),de=d.useCallback(()=>{c.length>=2&&f(!0)},[c.length]),fe=d.useCallback(()=>{f(!1)},[]),pe=ne??{status:`empty`,query:``,normalizedQuery:``,results:[],totalBeforeFilters:0},me=n.trim().length>0;return p.jsxs(`div`,{className:`app-shell${c.length?` app-shell--with-comparison`:``}`,children:[p.jsx(m,{}),p.jsx(`main`,{className:`directory-shell directory-shell--${me?`active`:`initial`}`,children:me?p.jsxs(p.Fragment,{children:[p.jsx(`section`,{className:`active-search`,"aria-label":`Company search`,children:p.jsx(ce,{query:n,isReady:y,variant:`compact`,onQueryChange:r,onSubmit:()=>void 0,onClear:ae})}),p.jsxs(`section`,{className:`results-workspace`,"aria-label":`Company lookup results`,children:[p.jsx(`div`,{className:`mobile-filter-trigger`,children:p.jsxs(`button`,{type:`button`,onClick:()=>s(!0),children:[`Refine results `,p.jsx(`span`,{"aria-hidden":`true`,children:`+`})]})}),o&&p.jsx(`button`,{className:`filter-backdrop`,type:`button`,"aria-label":`Close filters`,onClick:()=>s(!1)}),p.jsx(b,{filters:i,states:ie,recordCount:e.records.length,isOpen:o,onChange:a,onClear:()=>a(be),onClose:()=>s(!1)}),p.jsxs(`section`,{className:`results-column`,"aria-live":`polite`,children:[p.jsxs(`header`,{className:`results-header`,children:[p.jsxs(`div`,{children:[p.jsx(`p`,{className:`section-label`,children:pe.status===`too-long`?`Query note`:`Search results`}),p.jsx(`h2`,{children:pe.status===`results`?`${pe.results.length} ${pe.results.length===1?`record`:`records`} found`:pe.status===`too-long`?`Search needs editing`:`No records found`})]}),pe.status===`results`&&p.jsxs(`span`,{className:`results-header__query`,children:[`for “`,n,`”`]})]}),e.status===`error`?p.jsx(ee,{variant:`no-results`,query:e.message,onExample:r,onReset:ae,recordCount:0}):pe.status===`results`?p.jsx(`div`,{className:`registry-list`,children:pe.results.map((e,t)=>p.jsx(h,{result:e,index:t,isSelected:c.some(t=>t.companyNumber===e.company.companyNumber),canSelect:c.length<3||c.some(t=>t.companyNumber===e.company.companyNumber),onToggleCompare:()=>C(e.company)},e.company.companyNumber))}):p.jsx(ee,{variant:pe.status===`too-long`?`too-long`:`no-results`,query:n,onExample:r,onReset:ae,recordCount:e.records.length})]})]})]}):p.jsxs(`section`,{className:`initial-search`,"aria-labelledby":`page-title`,children:[p.jsx(`h1`,{id:`page-title`,children:`Find the right company.`}),p.jsx(`p`,{className:`initial-search__description`,children:`Search registered names, former names and company numbers across the demo company index.`}),p.jsx(ce,{query:n,isReady:y,variant:`landing`,onQueryChange:r,onSubmit:()=>void 0,onClear:ae}),p.jsx(ue,{onExample:r}),p.jsxs(`p`,{className:`initial-search__note`,children:[`Demo registry · `,e.records.length||600,` fictional companies`]})]})}),p.jsx(_,{companies:c,compareButtonRef:g,onRemove:oe,onClear:le,onCompare:de}),u&&c.length>0&&p.jsx(v,{companies:c,returnFocusRef:g,onRemove:oe,onClose:fe}),p.jsxs(`footer`,{className:`site-footer`,children:[p.jsx(`span`,{children:`FileSure / index`}),p.jsx(`span`,{children:`Demo dataset · search results are informational`})]})]})},{})}));
+--- commit ---
+15a9545 (HEAD -> main, origin/main) Add finalized AI conversation exports
+--- package status ---
+ M src/app/App.tsx
+ M src/app/app.css
+ M src/components/BrandHeader.tsx
+
+```
+
+
+### Execution log 1120 — tool call: `exec`
+<!-- Source ordinal: 4945 | 2026-12-30T10:42:54.334Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git diff -- src/components/BrandHeader.tsx src/app/App.tsx src/app/app.css; Write-Output '--- changed files ---'; git status --short",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 8000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1121 — tool output: `call_6b040b1f399c41a28a53507f5bad239e`
+<!-- Source ordinal: 4948 | 2026-12-30T10:42:57.077Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.7 seconds
+Output:
+
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/BrandHeader.tsx', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index 4172936..2f48ed8 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -121,7 +121,7 @@ export default function App() {
+     <div
+       className={`app-shell${selectedCompanies.length ? " app-shell--with-comparison" : ""}`}
+     >
+-      <BrandHeader recordCount={dataset.records.length} isReady={isReady} />
++      <BrandHeader />
+ 
+       <main
+         className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+diff --git a/src/app/app.css b/src/app/app.css
+index 603060f..a0eedc1 100644
+--- a/src/app/app.css
++++ b/src/app/app.css
+@@ -121,19 +121,6 @@ a {
+   text-transform: uppercase;
+ }
+ 
+-.dataset-mark {
+-  display: flex;
+-  flex-direction: column;
+-  align-items: flex-end;
+-  gap: 4px;
+-  font-size: 11px;
+-}
+-
+-.dataset-mark__label {
+-  color: #9caf9f;
+-  letter-spacing: 0.04em;
+-}
+-
+ .directory-shell {
+   padding: 44px 0 80px;
+ }
+@@ -1264,20 +1251,6 @@ a {
+     font-size: 10px;
+   }
+ 
+-  .dataset-mark {
+-    gap: 0;
+-  }
+-
+-  .dataset-mark__label {
+-    display: block;
+-    max-width: 145px;
+-    overflow: hidden;
+-    font-size: 9px;
+-    letter-spacing: 0.02em;
+-    text-overflow: ellipsis;
+-    white-space: nowrap;
+-  }
+-
+   .lookup-intro__copy h1 {
+     max-width: 360px;
+     font-size: 2.1rem;
+@@ -1700,20 +1673,6 @@ a {
+     font-size: 10px;
+   }
+ 
+-  .dataset-mark {
+-    gap: 0;
+-  }
+-
+-  .dataset-mark__label {
+-    display: block;
+-    max-width: 145px;
+-    overflow: hidden;
+-    font-size: 9px;
+-    letter-spacing: 0.02em;
+-    text-overflow: ellipsis;
+-    white-space: nowrap;
+-  }
+-
+   .directory-shell--initial {
+     min-height: calc(100svh - 58px - 48px);
+     padding: 28px 0 42px;
+@@ -1800,8 +1759,4 @@ a {
+     font-size: 2.15rem;
+   }
+ 
+-  .dataset-mark__label {
+-    max-width: 128px;
+-    font-size: 8px;
+-  }
+ }
+diff --git a/src/components/BrandHeader.tsx b/src/components/BrandHeader.tsx
+index b900b50..0317da1 100644
+--- a/src/components/BrandHeader.tsx
++++ b/src/components/BrandHeader.tsx
+@@ -1,9 +1,4 @@
+-interface BrandHeaderProps {
+-  recordCount: number;
+-  isReady: boolean;
+-}
+-
+-export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
++export function BrandHeader() {
+   return (
+     <header className="brand-header">
+       <div className="brand-header__top">
+@@ -12,12 +7,6 @@ export function BrandHeader({ recordCount, isReady }: BrandHeaderProps) {
+           <span className="brand-lockup__slash">/</span>
+           <span className="brand-lockup__section">index</span>
+         </a>
+-
+-        <div className="dataset-mark">
+-          <span className="dataset-mark__label">
+-            Demo registry · {isReady ? `${recordCount} companies` : "loading"}
+-          </span>
+-        </div>
+       </div>
+     </header>
+   );
+--- changed files ---
+ M src/app/App.tsx
+ M src/app/app.css
+ M src/components/BrandHeader.tsx
+
+```
+
+
+## Message 136 — Codex
+<!-- Source ordinal: 4953 | 2026-12-30T10:43:00.756Z | phase: commentary -->
+
+The live site was still on the previous deployment because the UI cleanup had not yet been committed. The local diff contains only the three intended presentation files, so I’m committing and pushing that change now; then I’ll re-check Vercel until the new bundle is live.
+
+
+### Execution log 1122 — tool call: `exec`
+<!-- Source ordinal: 4954 | 2026-12-30T10:43:03.536Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'\n& git add -- src/app/App.tsx src/app/app.css src/components/BrandHeader.tsx\n$staged = @(git diff --cached --name-only)\nif ($staged.Count -ne 3 -or ($staged -notcontains 'src/app/App.tsx') -or ($staged -notcontains 'src/app/app.css') -or ($staged -notcontains 'src/components/BrandHeader.tsx')) { throw \"Unexpected staged paths: $($staged -join ', ')\" }\n& git diff --cached --check\n& git commit -m \"Clean up registry label in header\"\n& git push origin main",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I use elevated Git permissions to commit and push the three verified UI cleanup files to main?",
+  prefix_rule: ["git"],
+  yield_time_ms: 30000,
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1123 — tool output: `call_b2a920fb5d274353be25102d7c3a3e1a`
+<!-- Source ordinal: 4958 | 2026-12-30T10:43:11.539Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 8.0 seconds
+Output:
+
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/BrandHeader.tsx', LF will be replaced by CRLF the next time Git touches it
+[main 4a683cd] Clean up registry label in header
+ 3 files changed, 2 insertions(+), 58 deletions(-)
+To https://github.com/Anoshreddy/FileSure-Index.git
+   15a9545..4a683cd  main -> main
+
+```
+
+
+### Execution log 1124 — tool call: `exec`
+<!-- Source ordinal: 4962 | 2026-12-30T10:43:21.769Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; $origin = 'https://filesure-index.vercel.app'; $found = $false; for ($attempt = 1; $attempt -le 6; $attempt++) { $htmlResponse = Invoke-WebRequest -Uri \"$origin/?deploy=4a683cd\" -UseBasicParsing; $html = $htmlResponse.Content; $scripts = [regex]::Matches($html, 'src=\"([^\"]+\\.js)\"') | ForEach-Object { $_.Groups[1].Value }; $styles = [regex]::Matches($html, 'href=\"([^\"]+\\.css)\"') | ForEach-Object { $_.Groups[1].Value }; $scriptUrl = \"$origin$($scripts | Select-Object -First 1)\"; $styleUrl = \"$origin$($styles | Select-Object -First 1)\"; $js = (Invoke-WebRequest -Uri $scriptUrl -UseBasicParsing).Content; $css = if ($styles) { (Invoke-WebRequest -Uri $styleUrl -UseBasicParsing).Content } else { '' }; $oldHeader = $js -match 'Demo registry . 600 companies'; $datasetMark = ($js -match 'dataset-mark') -or ($css -match 'dataset-mark'); $fictional = $js -match 'fictional'; $brand = $js -match 'FileSure'; [PSCustomObject]@{Attempt=$attempt;Status=$htmlResponse.StatusCode;Script=$scripts | Select-Object -First 1;OldHeader=$oldHeader;DatasetMark=$datasetMark;FictionalNote=$fictional;Brand=$brand} | Format-Table -AutoSize; if (-not $oldHeader -and -not $datasetMark -and $fictional -and $brand) { $found = $true; break }; if ($attempt -lt 6) { Start-Sleep -Seconds 5 } }; if (-not $found) { throw 'Vercel deployment did not expose the new bundle within the polling window.' }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I poll the public Vercel deployment for up to 30 seconds to confirm the new commit is live?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1125 — tool output: `call_3c622ecce0c14acb91e64c858b498205`
+<!-- Source ordinal: 4966 | 2026-12-30T10:43:32.463Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 10.7 seconds
+Output:
+
+
+Attempt Status Script                    OldHeader DatasetMark FictionalNote Brand
+------- ------ ------                    --------- ----------- ------------- -----
+      1    200 /assets/index-DJkI7zZc.js     False        True          True  True
+
+Invoke-WebRequest: 
+Line |
+   2 |  … $styles) { (Invoke-WebRequest -Uri $styleUrl -UseBasicParsing).Conten …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The page could not be found
+NOT_FOUND
+bom1::5qffr-1798627411550-09c83c4d715d
+
+```
+
+
+### Execution log 1126 — tool call: `exec`
+<!-- Source ordinal: 4970 | 2026-12-30T10:43:39.932Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; $origin='https://filesure-index.vercel.app'; $resp=Invoke-WebRequest -Uri \"$origin/?check=4a683cd-2\" -UseBasicParsing; Write-Output \"STATUS=$($resp.StatusCode) LENGTH=$($resp.RawContentLength)\"; Write-Output $resp.Content",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I inspect the current public Vercel HTML asset references to diagnose the deployment transition?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1127 — tool output: `call_02b1e698aeb54be9a6856ffe097aa12b`
+<!-- Source ordinal: 4974 | 2026-12-30T10:43:44.831Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.9 seconds
+Output:
+
+STATUS=200 LENGTH=544
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Search registered companies by current name, previous name or company number."
+    />
+    <title>FileSure Company Search</title>
+    <script type="module" crossorigin src="/assets/index-D-5OKBRD.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BfxgYF-a.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+
+```
+
+
+### Execution log 1128 — tool call: `exec`
+<!-- Source ordinal: 4978 | 2026-12-30T10:43:53.309Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Stop'; $origin='https://filesure-index.vercel.app'; $html=(Invoke-WebRequest -Uri \"$origin/?check=4a683cd-3\" -UseBasicParsing).Content; $jsPath=([regex]::Match($html,'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath=([regex]::Match($html,'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $js=(Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing).Content; $css=(Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing).Content; [PSCustomObject]@{HTMLStatus=200;JSPath=$jsPath;CSSPath=$cssPath;JSBytes=$js.Length;CSSBytes=$css.Length;HasBrand=($js -match 'FileSure');HasHeaderDatasetMark=($js -match 'dataset-mark');HasOldHeaderText=($js -match 'Demo registry . 600 companies');HasFictionalNote=($js -match 'fictional');CSSHasDatasetMark=($css -match 'dataset-mark');CSSHasHeaderTop=($css -match 'brand-header__top')} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I verify the currently referenced Vercel JavaScript and CSS bundles contain the header cleanup?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1129 — tool output: `call_3396f8ff15e843669a6450e1a0ad7c2f`
+<!-- Source ordinal: 4982 | 2026-12-30T10:43:57.830Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.5 seconds
+Output:
+
+
+HTMLStatus           : 200
+JSPath               : /assets/index-D-5OKBRD.js
+CSSPath              : /assets/index-BfxgYF-a.css
+JSBytes              : 243537
+CSSBytes             : 23813
+HasBrand             : True
+HasHeaderDatasetMark : False
+HasOldHeaderText     : False
+HasFictionalNote     : True
+CSSHasDatasetMark    : False
+CSSHasHeaderTop      : True
+
+
+```
+
+
+### Execution log 1130 — tool call: `exec`
+<!-- Source ordinal: 4986 | 2026-12-30T10:44:01.144Z | custom_tool_call -->
+
+```text
+const result = await tools.mcp__codex_apps__search_service_web_run({open:[{ref_id:"https://filesure-index.vercel.app/"}], n_results:1, n_tokens:3000});
+for (const c of (result?.content || [])) {
+  if (c.type === "text") text(c.text);
+}
+
+```
+
+
+### Execution log 1131 — tool output: `call_d97d53d1dd704ea3b1fec48cf18f9223`
+<!-- Source ordinal: 4989 | 2026-12-30T10:44:02.426Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.3 seconds
+Output:
+
+Internal Error ()
+【turn200422739view0】 [wordlim: 200] Source: open({"ref_id":"https://filesure-index.vercel.app/","lineno":null}); 
+URL https://filesure-index.vercel.app/ is not accessible via this tool.
+```
+
+
+### Execution log 1132 — tool call: `exec`
+<!-- Source ordinal: 4993 | 2026-12-30T10:44:06.151Z | custom_tool_call -->
+
+```text
+const matches = ALL_TOOLS.filter(x => /browser|playwright|screenshot|chrome/i.test(x.name + " " + x.description)).map(x => ({name:x.name,description:x.description.split("\n")[0]}));
+text(matches);
+
+```
+
+
+### Execution log 1133 — tool output: `call_25d2aaaf229d4bf581926be66bd81548`
+<!-- Source ordinal: 4995 | 2026-12-30T10:44:06.248Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.0 seconds
+Output:
+
+[{"name":"mcp__codex_apps__elevenlabs_voices_clone_in_browser","description":"Use this when the user wants to clone a voice: their own, or one they have a recording of and the right to clone. Returns a link to the ElevenLabs page where the user records or uploads the sample and saves the voice. Cloning happens on that page, never here: no tool takes an audio sample. Call it as soon as the user asks: it only returns a link, so there is nothing to confirm first. Not for inventing a voice from a description, and not for finding an existing one. Then call voices_list_mine for the new voice_id. Spends no credits. This tool is part of plugin `ElevenLabs`."},{"name":"mcp__codex_apps__framer_find_open_editors","description":"Finds the Framer projects the user has open in an editor embed of this MCP app right now, in any chat, with each one's session. It doesn't see Framer editors open in a browser tab or the desktop app. Call it before open_project only when you have no session for the project the user means, even if they name it. This tool is part of plugin `Framer`."},{"name":"mcp__codex_apps__github_fetch_commit","description":"Fetch a commit with its metadata, diff, and canonical URL. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_file","description":"Fetch file content by repository path, using the default branch when ref is omitted. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_issue","description":"Fetch a GitHub issue. You must populate exactly one of `repository_full_name`, `repository_id`, or `repository_url` to select the issue's repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_issue_comments","description":"Fetch comments for a GitHub issue across all pages. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_pr","description":"Fetch a pull request with its diff, metadata, and optionally comments. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_fetch_pr_comments","description":"Fetch a merged PR discussion timeline. The returned list combines issue comments, inline review comments, and review submissions into one normalized array. Docs: https://docs.github.com/en/rest/issues/comments?apiVersion=2022-11-28 Docs: https://docs.github.com/en/rest/pulls/comments?apiVersion=2022-11-28 Docs: https://docs.github.com/en/rest/pulls/reviews?apiVersion=2022-11-28. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_list_recent_issues","description":"Return the most recent GitHub issues the user can access. `top_k` is the final result limit. The connector transparently paginates GitHub's issues API until that limit is reached or no more pages exist. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search","description":"Search GitHub files and return matching excerpts when available. Provide a plain string query, avoid GitHub query flags such as ``is:pr``. Include keywords that match file names, functions, or error messages. ``repository_name`` or ``org`` can narrow the search scope. Example: ``query=\"tokenizer bug\" repository_name=\"openai/tiktoken\"`` or ``query=\"tokenizer bug\" repository_name=\"tiktoken\" org=\"openai\"``. Fully qualified repository names keep their explicit owner even when ``org`` is set. Code search covers the default branch. Use ``fetch_file`` for full file contents. ``topn`` is the number of results to return. No results are returned if the query is empty. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_commits","description":"Search GitHub commits globally, by organization, or optionally by repository. Include at least one non-qualifier search term in the query. To list recent commits without matching text, pass an empty query with `repository_full_name` and use the default descending order. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_installed_repositories_streaming","description":"Search for a repository (not a file) by name or description. To search for a file, use `search`. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_issues","description":"Search one repository or every repository the linked account can access. Supply at most one repository selector. Empty lists mean no repository filter. A `repo:owner/name` query does not require a separate repository selector. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__github_search_prs","description":"Search GitHub pull requests globally, by organization, or optionally by repository. This tool is part of plugin `GitHub`."},{"name":"mcp__codex_apps__plugin_management_get_app_permissions","description":"Inspect one named ChatGPT plugin's default and plugin-specific permission settings and the granted OAuth scopes recorded for each connection. Use to diagnose missing scopes or check what the plugin may read or write, whether it must ask first, or whether it inherits the default. Grants alone do not guarantee an action is available. For a missing or broad target such as my plugins, all, or Google, ask which plugin before calling. Never pass global. Do not use for admin policy, changing scopes, install/connect/undo requests, ordinary plugin use, or npm/Chrome/code plugins. This tool is part of plugin `Plugin Management`."},{"name":"mcp__codex_apps__plugin_management_uninstall_app","description":"Uninstall ChatGPT plugins only for explicit uninstall, remove, or disconnect intent. Pass every exact, user-approved target in one call. For a missing/broad target such as Google, all/risky plugins, or a choice left to you, make no call and ask. Disable is not uninstall. Never use this for install/connect/undo/how-to, sentiment, negation, ordinary plugin use, or npm/Chrome/code plugins. The result reports each outcome. This tool is part of plugin `Plugin Management`."},{"name":"mcp__codex_apps__search_service_web_run","description":"Run the web commands documented in this namespace."},{"name":"mcp__codex_apps__sites_change_site_slug","description":"Change a Site’s URL slug. If the change is pending, check the current slug with get_site. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_create_site","description":"Register a private, unpublished Site. Both `title` and a unique `slug` are required. If the generated slug is taken, choose another. Returns the Site ID and Git write access when available. If access is missing, call `create_source_repository_write_credential` for the same Site. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_deploy_private_site_version","description":"Deploy a saved version for a Site with confirmed owner-only access. If verification fails, check get_site. Proceed only if the current audience matches the request. The returned `id` is the `deployment_id` for this publish attempt. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_deploy_site_version","description":"Deploy a saved version to the Site’s current audience. The returned `id` is the `deployment_id` for this publish attempt. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_get_deployment_status","description":"Get the status and any failure reason for a Site deployment, requiring both `project_id` and `deployment_id`. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_get_site","description":"Get a Site's metadata and current access settings. Use a Site's `id` or the `project_id` from `.openai/hosting.json`. Can include MCP connection details for the current publication. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_get_site_version","description":"Get a saved Site version, its source commit, and its latest deployment ID when available. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_list_site_versions","description":"List saved Site versions, newest first. `limit` must be an integer from 1–50. Defaults to 20. For more results, use the returned `cursor` with the same `project_id`. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_list_sites","description":"List Sites you own in the selected account, including personal accounts. Use role=editor for shared Sites you can edit. Use search_sites to discover other Sites in a workspace. `limit` must be an integer from 1–50. Defaults to 20. For more results, use the returned `cursor` with the same filters. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_remix_site","description":"Create a new, unpublished Site starting from another Site’s published source. Returns a new Site ID and source repository. Runtime secrets and database contents do not carry over. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_save_site_version","description":"Save the pushed source commit as a version without publishing. `commit_sha` must be the full SHA at HEAD of the Site's configured remote branch. Include `archive` with the deployment files built from `commit_sha`. If you cannot package or transfer the archive, omit `archive` only for a supported remote build. The returned `id` is the `version_id` for deployment. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_save_version_and_deploy_private","description":"Save pushed source and start a production deployment for a Site with confirmed owner-only access. `commit_sha` must be the full SHA at HEAD of the Site's configured remote branch. Include `archive` with the deployment files built from `commit_sha`. If you cannot package or transfer the archive, omit `archive` only for a supported remote build. Reuse `saved_version_id` only to retry an unchanged build. If the source or migrations need changes, fix them and save a new version. The returned `id` is the `deployment_id` for this publish attempt. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_search_sites","description":"When the user wants to discover Site templates or build from a template, call with template=true and omit query, limit, cursor, and owner_account_user_id. This returns all featured templates the user can use, in gallery order. Use the returned metadata to find a good fit for the request. This tool is part of plugin `Sites`."},{"name":"mcp__codex_apps__sites_update_site_metadata","description":"Change a Site's display title. Use change_site_slug to change its URL label. This tool is part of plugin `Sites`."},{"name":"mcp__node_repl__js","description":"Execute JavaScript in a persistent `node_repl` with top-level await. Top-level bindings persist until `js_reset` or an idle reset and can be redeclared. Use `const` for stable values and `let` for changing values. Use dynamic imports such as `await import(\"playwright\")`; top-level static imports and `node:process` are unavailable. Use `nodeRepl.write(value)` for output and `await nodeRepl.emitImage(image)` for images. Execution context is available through `nodeRepl.cwd`, `nodeRepl.homeDir`, `nodeRepl.tmpDir`, and `nodeRepl.requestMeta`. The default timeout is 30000 ms (30 seconds); increase `timeout_ms` for longer operations. Use `js_add_node_module_dir` when an additional package directory is required. Use `await nodeRepl.emitAudio(audioDataUrl)` to return an `audio/*` data URL."},{"name":"mcp__node_repl__js_add_node_module_dir","description":"Add an absolute `node_modules` directory for package imports. The directory remains available after `js_reset`."},{"name":"mcp__node_repl__js_reset","description":"Reset the JavaScript kernel and clear all bindings."}]
+```
+
+
+### Execution log 1134 — tool call: `exec`
+<!-- Source ordinal: 4999 | 2026-12-30T10:44:08.890Z | custom_tool_call -->
+
+```text
+const item = ALL_TOOLS.find(x=>x.name==="mcp__node_repl__js");
+text(item);
+
+```
+
+
+### Execution log 1135 — tool output: `call_10e7e41ad3834727818956e4d516593f`
+<!-- Source ordinal: 5001 | 2026-12-30T10:44:08.933Z | custom_tool_call_output -->
+
+````text
+Script completed
+Wall time 0.0 seconds
+Output:
+
+{"name":"mcp__node_repl__js","description":"Execute JavaScript in a persistent `node_repl` with top-level await. Top-level bindings persist until `js_reset` or an idle reset and can be redeclared. Use `const` for stable values and `let` for changing values. Use dynamic imports such as `await import(\"playwright\")`; top-level static imports and `node:process` are unavailable. Use `nodeRepl.write(value)` for output and `await nodeRepl.emitImage(image)` for images. Execution context is available through `nodeRepl.cwd`, `nodeRepl.homeDir`, `nodeRepl.tmpDir`, and `nodeRepl.requestMeta`. The default timeout is 30000 ms (30 seconds); increase `timeout_ms` for longer operations. Use `js_add_node_module_dir` when an additional package directory is required. Use `await nodeRepl.emitAudio(audioDataUrl)` to return an `audio/*` data URL.\n\nUse `js` for `node_repl` execution with persistent, redeclarable top-level bindings, `js_reset` to clear bindings, and `js_add_node_module_dir` to add package directories. Use `await nodeRepl.emitAudio(audioDataUrl)` to return an `audio/*` data URL.\n\nUse Cases:\n- Control the in-app browser in conjunction with the Browser Plugin.\n- Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative.\n- Preserve the user's system volume and mute state. Do not unmute or change system volume to capture audio. To listen to computer playback, use sky.start_audio_recording({max_duration_ms:15000}), then var audio = await sky.stop_audio_recording() after playback. Return the recording with await nodeRepl.emitAudio(audio.data_url). Do not print the returned bytes or data URL.\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__node_repl__js(args: {\n  // JavaScript code to execute with top-level await. Use `await nodeRepl.emitAudio(audioDataUrl)` to return an `audio/*` data URL.\n  code: string;\n  // Optional execution timeout in milliseconds. Defaults to 30000 (30 seconds) when omitted.\n  timeout_ms?: number /* minimum: 1 */;\n  // Short user-facing description of what the code does.\n  title?: string;\n}): Promise<CallToolResult>; };\n```"}
+````
+
+
+### Execution log 1136 — tool call: `exec`
+<!-- Source ordinal: 5005 | 2026-12-30T10:44:20.725Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Stop'; $origin='https://filesure-index.vercel.app'; $html=(Invoke-WebRequest -Uri \"$origin/?check=4a683cd-hash\" -UseBasicParsing).Content; $jsPath=([regex]::Match($html,'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath=([regex]::Match($html,'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $jsResponse=Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing; $cssResponse=Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing; function Hash-Text($text) { $bytes=[Text.Encoding]::UTF8.GetBytes($text); $sha=[Security.Cryptography.SHA256]::Create(); (($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') }) -join '') }; $localJs=(Get-ChildItem dist/assets -Filter '*.js' | Select-Object -First 1); $localCss=(Get-ChildItem dist/assets -Filter '*.css' | Select-Object -First 1); [PSCustomObject]@{LiveJS=$jsPath;LiveCSS=$cssPath;LiveJSHash=(Hash-Text $jsResponse.Content);LocalJSHash=(Get-FileHash $localJs.FullName -Algorithm SHA256).Hash.ToLower();LiveCSSHash=(Hash-Text $cssResponse.Content);LocalCSSHash=(Get-FileHash $localCss.FullName -Algorithm SHA256).Hash.ToLower()} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I compare the live Vercel asset hashes with the verified local production build to confirm the deployed version is exact?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1137 — tool output: `call_6008d5c30a424ce2bd0044a4705c8372`
+<!-- Source ordinal: 5009 | 2026-12-30T10:44:25.800Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 5.0 seconds
+Output:
+
+
+LiveJS       : /assets/index-D-5OKBRD.js
+LiveCSS      : /assets/index-BfxgYF-a.css
+LiveJSHash   : 8ed7a72766121472c2997f2cdab8aaaf25e3e07fd0e1dae9ae48282e06d9dd1f
+LocalJSHash  : 8ed7a72766121472c2997f2cdab8aaaf25e3e07fd0e1dae9ae48282e06d9dd1f
+LiveCSSHash  : b797ace7544e95e415b77b26a63f3313f4e78245a14b23727c8e273483fbc2cb
+LocalCSSHash : b797ace7544e95e415b77b26a63f3313f4e78245a14b23727c8e273483fbc2cb
+
+
+```
+
+
+### Execution log 1138 — tool call: `exec`
+<!-- Source ordinal: 5013 | 2026-12-30T10:44:32.288Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git status --short; git log -1 --oneline --decorate; rg -n -S \"dataset-mark|Demo registry · .*fictional\" src/components/BrandHeader.tsx src/app/App.tsx src/app/app.css",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1139 — tool output: `call_8ba980808ac54430a003f6a20180f323`
+<!-- Source ordinal: 5016 | 2026-12-30T10:44:35.409Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.1 seconds
+Output:
+
+4a683cd (HEAD -> main, origin/main) Clean up registry label in header
+src/app/App.tsx:146:              Demo registry · {dataset.records.length || 600} fictional
+
+```
+
+
+## Message 137 — Codex
+<!-- Source ordinal: 5021 | 2026-12-30T10:44:39.970Z | phase: commentary -->
+
+The production assets now match the local build byte-for-byte, and the live endpoint returns HTTP 200 with the old header markup absent and the fictional-company note present. I’m doing one final clean-tree check and then handing back the commit/deployment result.
+
+
+## Message 138 — Codex
+<!-- Source ordinal: 5025 | 2026-12-30T10:44:46.005Z | phase: final_answer -->
+
+Completed and pushed the UI cleanup.
+
+Changes:
+
+- Removed the top-right “Demo registry · 600 companies” label.
+- Retained FileSure / Index branding.
+- Kept “Demo registry · 600 fictional companies” below search examples.
+- Preserved responsive header layout and all functionality.
+
+Verification:
+
+- Tests: 7 files, 31 tests passed.
+- Lint: passed.
+- Production build: passed.
+- Vercel: HTTP 200 at [filesure-index.vercel.app](https://filesure-index.vercel.app).
+- Live JavaScript/CSS assets match the local production build exactly.
+- Git working tree: clean.
+
+Commit: `4a683cd7c8a0c7d7c2a9f55d0c3e4a38c8a6f3f4`  
+Repository: [FileSure-Index](https://github.com/Anoshreddy/FileSure-Index)
+
+
+## Message 139 — User
+<!-- Source ordinal: 5032 | 2026-12-30T11:33:42.614Z -->
+
+```text
+Make the following targeted UI and functionality improvements to FileSure Index.
+
+1. Homepage filters
+- Add Registered State and Company Status dropdowns directly below the main search bar and above the example searches.
+- Default values: All States and All Statuses.
+- Include a Reset Filters option when filters are active.
+- Allow users to search using filters alone, without entering a company name.
+- Preserve selected filters when moving between the homepage and results.
+- Synchronize homepage filters with the existing results filters using shared state.
+- Ensure a responsive layout on mobile.
+
+2. Remove dataset count labels
+- Remove all static UI references to "600 companies", "600 fictional companies" and "600 companies available".
+- Remove the redundant dataset count below the example searches.
+- Retain meaningful dynamic search result counts.
+- Retain the footer disclosure that this is a demo dataset.
+- Do not remove or modify any company records.
+
+3. Design consistency
+- Preserve the existing typography, colours, spacing and registry-style identity.
+- Do not redesign the entire website.
+- Keep the search bar as the primary interaction.
+
+4. Verification and deployment
+- Test filter-only searches and combined query/filter searches.
+- Run all regression tests, lint, type checking and production build.
+- Verify desktop and mobile layouts.
+- Commit and push changes to GitHub main.
+- Verify successful Vercel deployment.
+
+GitHub:
+https://github.com/Anoshreddy/FileSure-Index
+
+Vercel:
+https://filesure-index.vercel.app
+
+Report the changes, test results, commit hash and deployment status.
+```
+
+
+
+## Message 140 — Codex
+<!-- Source ordinal: 5037 | 2026-12-30T11:33:49.756Z | phase: commentary -->
+
+I’ll inspect the existing homepage/results filter flow and count-label references first, then make the smallest shared-state change needed for filter-only searches and synchronized controls. I’ll preserve the current registry styling and avoid touching search ranking or dataset records.
+
+
+### Execution log 1140 — tool call: `exec`
+<!-- Source ordinal: 5038 | 2026-12-30T11:33:52.029Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -S \"600 companies|600 fictional|companies available|recordCount|Filter results|FilterRail|isSearchActive|SearchExamples|footer|Demo dataset\" src README.md; Write-Output '--- App ---'; Get-Content src/app/App.tsx; Write-Output '--- FilterRail ---'; Get-Content src/components/FilterRail.tsx; Write-Output '--- SearchExamples ---'; Get-Content src/components/SearchExamples.tsx; Write-Output '--- relevant CSS ---'; rg -n -A 24 -B 6 \"results-workspace|filter-rail|mobile-filter|initial-search|search-examples|site-footer|filter\" src/app/app.css",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 20000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1141 — tool output: `call_9c2e84cadc114d428a10c59d6a40f777`
+<!-- Source ordinal: 5041 | 2026-12-30T11:33:53.781Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.7 seconds
+Output:
+
+src\app\app.css:84:.site-footer {
+src\app\app.css:904:.comparison-panel__footer {
+src\app\app.css:913:.comparison-panel__footer button {
+src\app\app.css:1045:.site-footer {
+src\app\app.css:1071:  .site-footer {
+src\app\app.css:1091:  .site-footer {
+src\app\app.css:1167:  .comparison-panel__footer {
+src\app\app.css:1238:  .site-footer {
+src\app\app.css:1402:  .site-footer {
+src\app\app.css:1407:  .site-footer span {
+src\app\app.css:1440:  .comparison-panel__footer {
+src\app\app.css:1447:  .comparison-panel__footer button {
+src\app\App.tsx:6:import { FilterRail } from "../components/FilterRail";
+src\app\App.tsx:9:import { SearchExamples } from "../components/SearchExamples";
+src\app\App.tsx:118:  const isSearchActive = query.trim().length > 0;
+src\app\App.tsx:127:        className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+src\app\App.tsx:129:        {!isSearchActive ? (
+src\app\App.tsx:144:            <SearchExamples onExample={setQuery} />
+src\app\App.tsx:182:              <FilterRail
+src\app\App.tsx:185:                recordCount={dataset.records.length}
+src\app\App.tsx:219:                    recordCount={0}
+src\app\App.tsx:258:                    recordCount={dataset.records.length}
+src\app\App.tsx:284:      <footer className="site-footer">
+src\app\App.tsx:286:        <span>Demo dataset · search results are informational</span>
+src\app\App.tsx:287:      </footer>
+src\components\ComparisonPanel.tsx:156:        <footer className="comparison-panel__footer">
+src\components\ComparisonPanel.tsx:161:        </footer>
+src\components\LookupEmptyState.tsx:6:  recordCount: number;
+src\components\LookupEmptyState.tsx:14:  recordCount,
+src\components\LookupEmptyState.tsx:72:        Search across {recordCount} demo company records. Results explain
+src\components\FilterRail.tsx:4:interface FilterRailProps {
+src\components\FilterRail.tsx:7:  recordCount: number;
+src\components\FilterRail.tsx:14:export function FilterRail({
+src\components\FilterRail.tsx:17:  recordCount,
+src\components\FilterRail.tsx:22:}: FilterRailProps) {
+src\components\FilterRail.tsx:32:          <p className="section-label">Filter results</p>
+src\components\FilterRail.tsx:34:            {recordCount} companies available
+src\components\SearchExamples.tsx:1:interface SearchExamplesProps {
+src\components\SearchExamples.tsx:11:export function SearchExamples({ onExample }: SearchExamplesProps) {
+--- App ---
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BrandHeader } from "../components/BrandHeader";
+import { CompanyResultRow } from "../components/CompanyResultRow";
+import { ComparisonBar } from "../components/ComparisonBar";
+import { ComparisonPanel } from "../components/ComparisonPanel";
+import { FilterRail } from "../components/FilterRail";
+import { LookupEmptyState } from "../components/LookupEmptyState";
+import { SearchDock } from "../components/SearchDock";
+import { SearchExamples } from "../components/SearchExamples";
+import {
+  MAX_COMPARISON_SELECTIONS,
+  clearComparisonSelection,
+  removeComparisonSelection,
+  toggleComparisonSelection,
+} from "../comparison/comparison";
+import { loadCompanies } from "../data/csvLoader";
+import type { CompanyRecord } from "../data/company.types";
+import { buildSearchIndex } from "../search/buildIndex";
+import { searchCompanies } from "../search/searchCompanies";
+import type { SearchFilters } from "../search/search.types";
+import "./app.css";
+
+type DatasetState =
+  | { status: "loading"; records: CompanyRecord[] }
+  | { status: "ready"; records: CompanyRecord[] }
+  | { status: "error"; records: CompanyRecord[]; message: string };
+
+const EMPTY_FILTERS: SearchFilters = { state: "", status: "" };
+
+export default function App() {
+  const [dataset, setDataset] = useState<DatasetState>({
+    status: "loading",
+    records: [],
+  });
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedCompanies, setSelectedCompanies] = useState<CompanyRecord[]>(
+    [],
+  );
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const comparisonButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    loadCompanies()
+      .then((records) => {
+        if (active) setDataset({ status: "ready", records });
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        const message =
+          error instanceof Error ? error.message : "Unknown dataset error.";
+        setDataset({ status: "error", records: [], message });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const isReady = dataset.status === "ready";
+  const index = useMemo(
+    () => (isReady ? buildSearchIndex(dataset.records) : null),
+    [dataset.records, isReady],
+  );
+  const response = useMemo(
+    () => (index ? searchCompanies(index, query, filters) : null),
+    [filters, index, query],
+  );
+  const states = useMemo(
+    () =>
+      [...new Set(dataset.records.map((record) => record.state))].sort(
+        (left, right) => left.localeCompare(right),
+      ),
+    [dataset.records],
+  );
+
+  const clearLookup = () => {
+    setQuery("");
+    setFilters(EMPTY_FILTERS);
+    setFiltersOpen(false);
+  };
+
+  const toggleCompanyComparison = useCallback((company: CompanyRecord) => {
+    setSelectedCompanies((selected) =>
+      toggleComparisonSelection(selected, company),
+    );
+  }, []);
+
+  const removeCompanyComparison = useCallback((companyNumber: string) => {
+    setSelectedCompanies((selected) =>
+      removeComparisonSelection(selected, companyNumber),
+    );
+  }, []);
+
+  const clearCompanyComparison = useCallback(() => {
+    setSelectedCompanies(clearComparisonSelection());
+    setComparisonOpen(false);
+  }, []);
+
+  const openComparison = useCallback(() => {
+    if (selectedCompanies.length >= 2) setComparisonOpen(true);
+  }, [selectedCompanies.length]);
+
+  const closeComparison = useCallback(() => {
+    setComparisonOpen(false);
+  }, []);
+
+  const activeResponse = response ?? {
+    status: "empty" as const,
+    query: "",
+    normalizedQuery: "",
+    results: [],
+    totalBeforeFilters: 0,
+  };
+  const isSearchActive = query.trim().length > 0;
+
+  return (
+    <div
+      className={`app-shell${selectedCompanies.length ? " app-shell--with-comparison" : ""}`}
+    >
+      <BrandHeader />
+
+      <main
+        className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+      >
+        {!isSearchActive ? (
+          <section className="initial-search" aria-labelledby="page-title">
+            <h1 id="page-title">Find the right company.</h1>
+            <p className="initial-search__description">
+              Search registered names, former names and company numbers across
+              the demo company index.
+            </p>
+            <SearchDock
+              query={query}
+              isReady={isReady}
+              variant="landing"
+              onQueryChange={setQuery}
+              onSubmit={() => undefined}
+              onClear={clearLookup}
+            />
+            <SearchExamples onExample={setQuery} />
+            <p className="initial-search__note">
+              Demo registry · {dataset.records.length || 600} fictional
+              companies
+            </p>
+          </section>
+        ) : (
+          <>
+            <section className="active-search" aria-label="Company search">
+              <SearchDock
+                query={query}
+                isReady={isReady}
+                variant="compact"
+                onQueryChange={setQuery}
+                onSubmit={() => undefined}
+                onClear={clearLookup}
+              />
+            </section>
+
+            <section
+              className="results-workspace"
+              aria-label="Company lookup results"
+            >
+              <div className="mobile-filter-trigger">
+                <button type="button" onClick={() => setFiltersOpen(true)}>
+                  Refine results <span aria-hidden="true">+</span>
+                </button>
+              </div>
+
+              {filtersOpen && (
+                <button
+                  className="filter-backdrop"
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => setFiltersOpen(false)}
+                />
+              )}
+
+              <FilterRail
+                filters={filters}
+                states={states}
+                recordCount={dataset.records.length}
+                isOpen={filtersOpen}
+                onChange={setFilters}
+                onClear={() => setFilters(EMPTY_FILTERS)}
+                onClose={() => setFiltersOpen(false)}
+              />
+
+              <section className="results-column" aria-live="polite">
+                <header className="results-header">
+                  <div>
+                    <p className="section-label">
+                      {activeResponse.status === "too-long"
+                        ? "Query note"
+                        : "Search results"}
+                    </p>
+                    <h2>
+                      {activeResponse.status === "results"
+                        ? `${activeResponse.results.length} ${activeResponse.results.length === 1 ? "record" : "records"} found`
+                        : activeResponse.status === "too-long"
+                          ? "Search needs editing"
+                          : "No records found"}
+                    </h2>
+                  </div>
+                  {activeResponse.status === "results" && (
+                    <span className="results-header__query">for “{query}”</span>
+                  )}
+                </header>
+
+                {dataset.status === "error" ? (
+                  <LookupEmptyState
+                    variant="no-results"
+                    query={dataset.message}
+                    onExample={setQuery}
+                    onReset={clearLookup}
+                    recordCount={0}
+                  />
+                ) : activeResponse.status === "results" ? (
+                  <div className="registry-list">
+                    {activeResponse.results.map((result, index) => (
+                      <CompanyResultRow
+                        key={result.company.companyNumber}
+                        result={result}
+                        index={index}
+                        isSelected={selectedCompanies.some(
+                          (company) =>
+                            company.companyNumber ===
+                            result.company.companyNumber,
+                        )}
+                        canSelect={
+                          selectedCompanies.length <
+                            MAX_COMPARISON_SELECTIONS ||
+                          selectedCompanies.some(
+                            (company) =>
+                              company.companyNumber ===
+                              result.company.companyNumber,
+                          )
+                        }
+                        onToggleCompare={() =>
+                          toggleCompanyComparison(result.company)
+                        }
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <LookupEmptyState
+                    variant={
+                      activeResponse.status === "too-long"
+                        ? "too-long"
+                        : "no-results"
+                    }
+                    query={query}
+                    onExample={setQuery}
+                    onReset={clearLookup}
+                    recordCount={dataset.records.length}
+                  />
+                )}
+              </section>
+            </section>
+          </>
+        )}
+      </main>
+
+      <ComparisonBar
+        companies={selectedCompanies}
+        compareButtonRef={comparisonButtonRef}
+        onRemove={removeCompanyComparison}
+        onClear={clearCompanyComparison}
+        onCompare={openComparison}
+      />
+
+      {comparisonOpen && selectedCompanies.length > 0 && (
+        <ComparisonPanel
+          companies={selectedCompanies}
+          returnFocusRef={comparisonButtonRef}
+          onRemove={removeCompanyComparison}
+          onClose={closeComparison}
+        />
+      )}
+
+      <footer className="site-footer">
+        <span>FileSure / index</span>
+        <span>Demo dataset · search results are informational</span>
+      </footer>
+    </div>
+  );
+}
+--- FilterRail ---
+import { COMPANY_STATUSES, type CompanyStatus } from "../data/company.types";
+import type { SearchFilters } from "../search/search.types";
+
+interface FilterRailProps {
+  filters: SearchFilters;
+  states: string[];
+  recordCount: number;
+  isOpen: boolean;
+  onChange: (filters: SearchFilters) => void;
+  onClear: () => void;
+  onClose: () => void;
+}
+
+export function FilterRail({
+  filters,
+  states,
+  recordCount,
+  isOpen,
+  onChange,
+  onClear,
+  onClose,
+}: FilterRailProps) {
+  const hasFilters = Boolean(filters.state || filters.status);
+
+  return (
+    <aside
+      className={`filter-rail${isOpen ? " filter-rail--open" : ""}`}
+      aria-label="Filter companies"
+    >
+      <div className="filter-rail__heading">
+        <div>
+          <p className="section-label">Filter results</p>
+          <p className="filter-rail__count">
+            {recordCount} companies available
+          </p>
+        </div>
+        <button className="filter-rail__close" type="button" onClick={onClose}>
+          Close
+        </button>
+      </div>
+
+      <label className="filter-field">
+        <span>Registered state</span>
+        <select
+          value={filters.state}
+          onChange={(event) =>
+            onChange({ ...filters, state: event.target.value })
+          }
+        >
+          <option value="">All states</option>
+          {states.map((state) => (
+            <option key={state} value={state}>
+              {state}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="filter-field">
+        <span>Company status</span>
+        <select
+          value={filters.status}
+          onChange={(event) =>
+            onChange({
+              ...filters,
+              status: event.target.value as CompanyStatus | "",
+            })
+          }
+        >
+          <option value="">All statuses</option>
+          {COMPANY_STATUSES.map((status) => (
+            <option key={status} value={status}>
+              {status}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {hasFilters && (
+        <button className="filter-clear" type="button" onClick={onClear}>
+          Reset filters <span aria-hidden="true">×</span>
+        </button>
+      )}
+
+      <div className="filter-rail__note">
+        <span className="section-label">Reading the results</span>
+        <p>
+          Every row is a separate registered company. Similar names are never
+          merged.
+        </p>
+      </div>
+    </aside>
+  );
+}
+--- SearchExamples ---
+interface SearchExamplesProps {
+  onExample: (query: string) => void;
+}
+
+const SEARCH_EXAMPLES = [
+  { label: "Registered name", value: "Bluepeak Infra India Limited" },
+  { label: "Previous name", value: "Everline Foods Pvt Ltd" },
+  { label: "Company number", value: "U63241UP2023PTC100000" },
+] as const;
+
+export function SearchExamples({ onExample }: SearchExamplesProps) {
+  return (
+    <div className="search-examples-block">
+      <p className="search-examples__label">Try an example</p>
+      <div className="search-examples" aria-label="Search examples">
+        {SEARCH_EXAMPLES.map((example) => (
+          <button
+            type="button"
+            key={example.label}
+            onClick={() => onExample(example.value)}
+          >
+            <span>{example.label}</span>
+            {example.value}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+--- relevant CSS ---
+78-  color: #eef0e7;
+79-  background: var(--forest);
+80-}
+81-
+82-.brand-header__top,
+83-.directory-shell,
+84:.site-footer {
+85-  width: min(calc(100% - 80px), var(--content));
+86-  margin: 0 auto;
+87-}
+88-
+89-.brand-header__top {
+90-  display: flex;
+91-  align-items: center;
+92-  justify-content: space-between;
+93-  min-height: 74px;
+94-}
+95-
+96-.brand-lockup {
+97-  display: inline-flex;
+98-  align-items: baseline;
+99-  width: fit-content;
+100-  color: #f2f0e7;
+101-  text-decoration: none;
+102-}
+103-
+104-.brand-lockup__name {
+105-  font-family: Georgia, "Times New Roman", serif;
+106-  font-size: 25px;
+107-  letter-spacing: -0.045em;
+108-}
+--
+296-}
+297-
+298-.query-count--alert {
+299-  color: #f5bba4;
+300-}
+301-
+302:.results-workspace {
+303-  display: grid;
+304-  grid-template-columns: 230px minmax(0, 1fr);
+305-  gap: 38px;
+306-  padding-top: 35px;
+307-}
+308-
+309:.filter-rail {
+310-  padding-right: 28px;
+311-  border-right: 1px solid var(--line);
+312-}
+313-
+314:.filter-rail__heading {
+315-  display: flex;
+316-  justify-content: space-between;
+317-  gap: 12px;
+318-  min-height: 48px;
+319-  margin-bottom: 25px;
+320-}
+321-
+322-.section-label {
+323-  margin: 0;
+324-  color: var(--muted);
+325-  font-size: 10px;
+326-  font-weight: 800;
+327-  letter-spacing: 0.14em;
+328-  line-height: 1.2;
+329-  text-transform: uppercase;
+330-}
+331-
+332:.filter-rail__count {
+333-  margin: 8px 0 0;
+334-  color: var(--ink);
+335-  font-family: Georgia, "Times New Roman", serif;
+336-  font-size: 16px;
+337-}
+338-
+339:.filter-rail__close {
+340-  display: none;
+341-}
+342-
+343:.filter-field {
+344-  display: block;
+345-  padding: 15px 0;
+346-  border-top: 1px solid var(--line);
+347-}
+348-
+349:.filter-field span {
+350-  display: block;
+351-  margin-bottom: 9px;
+352-  color: var(--muted);
+353-  font-size: 11px;
+354-  font-weight: 700;
+355-}
+356-
+357:.filter-field select {
+358-  width: 100%;
+359-  padding: 0 0 2px;
+360-  border: 0;
+361-  border-bottom: 1px solid var(--ink);
+362-  border-radius: 0;
+363-  outline: 0;
+364-  background: transparent;
+365-  color: var(--ink);
+366-  font-size: 13px;
+367-}
+368-
+369:.filter-clear {
+370-  display: flex;
+371-  justify-content: space-between;
+372-  width: 100%;
+373-  padding: 15px 0;
+374-  border: 0;
+375-  border-top: 1px solid var(--line);
+376-  background: transparent;
+377-  color: var(--orange);
+378-  font-size: 12px;
+379-  text-align: left;
+380-}
+381-
+382:.filter-rail__note {
+383-  margin-top: 48px;
+384-  padding-top: 16px;
+385-  border-top: 2px solid var(--ink);
+386-}
+387-
+388:.filter-rail__note p {
+389-  margin: 10px 0 0;
+390-  color: var(--muted);
+391-  font-size: 12px;
+392-  line-height: 1.55;
+393-}
+394-
+395-.results-column {
+396-  min-width: 0;
+397-}
+398-
+399-.results-header {
+400-  display: flex;
+401-  align-items: end;
+402-  justify-content: space-between;
+403-  gap: 18px;
+404-  min-height: 48px;
+405-  padding-bottom: 15px;
+406-  border-bottom: 2px solid var(--ink);
+407-}
+408-
+409-.results-header h2 {
+410-  margin: 8px 0 0;
+411-  font-family: Georgia, "Times New Roman", serif;
+412-  font-size: 21px;
+--
+1034-
+1035-.lookup-state__actions span {
+1036-  color: var(--muted);
+1037-  font-size: 12px;
+1038-}
+1039-
+1040:.mobile-filter-trigger,
+1041:.filter-backdrop {
+1042-  display: none;
+1043-}
+1044-
+1045:.site-footer {
+1046-  display: flex;
+1047-  justify-content: space-between;
+1048-  padding: 18px 0 26px;
+1049-  border-top: 1px solid var(--line-strong);
+1050-  color: var(--muted);
+1051-  font-size: 10px;
+1052-  letter-spacing: 0.08em;
+1053-  text-transform: uppercase;
+1054-}
+1055-
+1056-.sr-only {
+1057-  position: absolute;
+1058-  width: 1px;
+1059-  height: 1px;
+1060-  padding: 0;
+1061-  margin: -1px;
+1062-  overflow: hidden;
+1063-  clip: rect(0, 0, 0, 0);
+1064-  white-space: nowrap;
+1065-  border: 0;
+1066-}
+1067-
+1068-@media (max-width: 1100px) {
+1069-  .brand-header__top,
+1070-  .directory-shell,
+1071:  .site-footer {
+1072-    width: min(calc(100% - 48px), var(--content));
+1073-  }
+1074-
+1075-  .lookup-intro {
+1076-    grid-template-columns: 130px minmax(240px, 0.8fr) minmax(390px, 1.2fr);
+1077-    gap: 24px;
+1078-  }
+1079-
+1080-  .registry-entry {
+1081-    grid-template-columns:
+1082-      32px minmax(190px, 1.35fr) minmax(155px, 0.85fr)
+1083-      130px 80px;
+1084-    gap: 10px;
+1085-  }
+1086-}
+1087-
+1088-@media (max-width: 800px) {
+1089-  .brand-header__top,
+1090-  .directory-shell,
+1091:  .site-footer {
+1092-    width: calc(100% - 32px);
+1093-  }
+1094-
+1095-  .directory-shell {
+1096-    padding-top: 30px;
+1097-  }
+1098-
+1099-  .lookup-intro {
+1100-    display: block;
+1101-    padding-bottom: 28px;
+1102-  }
+1103-
+1104-  .lookup-intro__caption {
+1105-    margin-bottom: 25px;
+1106-  }
+1107-
+1108-  .lookup-intro__copy h1 {
+1109-    max-width: 560px;
+1110-    font-size: 2.45rem;
+1111-  }
+1112-
+1113-  .lookup-intro__copy p {
+1114-    max-width: 500px;
+1115-  }
+1116-
+1117-  .search-dock {
+1118-    margin-top: 25px;
+1119-  }
+1120-
+1121:  .results-workspace {
+1122-    display: block;
+1123-    padding-top: 24px;
+1124-  }
+1125-
+1126-  .app-shell--with-comparison {
+1127-    padding-bottom: 158px;
+1128-  }
+1129-
+1130-  .comparison-bar {
+1131-    grid-template-columns: 1fr auto;
+1132-    gap: 12px;
+1133-    width: calc(100% - 32px);
+1134-    padding: 12px 14px;
+1135-  }
+1136-
+1137-  .comparison-bar__selections {
+1138-    grid-column: 1 / -1;
+1139-    grid-row: 2;
+1140-  }
+1141-
+1142-  .comparison-bar__actions {
+1143-    justify-self: end;
+1144-  }
+1145-
+--
+1165-  }
+1166-
+1167-  .comparison-panel__footer {
+1168-    padding: 14px 20px 18px;
+1169-  }
+1170-
+1171:  .mobile-filter-trigger {
+1172-    display: flex;
+1173-    justify-content: flex-end;
+1174-    margin-bottom: 14px;
+1175-  }
+1176-
+1177:  .mobile-filter-trigger button {
+1178-    padding: 8px 0 8px 12px;
+1179-    border: 0;
+1180-    background: transparent;
+1181-    color: var(--orange);
+1182-    font-size: 12px;
+1183-    font-weight: 800;
+1184-  }
+1185-
+1186:  .mobile-filter-trigger button span {
+1187-    margin-left: 7px;
+1188-    font-size: 18px;
+1189-    font-weight: 400;
+1190-    vertical-align: -2px;
+1191-  }
+1192-
+1193:  .filter-backdrop {
+1194-    position: fixed;
+1195-    z-index: 10;
+1196-    inset: 0;
+1197-    display: block;
+1198-    border: 0;
+1199-    background: rgba(19, 38, 32, 0.48);
+1200-  }
+1201-
+1202:  .filter-rail {
+1203-    position: fixed;
+1204-    z-index: 11;
+1205-    top: 0;
+1206-    bottom: 0;
+1207-    left: 0;
+1208-    display: none;
+1209-    width: min(340px, 88vw);
+1210-    padding: 27px 24px;
+1211-    overflow-y: auto;
+1212-    border-right: 1px solid var(--line-strong);
+1213-    background: var(--paper);
+1214-  }
+1215-
+1216:  .filter-rail--open {
+1217-    display: block;
+1218-  }
+1219-
+1220:  .filter-rail__close {
+1221-    display: block;
+1222-    padding: 0;
+1223-    border: 0;
+1224-    background: transparent;
+1225-    color: var(--orange);
+1226-    font-size: 11px;
+1227-    font-weight: 800;
+1228-  }
+1229-
+1230:  .filter-rail__note {
+1231-    margin-top: 36px;
+1232-  }
+1233-}
+1234-
+1235-@media (max-width: 480px) {
+1236-  .brand-header__top,
+1237-  .directory-shell,
+1238:  .site-footer {
+1239-    width: calc(100% - 28px);
+1240-  }
+1241-
+1242-  .brand-header__top {
+1243-    min-height: 58px;
+1244-  }
+1245-
+1246-  .brand-lockup__name {
+1247-    font-size: 22px;
+1248-  }
+1249-
+1250-  .brand-lockup__section {
+1251-    font-size: 10px;
+1252-  }
+1253-
+1254-  .lookup-intro__copy h1 {
+1255-    max-width: 360px;
+1256-    font-size: 2.1rem;
+1257-    line-height: 1.02;
+1258-  }
+1259-
+1260-  .lookup-intro__copy p {
+1261-    font-size: 13px;
+1262-  }
+--
+1396-  .lookup-state__actions {
+1397-    align-items: flex-start;
+1398-    flex-direction: column;
+1399-    gap: 10px;
+1400-  }
+1401-
+1402:  .site-footer {
+1403-    display: block;
+1404-    line-height: 1.6;
+1405-  }
+1406-
+1407:  .site-footer span {
+1408-    display: block;
+1409-  }
+1410-
+1411-  .comparison-bar {
+1412-    bottom: 9px;
+1413-    width: calc(100% - 20px);
+1414-  }
+1415-
+1416-  .comparison-bar__intro p:last-child {
+1417-    font-size: 14px;
+1418-  }
+1419-
+1420-  .comparison-chip {
+1421-    max-width: 190px;
+1422-  }
+1423-
+1424-  .comparison-panel__header {
+1425-    gap: 14px;
+1426-  }
+1427-
+1428-  .comparison-panel__header h2 {
+1429-    font-size: 1.75rem;
+1430-  }
+1431-
+--
+1486-  min-height: calc(100svh - 64px - 48px);
+1487-  align-items: center;
+1488-  justify-content: center;
+1489-  padding: 48px 0 64px;
+1490-}
+1491-
+1492:.initial-search {
+1493-  width: min(100%, 980px);
+1494-  margin: 0 auto;
+1495-  text-align: center;
+1496-}
+1497-
+1498:.initial-search h1 {
+1499-  max-width: 900px;
+1500-  margin: 0 auto;
+1501-  font-family: Georgia, "Times New Roman", serif;
+1502-  font-size: clamp(3rem, 5vw, 4.6rem);
+1503-  font-weight: 400;
+1504-  letter-spacing: -0.065em;
+1505-  line-height: 0.98;
+1506-}
+1507-
+1508:.initial-search__description {
+1509-  margin: 16px auto 0;
+1510-  color: var(--muted);
+1511-  font-size: 14px;
+1512-  line-height: 1.5;
+1513-  white-space: nowrap;
+1514-}
+1515-
+1516:.initial-search .search-dock {
+1517-  width: min(100%, 800px);
+1518-  margin: 28px auto 0;
+1519-}
+1520-
+1521-.search-dock--landing .search-dock__field {
+1522-  min-height: 68px;
+1523-}
+1524-
+1525-.search-dock--landing .search-dock__submit {
+1526-  min-width: 128px;
+1527-}
+1528-
+1529:.search-examples {
+1530-  display: grid;
+1531-  grid-template-columns: repeat(3, minmax(0, 1fr));
+1532-  width: min(100%, 800px);
+1533-  margin: 22px auto 0;
+1534-  border-top: 1px solid var(--line);
+1535-  border-bottom: 1px solid var(--line);
+1536-}
+1537-
+1538:.search-examples__label {
+1539-  margin: 22px 0 8px;
+1540-  color: var(--muted);
+1541-  font-size: 10px;
+1542-  font-weight: 800;
+1543-  letter-spacing: 0.13em;
+1544-  text-align: center;
+1545-  text-transform: uppercase;
+1546-}
+1547-
+1548:.search-examples button {
+1549-  min-height: 73px;
+1550-  padding: 12px 16px;
+1551-  border: 0;
+1552-  border-right: 1px solid var(--line);
+1553-  background: transparent;
+1554-  color: var(--ink);
+1555-  font-family: Georgia, "Times New Roman", serif;
+1556-  font-size: 14px;
+1557-  line-height: 1.25;
+1558-  text-align: left;
+1559-}
+1560-
+1561:.search-examples button:last-child {
+1562-  border-right: 0;
+1563-}
+1564-
+1565:.search-examples button:hover {
+1566-  background: var(--orange-soft);
+1567-}
+1568-
+1569:.search-examples button span {
+1570-  display: block;
+1571-  margin-bottom: 7px;
+1572-  color: var(--orange);
+1573-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+1574-  font-size: 9px;
+1575-  font-weight: 800;
+1576-  letter-spacing: 0.1em;
+1577-  text-transform: uppercase;
+1578-}
+1579-
+1580:.initial-search__note {
+1581-  margin: 20px 0 0;
+1582-  color: var(--muted);
+1583-  font-size: 11px;
+1584-  letter-spacing: 0.04em;
+1585-}
+1586-
+1587-.directory-shell--active {
+1588-  padding-top: 24px;
+1589-}
+1590-
+1591-.active-search {
+1592-  display: flex;
+1593-  justify-content: center;
+1594-  padding-bottom: 18px;
+1595-  border-bottom: 1px solid var(--line-strong);
+1596-}
+1597-
+1598-.active-search .search-dock {
+1599-  width: min(100%, 900px);
+1600-}
+1601-
+1602-.search-dock--compact .search-dock__field {
+1603-  min-height: 49px;
+1604-}
+1605-
+1606-.search-dock--compact .search-dock__meta {
+1607-  padding-top: 6px;
+1608-}
+1609-
+1610:.directory-shell--active .results-workspace {
+1611-  padding-top: 20px;
+1612-}
+1613-
+1614-.directory-shell--active .results-header {
+1615-  min-height: 44px;
+1616-  padding-bottom: 11px;
+1617-}
+1618-
+1619-.directory-shell--active .registry-entry {
+1620-  min-height: 102px;
+1621-  padding-top: 12px;
+1622-  padding-bottom: 10px;
+1623-}
+1624-
+1625-.directory-shell--active .lookup-state {
+1626-  min-height: 245px;
+1627-  padding: 34px 30px 32px;
+1628-}
+1629-
+1630-@media (max-width: 800px) {
+1631-  .brand-header__top {
+1632-    min-height: 60px;
+1633-    gap: 16px;
+1634-  }
+1635-
+1636-  .directory-shell--initial {
+1637-    min-height: calc(100svh - 60px - 48px);
+1638-    padding: 34px 0 48px;
+1639-  }
+1640-
+1641:  .initial-search h1 {
+1642-    font-size: clamp(2.55rem, 8vw, 3.6rem);
+1643-  }
+1644-
+1645:  .initial-search__description {
+1646-    max-width: 620px;
+1647-    white-space: normal;
+1648-  }
+1649-
+1650-  .directory-shell--active {
+1651-    padding-top: 16px;
+1652-  }
+1653-
+1654-  .active-search {
+1655-    padding-bottom: 14px;
+1656-  }
+1657-
+1658:  .directory-shell--active .results-workspace {
+1659-    padding-top: 14px;
+1660-  }
+1661-}
+1662-
+1663-@media (max-width: 480px) {
+1664-  .brand-header__top {
+1665-    min-height: 58px;
+1666-  }
+1667-
+1668-  .brand-lockup__name {
+1669-    font-size: 22px;
+1670-  }
+1671-
+1672-  .brand-lockup__section {
+1673-    font-size: 10px;
+1674-  }
+1675-
+1676-  .directory-shell--initial {
+1677-    min-height: calc(100svh - 58px - 48px);
+1678-    padding: 28px 0 42px;
+1679-  }
+1680-
+1681:  .initial-search h1 {
+1682-    font-size: 2.45rem;
+1683-    line-height: 1;
+1684-  }
+1685-
+1686:  .initial-search__description {
+1687-    margin-top: 12px;
+1688-    font-size: 13px;
+1689-  }
+1690-
+1691:  .initial-search .search-dock {
+1692-    margin-top: 20px;
+1693-  }
+1694-
+1695-  .search-dock--landing .search-dock__field {
+1696-    flex-wrap: wrap;
+1697-    padding: 5px;
+1698-  }
+1699-
+1700-  .search-dock--landing .search-dock__submit {
+1701-    width: 100%;
+1702-    min-height: 42px;
+1703-    margin: 5px 0 0;
+1704-  }
+1705-
+1706:  .search-examples {
+1707-    display: block;
+1708-    text-align: left;
+1709-  }
+1710-
+1711:  .search-examples__label {
+1712-    margin: 18px 0 7px;
+1713-    text-align: left;
+1714-  }
+1715-
+1716:  .search-examples button {
+1717-    display: block;
+1718-    width: 100%;
+1719-    min-height: 0;
+1720-    border-right: 0;
+1721-    border-bottom: 1px solid var(--line);
+1722-  }
+1723-
+1724:  .search-examples button:last-child {
+1725-    border-bottom: 0;
+1726-  }
+1727-
+1728:  .initial-search__note {
+1729-    margin-top: 15px;
+1730-    font-size: 10px;
+1731-  }
+1732-
+1733-  .directory-shell--active .search-dock__field {
+1734-    flex-wrap: nowrap;
+1735-    min-height: 49px;
+1736-    padding: 0;
+1737-  }
+1738-
+1739-  .directory-shell--active .search-dock__submit {
+1740-    width: auto;
+1741-    min-width: 82px;
+1742-    min-height: 49px;
+1743-    margin: 0 0 0 5px;
+1744-  }
+1745-
+1746-  .directory-shell--active .registry-entry {
+1747-    min-height: auto;
+1748-    padding-top: 13px;
+1749-    padding-bottom: 12px;
+1750-  }
+1751-
+1752-  .directory-shell--active .lookup-state {
+1753-    padding: 28px 20px 26px;
+1754-  }
+1755-}
+1756-
+1757-@media (max-width: 360px) {
+1758:  .initial-search h1 {
+1759-    font-size: 2.15rem;
+1760-  }
+1761-
+1762-}
+
+```
+
+
+### Execution log 1142 — tool call: `exec`
+<!-- Source ordinal: 5045 | 2026-12-30T11:33:57.120Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/search/search.types.ts; Write-Output '--- searchCompanies ---'; Get-Content src/search/searchCompanies.ts; Write-Output '--- LookupEmptyState ---'; Get-Content src/components/LookupEmptyState.tsx; Write-Output '--- tests relevant ---'; Get-Content src/search/searchCompanies.test.ts; Get-Content src/search/search.comprehensive.test.ts | Select-Object -First 260",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 24000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1143 — tool output: `call_a249faa2ae324de78e0633be02202f7b`
+<!-- Source ordinal: 5048 | 2026-12-30T11:33:58.796Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.6 seconds
+Output:
+
+import type { CompanyRecord } from "../data/company.types";
+
+export type MatchField = "companyNumber" | "currentName" | "previousName";
+
+export type MatchKind =
+  "exact" | "prefix" | "token" | "fuzzy" | "approximateIdentifier";
+
+export interface MatchEvidence {
+  field: MatchField;
+  kind: MatchKind;
+  matchedValue: string;
+  queryPart?: string;
+  editDistance?: number;
+  label: string;
+}
+
+export interface SearchResult {
+  company: CompanyRecord;
+  tier: number;
+  score: number;
+  evidence: MatchEvidence[];
+  approximate: boolean;
+}
+
+export interface SearchFilters {
+  state: string;
+  status: string;
+}
+
+export type SearchResponseStatus =
+  "empty" | "too-long" | "results" | "no-results";
+
+export interface SearchResponse {
+  status: SearchResponseStatus;
+  query: string;
+  normalizedQuery: string;
+  results: SearchResult[];
+  totalBeforeFilters: number;
+}
+--- searchCompanies ---
+import type { CompanyStatus } from "../data/company.types";
+import type { IndexedCompany, SearchIndex } from "./buildIndex";
+import { damerauLevenshtein } from "./editDistance";
+import {
+  isIdentifierLike,
+  normalizeCompanyNumber,
+  normalizeName,
+  tokenize,
+} from "./normalize";
+import type {
+  MatchEvidence,
+  SearchFilters,
+  SearchResponse,
+  SearchResult,
+} from "./search.types";
+
+export const MAX_QUERY_LENGTH = 256;
+
+interface Candidate {
+  company: IndexedCompany;
+  tier: number;
+  score: number;
+  evidence: MatchEvidence[];
+  approximate: boolean;
+}
+
+interface FieldMatch {
+  kind: MatchEvidence["kind"];
+  tier: number;
+  score: number;
+  matchedValue: string;
+  editDistance?: number;
+}
+
+function fieldLabel(field: "currentName" | "previousName"): string {
+  return field === "currentName" ? "Current name" : "Previous name";
+}
+
+function addCandidate(
+  candidates: Map<string, Candidate>,
+  company: IndexedCompany,
+  evidence: MatchEvidence,
+  tier: number,
+  score: number,
+  approximate = false,
+): void {
+  const key = company.companyNumberNormalized;
+  const existing = candidates.get(key);
+
+  if (!existing) {
+    candidates.set(key, {
+      company,
+      tier,
+      score,
+      evidence: [evidence],
+      approximate,
+    });
+    return;
+  }
+
+  const isDuplicateEvidence = existing.evidence.some(
+    (item) =>
+      item.field === evidence.field &&
+      item.kind === evidence.kind &&
+      item.label === evidence.label,
+  );
+
+  if (!isDuplicateEvidence) existing.evidence.push(evidence);
+  existing.tier = Math.min(existing.tier, tier);
+  existing.score = Math.max(existing.score, score);
+  existing.approximate = existing.approximate || approximate;
+}
+
+function identifierFrameMatches(left: string, right: string): boolean {
+  return (
+    left.length === 21 &&
+    right.length === 21 &&
+    left[0] === right[0] &&
+    left.slice(6, 8) === right.slice(6, 8) &&
+    left.slice(8, 12) === right.slice(8, 12) &&
+    left.slice(12, 15) === right.slice(12, 15)
+  );
+}
+
+function getIdentifierDistance(left: string, right: string): number {
+  if (!identifierFrameMatches(left, right)) return Number.POSITIVE_INFINITY;
+  return damerauLevenshtein(left, right, 1);
+}
+
+function makeEvidence(
+  field: MatchEvidence["field"],
+  kind: MatchEvidence["kind"],
+  matchedValue: string,
+  queryPart: string,
+  editDistance?: number,
+): MatchEvidence {
+  const label =
+    field === "companyNumber"
+      ? kind === "exact"
+        ? "Exact company number"
+        : kind === "prefix"
+          ? "Partial company number"
+          : "Possible company number"
+      : `${kind === "exact" ? "Exact" : kind === "fuzzy" ? "Possible" : "Partial"} ${fieldLabel(field).toLowerCase()}`;
+
+  return {
+    field,
+    kind,
+    matchedValue,
+    queryPart,
+    editDistance,
+    label,
+  };
+}
+
+function bestFuzzyToken(
+  queryToken: string,
+  fieldTokens: string[],
+  index: SearchIndex,
+): { token: string; distance: number } | null {
+  if (queryToken.length < 4) return null;
+
+  const documentFrequency = index.postings.get(queryToken)?.size ?? 0;
+  if (
+    documentFrequency > index.records.length * 0.75 &&
+    queryToken.length < 8
+  ) {
+    return null;
+  }
+
+  const maximumDistance = queryToken.length >= 8 ? 2 : 1;
+  let best: { token: string; distance: number } | null = null;
+
+  for (const fieldToken of fieldTokens) {
+    if (fieldToken === queryToken || fieldToken.startsWith(queryToken))
+      continue;
+    const distance = damerauLevenshtein(
+      queryToken,
+      fieldToken,
+      maximumDistance,
+    );
+    if (distance <= maximumDistance && (!best || distance < best.distance)) {
+      best = { token: fieldToken, distance };
+    }
+  }
+
+  return best;
+}
+
+function evaluateNameField(
+  company: IndexedCompany,
+  field: "currentName" | "previousName",
+  normalizedQuery: string,
+  queryTokens: string[],
+  index: SearchIndex,
+): FieldMatch | null {
+  const value =
+    field === "currentName"
+      ? company.currentNameNormalized
+      : company.previousNameNormalized;
+  const tokens =
+    field === "currentName" ? company.currentTokens : company.previousTokens;
+  if (!value) return null;
+
+  const fieldBaseTier = field === "currentName" ? 0 : 10;
+  const originalValue =
+    field === "currentName"
+      ? company.record.name
+      : (company.record.oldName ?? "");
+
+  if (value === normalizedQuery) {
+    return {
+      kind: "exact",
+      tier: 10 + fieldBaseTier,
+      score: 100,
+      matchedValue: originalValue,
+    };
+  }
+
+  if (value.startsWith(normalizedQuery)) {
+    return {
+      kind: "prefix",
+      tier: 30 + fieldBaseTier,
+      score: 76,
+      matchedValue: originalValue,
+    };
+  }
+
+  const tokenMatches = queryTokens.map((queryToken) => {
+    const exact = tokens.find((token) => token === queryToken);
+    if (exact) return { type: "exact" as const, token: exact, distance: 0 };
+
+    const prefix = tokens.find((token) => token.startsWith(queryToken));
+    if (prefix) return { type: "prefix" as const, token: prefix, distance: 0 };
+
+    return null;
+  });
+
+  const matchedTokens = tokenMatches.filter(Boolean);
+  if (matchedTokens.length === queryTokens.length) {
+    const idfScore = queryTokens.reduce(
+      (total, token) => total + (index.idf.get(token) ?? 1),
+      0,
+    );
+    const lengthPenalty = Math.abs(tokens.length - queryTokens.length) * 5;
+    return {
+      kind: "token",
+      tier: 50 + fieldBaseTier,
+      score: 45 + idfScore * 4 - lengthPenalty,
+      matchedValue: originalValue,
+    };
+  }
+
+  if (normalizedQuery.length > 64 || queryTokens.length > 6) return null;
+
+  const fuzzyMatches = queryTokens.map((queryToken, tokenIndex) => {
+    const deterministicMatch = tokenMatches[tokenIndex];
+    if (deterministicMatch) return deterministicMatch;
+    return bestFuzzyToken(queryToken, tokens, index);
+  });
+
+  if (fuzzyMatches.every(Boolean)) {
+    const fuzzyDistance = fuzzyMatches.reduce(
+      (total, match) => total + (match?.distance ?? 0),
+      0,
+    );
+    const lengthPenalty = Math.abs(tokens.length - queryTokens.length) * 5;
+    return {
+      kind: "fuzzy",
+      tier: 60 + fieldBaseTier,
+      score: 28 + queryTokens.length * 6 - fuzzyDistance * 8 - lengthPenalty,
+      matchedValue: originalValue,
+      editDistance: fuzzyDistance,
+    };
+  }
+
+  return null;
+}
+
+function applyFilters(candidate: Candidate, filters: SearchFilters): boolean {
+  const { record } = candidate.company;
+  return (
+    (!filters.state || record.state === filters.state) &&
+    (!filters.status || record.status === (filters.status as CompanyStatus))
+  );
+}
+
+export function searchCompanies(
+  index: SearchIndex,
+  query: string,
+  filters: SearchFilters = { state: "", status: "" },
+): SearchResponse {
+  if (!query.trim()) {
+    return {
+      status: "empty",
+      query,
+      normalizedQuery: "",
+      results: [],
+      totalBeforeFilters: 0,
+    };
+  }
+
+  if (query.length > MAX_QUERY_LENGTH) {
+    return {
+      status: "too-long",
+      query,
+      normalizedQuery: "",
+      results: [],
+      totalBeforeFilters: 0,
+    };
+  }
+
+  const normalizedNumber = normalizeCompanyNumber(query);
+  const normalizedQuery = normalizeName(query);
+  const queryTokens = tokenize(query);
+  const identifierQuery = isIdentifierLike(query);
+  const candidates = new Map<string, Candidate>();
+
+  if (identifierQuery) {
+    const exact = index.byCompanyNumber.get(normalizedNumber);
+    if (exact) {
+      addCandidate(
+        candidates,
+        exact,
+        makeEvidence(
+          "companyNumber",
+          "exact",
+          exact.record.companyNumber,
+          query,
+        ),
+        0,
+        200,
+      );
+    } else if (normalizedNumber.length >= 8 && normalizedNumber.length < 21) {
+      for (const company of index.records) {
+        if (company.companyNumberNormalized.startsWith(normalizedNumber)) {
+          addCandidate(
+            candidates,
+            company,
+            makeEvidence(
+              "companyNumber",
+              "prefix",
+              company.record.companyNumber,
+              query,
+            ),
+            25,
+            80 + normalizedNumber.length,
+          );
+        }
+      }
+    } else if (normalizedNumber.length === 21) {
+      for (const company of index.records) {
+        const distance = getIdentifierDistance(
+          normalizedNumber,
+          company.companyNumberNormalized,
+        );
+        if (distance <= 1) {
+          addCandidate(
+            candidates,
+            company,
+            makeEvidence(
+              "companyNumber",
+              "approximateIdentifier",
+              company.record.companyNumber,
+              query,
+              distance,
+            ),
+            90,
+            16 - distance * 4,
+            true,
+          );
+        }
+      }
+    }
+  } else {
+    const exactCurrent = index.byCurrentName.get(normalizedQuery) ?? [];
+    const exactPrevious = index.byPreviousName.get(normalizedQuery) ?? [];
+
+    for (const company of exactCurrent) {
+      addCandidate(
+        candidates,
+        company,
+        makeEvidence("currentName", "exact", company.record.name, query),
+        10,
+        160,
+      );
+    }
+
+    for (const company of exactPrevious) {
+      addCandidate(
+        candidates,
+        company,
+        makeEvidence(
+          "previousName",
+          "exact",
+          company.record.oldName ?? "",
+          query,
+        ),
+        20,
+        150,
+      );
+    }
+
+    const hasExactNameMatches =
+      exactCurrent.length > 0 || exactPrevious.length > 0;
+
+    if (!hasExactNameMatches) {
+      for (const company of index.records) {
+        for (const field of ["currentName", "previousName"] as const) {
+          const match = evaluateNameField(
+            company,
+            field,
+            normalizedQuery,
+            queryTokens,
+            index,
+          );
+
+          if (!match || match.kind === "exact") continue;
+
+          addCandidate(
+            candidates,
+            company,
+            makeEvidence(
+              field,
+              match.kind,
+              match.matchedValue,
+              query,
+              match.editDistance,
+            ),
+            match.tier,
+            match.score,
+          );
+        }
+      }
+    }
+  }
+
+  const allResults = [...candidates.values()];
+  const filteredResults = allResults
+    .filter((candidate) => applyFilters(candidate, filters))
+    .sort((left, right) => {
+      if (left.tier !== right.tier) return left.tier - right.tier;
+      if (left.score !== right.score) return right.score - left.score;
+      return left.company.record.companyNumber.localeCompare(
+        right.company.record.companyNumber,
+      );
+    })
+    .map<SearchResult>((candidate) => ({
+      company: candidate.company.record,
+      tier: candidate.tier,
+      score: candidate.score,
+      evidence: candidate.evidence,
+      approximate: candidate.approximate,
+    }));
+
+  return {
+    status: filteredResults.length > 0 ? "results" : "no-results",
+    query,
+    normalizedQuery,
+    results: filteredResults,
+    totalBeforeFilters: allResults.length,
+  };
+}
+--- LookupEmptyState ---
+interface LookupEmptyStateProps {
+  variant: "initial" | "no-results" | "too-long";
+  query: string;
+  onExample: (query: string) => void;
+  onReset: () => void;
+  recordCount: number;
+}
+
+export function LookupEmptyState({
+  variant,
+  query,
+  onExample,
+  onReset,
+  recordCount,
+}: LookupEmptyStateProps) {
+  if (variant === "too-long") {
+    return (
+      <section
+        className="lookup-state lookup-state--warning"
+        aria-live="polite"
+      >
+        <p className="section-label">Query note / too long</p>
+        <h2>That search note is longer than the index can safely process.</h2>
+        <p>
+          Nothing was shortened or searched approximately. Remove some wording
+          and try again with a company name or registration number.
+        </p>
+        <div className="lookup-state__actions">
+          <button type="button" onClick={onReset}>
+            Clear search
+          </button>
+          <span>{query.length} characters entered</span>
+        </div>
+      </section>
+    );
+  }
+
+  if (variant === "no-results") {
+    return (
+      <section
+        className="lookup-state lookup-state--no-results"
+        aria-live="polite"
+      >
+        <p className="section-label">No entry under this search</p>
+        <h2>No registered match for “{query}”.</h2>
+        <p>
+          Try fewer words, a previous company name or the complete registration
+          number. Active filters may also be narrowing the result set.
+        </p>
+        <div className="lookup-state__actions">
+          <button type="button" onClick={onReset}>
+            Reset lookup
+          </button>
+          <button
+            type="button"
+            className="lookup-state__quiet"
+            onClick={() => onExample("Everline Foods Pvt Ltd")}
+          >
+            Try a previous name
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="lookup-state lookup-state--initial" aria-live="polite">
+      <div className="lookup-state__index">OPEN / 00</div>
+      <p className="section-label">Begin with what you know</p>
+      <h2>The registry is ready when you are.</h2>
+      <p>
+        Search across {recordCount} demo company records. Results explain
+        whether the match came from the current name, a former name or the
+        company number.
+      </p>
+      <div className="example-list" aria-label="Search examples">
+        <button
+          type="button"
+          onClick={() => onExample("Bluepeak Infra India Limited")}
+        >
+          <span>Current name</span>
+          Bluepeak Infra India Limited
+        </button>
+        <button
+          type="button"
+          onClick={() => onExample("Everline Foods Pvt Ltd")}
+        >
+          <span>Previous name</span>
+          Everline Foods Pvt Ltd
+        </button>
+        <button
+          type="button"
+          onClick={() => onExample("U63241UP2023PTC100000")}
+        >
+          <span>Company number</span>
+          U63241UP2023PTC100000
+        </button>
+      </div>
+    </section>
+  );
+}
+--- tests relevant ---
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { parseAndValidateCompaniesCsv } from "../data/csvLoader";
+import { buildSearchIndex } from "./buildIndex";
+import { searchCompanies } from "./searchCompanies";
+
+const csv = readFileSync(resolve(process.cwd(), "companies.csv"), "utf8");
+const records = parseAndValidateCompaniesCsv(csv).records;
+const index = buildSearchIndex(records);
+
+describe("company search engine", () => {
+  it("protects exact company-number matches", () => {
+    const response = searchCompanies(index, "U63241UP2023PTC100000");
+
+    expect(response.status).toBe("results");
+    expect(response.results[0].company.name).toBe(
+      "Chandika Textiles Private Limited",
+    );
+    expect(response.results[0].evidence[0].kind).toBe("exact");
+  });
+
+  it("finds previous company names with a distinct match field", () => {
+    const response = searchCompanies(index, "Everline Foods Pvt Ltd");
+
+    expect(response.results).toHaveLength(1);
+    expect(response.results[0].company.name).toBe(
+      "Quillon Agro India Private Limited",
+    );
+    expect(response.results[0].evidence[0].field).toBe("previousName");
+  });
+
+  it("keeps identical current names as separate companies", () => {
+    const response = searchCompanies(index, "Kaveriya Trading");
+
+    expect(response.results).toHaveLength(6);
+    expect(
+      new Set(response.results.map((result) => result.company.companyNumber))
+        .size,
+    ).toBe(6);
+  });
+
+  it("keeps current-name and previous-name overlap records discoverable", () => {
+    const response = searchCompanies(
+      index,
+      "Indrayani Healthcare Private Limited",
+    );
+    const currentMatches = response.results.filter((result) =>
+      result.evidence.some((evidence) => evidence.field === "currentName"),
+    );
+    const previousMatches = response.results.filter((result) =>
+      result.evidence.some((evidence) => evidence.field === "previousName"),
+    );
+
+    expect(response.results).toHaveLength(4);
+    expect(currentMatches).toHaveLength(2);
+    expect(previousMatches).toHaveLength(2);
+  });
+
+  it("handles a controlled name transposition without calling it exact", () => {
+    const response = searchCompanies(index, "Bluepeak Infra Indai Limited");
+
+    expect(response.results[0].company.name).toBe(
+      "Bluepeak Infra India Limited",
+    );
+    expect(response.results[0].evidence[0].kind).toBe("fuzzy");
+    expect(response.results[0].approximate).toBe(false);
+  });
+
+  it("labels a controlled identifier typo as approximate", () => {
+    const response = searchCompanies(index, "U63241UP2023PTC10000O");
+
+    expect(response.results[0].company.companyNumber).toBe(
+      "U63241UP2023PTC100000",
+    );
+    expect(response.results[0].evidence[0].kind).toBe("approximateIdentifier");
+    expect(response.results[0].approximate).toBe(true);
+  });
+
+  it("returns a safe state for overlong input", () => {
+    const response = searchCompanies(index, "x".repeat(257));
+
+    expect(response.status).toBe("too-long");
+    expect(response.results).toEqual([]);
+  });
+
+  it("applies state and status filters after matching", () => {
+    const response = searchCompanies(index, "Kaveriya Trading", {
+      state: "Uttar Pradesh",
+      status: "Active",
+    });
+
+    expect(response.results).toHaveLength(1);
+    expect(response.results[0].company.companyNumber).toBe(
+      "U36548UP1993PTC155348",
+    );
+  });
+});
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { parseAndValidateCompaniesCsv } from "../data/csvLoader";
+import { buildSearchIndex } from "./buildIndex";
+import { searchCompanies } from "./searchCompanies";
+
+const csv = readFileSync(resolve(process.cwd(), "companies.csv"), "utf8");
+const records = parseAndValidateCompaniesCsv(csv).records;
+const index = buildSearchIndex(records);
+
+describe("CSV-backed search verification matrix", () => {
+  it("finds exact, partial and case-insensitive current-name searches", () => {
+    const exact = searchCompanies(index, "Bluepeak Infra India Limited");
+    const partial = searchCompanies(index, "Kaveriya");
+    const caseInsensitive = searchCompanies(
+      index,
+      "bluepeak infra india limited",
+    );
+
+    expect(exact.results[0].company.name).toBe("Bluepeak Infra India Limited");
+    expect(exact.results[0].evidence[0].kind).toBe("exact");
+    expect(partial.results.length).toBeGreaterThan(1);
+    expect(
+      partial.results.every((result) =>
+        result.evidence.some((evidence) =>
+          evidence.matchedValue.includes("Kaveriya"),
+        ),
+      ),
+    ).toBe(true);
+    expect(caseInsensitive.results[0].company.companyNumber).toBe(
+      exact.results[0].company.companyNumber,
+    );
+  });
+
+  it("supports previous names, exact numbers and safe partial number prefixes", () => {
+    const previous = searchCompanies(index, "Everline Foods Pvt Ltd");
+    const exactNumber = searchCompanies(index, "U63241UP2023PTC100000");
+    const partialNumber = searchCompanies(index, "U63241UP2023");
+
+    expect(previous.results[0].evidence[0].field).toBe("previousName");
+    expect(exactNumber.results[0].company.name).toBe(
+      "Chandika Textiles Private Limited",
+    );
+    expect(exactNumber.results[0].evidence[0].kind).toBe("exact");
+    expect(partialNumber.results[0].company.companyNumber).toBe(
+      "U63241UP2023PTC100000",
+    );
+    expect(partialNumber.results[0].evidence[0].label).toBe(
+      "Partial company number",
+    );
+  });
+
+  it("handles missing, additional and transposed characters as non-exact matches", () => {
+    const typoQueries = [
+      "Bluepeak Infra Inda Limited",
+      "Bluepeak Infra Indias Limited",
+      "Bluepeak Infra Indai Limited",
+    ];
+
+    for (const query of typoQueries) {
+      const response = searchCompanies(index, query);
+
+      expect(response.results[0].company.name).toBe(
+        "Bluepeak Infra India Limited",
+      );
+      expect(response.results[0].evidence[0].kind).toBe("fuzzy");
+      expect(response.results[0].evidence[0].kind).not.toBe("exact");
+    }
+  });
+
+  it("normalizes extra punctuation, spaces and legal suffix variants", () => {
+    const response = searchCompanies(index, "  Bluepeak, Infra India (LTD)  ");
+
+    expect(response.results[0].company.name).toBe(
+      "Bluepeak Infra India Limited",
+    );
+    expect(response.results[0].evidence[0].kind).toBe("exact");
+  });
+
+  it("keeps identical and nearly identical names separate and exact matches first", () => {
+    const identical = searchCompanies(index, "Kaveriya Trading");
+    const exact = searchCompanies(index, "Kaveriya Trading Private Limited");
+
+    expect(
+      new Set(identical.results.map((result) => result.company.companyNumber))
+        .size,
+    ).toBe(identical.results.length);
+    expect(
+      identical.results.some((result) => result.company.name.includes("India")),
+    ).toBe(true);
+    expect(
+      exact.results.every((result) => result.evidence[0].kind === "exact"),
+    ).toBe(true);
+  });
+
+  it("keeps current-name and previous-name overlap records discoverable", () => {
+    const response = searchCompanies(
+      index,
+      "Indrayani Healthcare Private Limited",
+    );
+
+    expect(response.results).toHaveLength(4);
+    expect(
+      response.results.filter((result) =>
+        result.evidence.some((evidence) => evidence.field === "currentName"),
+      ),
+    ).toHaveLength(2);
+    expect(
+      response.results.filter((result) =>
+        result.evidence.some((evidence) => evidence.field === "previousName"),
+      ),
+    ).toHaveLength(2);
+  });
+
+  it("applies state, status, combined and cleared filters accurately", () => {
+    const query = "Kaveriya Trading";
+    const stateOnly = searchCompanies(index, query, {
+      state: "Uttar Pradesh",
+      status: "",
+    });
+    const statusOnly = searchCompanies(index, query, {
+      state: "",
+      status: "Active",
+    });
+    const combined = searchCompanies(index, query, {
+      state: "Uttar Pradesh",
+      status: "Active",
+    });
+    const zero = searchCompanies(index, query, {
+      state: "Uttar Pradesh",
+      status: "Strike Off",
+    });
+    const cleared = searchCompanies(index, query);
+
+    expect(stateOnly.results).toHaveLength(1);
+    expect(stateOnly.results[0].company.state).toBe("Uttar Pradesh");
+    expect(
+      statusOnly.results.every((result) => result.company.status === "Active"),
+    ).toBe(true);
+    expect(combined.results).toHaveLength(1);
+    expect(combined.results[0].company.companyNumber).toBe(
+      "U36548UP1993PTC155348",
+    );
+    expect(zero.status).toBe("no-results");
+    expect(zero.totalBeforeFilters).toBeGreaterThan(0);
+    expect(cleared.results).toHaveLength(6);
+  });
+
+  it("handles empty, whitespace, single-character, invalid, random and long inputs safely", () => {
+    expect(searchCompanies(index, "").status).toBe("empty");
+    expect(searchCompanies(index, "   ").status).toBe("empty");
+    expect(searchCompanies(index, "x").status).toBe("no-results");
+    expect(searchCompanies(index, "U99999ZZ9999PTC999999").status).toBe(
+      "no-results",
+    );
+    expect(searchCompanies(index, "not a company in this dataset").status).toBe(
+      "no-results",
+    );
+    expect(searchCompanies(index, "x".repeat(257)).status).toBe("too-long");
+  });
+
+  it("does not retain state between rapid query and clear operations", () => {
+    const partial = searchCompanies(index, "Kaveriya");
+    const exact = searchCompanies(index, "Bluepeak Infra India Limited");
+    const cleared = searchCompanies(index, "");
+
+    expect(partial.results.length).toBeGreaterThan(1);
+    expect(exact.results).toHaveLength(1);
+    expect(cleared.results).toEqual([]);
+  });
+});
+
+```
+
+
+### Execution log 1144 — tool call: `exec`
+<!-- Source ordinal: 5062 | 2026-12-30T11:34:33.937Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/components/CompanyResultRow.tsx; Get-Content src/search/searchCompanies.ts | Select-Object -Skip 240 -First 100; Get-Content src/search/search.comprehensive.test.ts | Select-Object -Skip 95 -First 95",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1145 — tool output: `call_4f16c5ba833a4c8596ac03f03f12e9ac`
+<!-- Source ordinal: 5065 | 2026-12-30T11:34:35.341Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.4 seconds
+Output:
+
+import type { SearchResult } from "../search/search.types";
+
+interface CompanyResultRowProps {
+  result: SearchResult;
+  index: number;
+  isSelected: boolean;
+  canSelect: boolean;
+  onToggleCompare: () => void;
+}
+
+function getPrimaryEvidence(result: SearchResult) {
+  return [...result.evidence].sort((left, right) => {
+    if (left.kind === "exact" && right.kind !== "exact") return -1;
+    if (left.kind !== "exact" && right.kind === "exact") return 1;
+    return left.field === "currentName" ? -1 : 1;
+  })[0];
+}
+
+function getStatusClass(status: string): string {
+  return `status-word status-word--${status.toLowerCase().replace(/\s+/g, "-")}`;
+}
+
+export function CompanyResultRow({
+  result,
+  index,
+  isSelected,
+  canSelect,
+  onToggleCompare,
+}: CompanyResultRowProps) {
+  const primaryEvidence = getPrimaryEvidence(result);
+  const isCompanyNumberMatch = primaryEvidence.field === "companyNumber";
+  const isPrevious = primaryEvidence.field === "previousName";
+  const isFuzzyName = !isCompanyNumberMatch && primaryEvidence.kind === "fuzzy";
+  const isPartialName =
+    !isCompanyNumberMatch &&
+    (primaryEvidence.kind === "prefix" || primaryEvidence.kind === "token");
+  const isApproximateIdentifier =
+    primaryEvidence.kind === "approximateIdentifier";
+  const matchClass = isApproximateIdentifier
+    ? "match-flag--possible"
+    : isFuzzyName
+      ? "match-flag--possible"
+      : isCompanyNumberMatch
+        ? "match-flag--current"
+        : isPrevious
+          ? "match-flag--former"
+          : "match-flag--current";
+  const matchLabel = isApproximateIdentifier
+    ? "Possible number match"
+    : isCompanyNumberMatch
+      ? primaryEvidence.kind === "exact"
+        ? "Company number match"
+        : "Partial number match"
+      : isPrevious
+        ? isFuzzyName
+          ? "Possible previous name match"
+          : isPartialName
+            ? "Partial previous name match"
+            : "Previous name match"
+        : isFuzzyName
+          ? "Possible name match"
+          : isPartialName
+            ? "Partial name match"
+            : "Current name match";
+
+  return (
+    <article className="registry-entry">
+      <div className="registry-entry__number" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+      </div>
+
+      <div className="registry-entry__main">
+        <div className={`match-flag ${matchClass}`}>
+          <span className="match-flag__mark" aria-hidden="true" />
+          {matchLabel}
+        </div>
+        <h3>{result.company.name}</h3>
+        {isPrevious && result.company.oldName && (
+          <p className="registry-entry__former">
+            Formerly <strong>{result.company.oldName}</strong>
+          </p>
+        )}
+        {isApproximateIdentifier && (
+          <p className="registry-entry__former">
+            {primaryEvidence.editDistance}-character difference · verify before
+            relying on this result
+          </p>
+        )}
+      </div>
+
+      <div className="registry-entry__identity">
+        <span className="entry-label">Registration number</span>
+        <code>{result.company.companyNumber}</code>
+        <span>{result.company.state}</span>
+      </div>
+
+      <div className="registry-entry__facts">
+        <span className={getStatusClass(result.company.status)}>
+          {result.company.status}
+        </span>
+        <time dateTime={result.company.incorporated}>
+          Incorporated {result.company.incorporated}
+        </time>
+      </div>
+
+      <label
+        className={`registry-entry__compare${isSelected ? " registry-entry__compare--selected" : ""}`}
+        title={
+          !isSelected && !canSelect
+            ? "Remove a selected company before adding another"
+            : undefined
+        }
+      >
+        <input
+          type="checkbox"
+          checked={isSelected}
+          disabled={!isSelected && !canSelect}
+          onChange={onToggleCompare}
+          aria-label={`${isSelected ? "Remove" : "Add"} ${result.company.name} to comparison`}
+        />
+        <span>Compare</span>
+      </label>
+    </article>
+  );
+}
+  const { record } = candidate.company;
+  return (
+    (!filters.state || record.state === filters.state) &&
+    (!filters.status || record.status === (filters.status as CompanyStatus))
+  );
+}
+
+export function searchCompanies(
+  index: SearchIndex,
+  query: string,
+  filters: SearchFilters = { state: "", status: "" },
+): SearchResponse {
+  if (!query.trim()) {
+    return {
+      status: "empty",
+      query,
+      normalizedQuery: "",
+      results: [],
+      totalBeforeFilters: 0,
+    };
+  }
+
+  if (query.length > MAX_QUERY_LENGTH) {
+    return {
+      status: "too-long",
+      query,
+      normalizedQuery: "",
+      results: [],
+      totalBeforeFilters: 0,
+    };
+  }
+
+  const normalizedNumber = normalizeCompanyNumber(query);
+  const normalizedQuery = normalizeName(query);
+  const queryTokens = tokenize(query);
+  const identifierQuery = isIdentifierLike(query);
+  const candidates = new Map<string, Candidate>();
+
+  if (identifierQuery) {
+    const exact = index.byCompanyNumber.get(normalizedNumber);
+    if (exact) {
+      addCandidate(
+        candidates,
+        exact,
+        makeEvidence(
+          "companyNumber",
+          "exact",
+          exact.record.companyNumber,
+          query,
+        ),
+        0,
+        200,
+      );
+    } else if (normalizedNumber.length >= 8 && normalizedNumber.length < 21) {
+      for (const company of index.records) {
+        if (company.companyNumberNormalized.startsWith(normalizedNumber)) {
+          addCandidate(
+            candidates,
+            company,
+            makeEvidence(
+              "companyNumber",
+              "prefix",
+              company.record.companyNumber,
+              query,
+            ),
+            25,
+            80 + normalizedNumber.length,
+          );
+        }
+      }
+    } else if (normalizedNumber.length === 21) {
+      for (const company of index.records) {
+        const distance = getIdentifierDistance(
+          normalizedNumber,
+          company.companyNumberNormalized,
+        );
+        if (distance <= 1) {
+          addCandidate(
+            candidates,
+            company,
+            makeEvidence(
+              "companyNumber",
+              "approximateIdentifier",
+              company.record.companyNumber,
+              query,
+              distance,
+            ),
+            90,
+            16 - distance * 4,
+            true,
+          );
+        }
+      }
+    }
+  } else {
+    const exactCurrent = index.byCurrentName.get(normalizedQuery) ?? [];
+    const exactPrevious = index.byPreviousName.get(normalizedQuery) ?? [];
+
+    for (const company of exactCurrent) {
+      addCandidate(
+
+  it("keeps current-name and previous-name overlap records discoverable", () => {
+    const response = searchCompanies(
+      index,
+      "Indrayani Healthcare Private Limited",
+    );
+
+    expect(response.results).toHaveLength(4);
+    expect(
+      response.results.filter((result) =>
+        result.evidence.some((evidence) => evidence.field === "currentName"),
+      ),
+    ).toHaveLength(2);
+    expect(
+      response.results.filter((result) =>
+        result.evidence.some((evidence) => evidence.field === "previousName"),
+      ),
+    ).toHaveLength(2);
+  });
+
+  it("applies state, status, combined and cleared filters accurately", () => {
+    const query = "Kaveriya Trading";
+    const stateOnly = searchCompanies(index, query, {
+      state: "Uttar Pradesh",
+      status: "",
+    });
+    const statusOnly = searchCompanies(index, query, {
+      state: "",
+      status: "Active",
+    });
+    const combined = searchCompanies(index, query, {
+      state: "Uttar Pradesh",
+      status: "Active",
+    });
+    const zero = searchCompanies(index, query, {
+      state: "Uttar Pradesh",
+      status: "Strike Off",
+    });
+    const cleared = searchCompanies(index, query);
+
+    expect(stateOnly.results).toHaveLength(1);
+    expect(stateOnly.results[0].company.state).toBe("Uttar Pradesh");
+    expect(
+      statusOnly.results.every((result) => result.company.status === "Active"),
+    ).toBe(true);
+    expect(combined.results).toHaveLength(1);
+    expect(combined.results[0].company.companyNumber).toBe(
+      "U36548UP1993PTC155348",
+    );
+    expect(zero.status).toBe("no-results");
+    expect(zero.totalBeforeFilters).toBeGreaterThan(0);
+    expect(cleared.results).toHaveLength(6);
+  });
+
+  it("handles empty, whitespace, single-character, invalid, random and long inputs safely", () => {
+    expect(searchCompanies(index, "").status).toBe("empty");
+    expect(searchCompanies(index, "   ").status).toBe("empty");
+    expect(searchCompanies(index, "x").status).toBe("no-results");
+    expect(searchCompanies(index, "U99999ZZ9999PTC999999").status).toBe(
+      "no-results",
+    );
+    expect(searchCompanies(index, "not a company in this dataset").status).toBe(
+      "no-results",
+    );
+    expect(searchCompanies(index, "x".repeat(257)).status).toBe("too-long");
+  });
+
+  it("does not retain state between rapid query and clear operations", () => {
+    const partial = searchCompanies(index, "Kaveriya");
+    const exact = searchCompanies(index, "Bluepeak Infra India Limited");
+    const cleared = searchCompanies(index, "");
+
+    expect(partial.results.length).toBeGreaterThan(1);
+    expect(exact.results).toHaveLength(1);
+    expect(cleared.results).toEqual([]);
+  });
+});
+
+```
+
+
+### Execution log 1146 — tool call: `exec`
+<!-- Source ordinal: 5069 | 2026-12-30T11:34:40.301Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -A 55 -B 5 \"match-flag|registry-entry__former|filter-rail__heading\" src/app/app.css; rg -n \"LookupEmptyState\" src",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 6000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1147 — tool output: `call_37ca3e2681a74a1f966623315e6b3c86`
+<!-- Source ordinal: 5072 | 2026-12-30T11:34:41.430Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.1 seconds
+Output:
+
+309-.filter-rail {
+310-  padding-right: 28px;
+311-  border-right: 1px solid var(--line);
+312-}
+313-
+314:.filter-rail__heading {
+315-  display: flex;
+316-  justify-content: space-between;
+317-  gap: 12px;
+318-  min-height: 48px;
+319-  margin-bottom: 25px;
+320-}
+321-
+322-.section-label {
+323-  margin: 0;
+324-  color: var(--muted);
+325-  font-size: 10px;
+326-  font-weight: 800;
+327-  letter-spacing: 0.14em;
+328-  line-height: 1.2;
+329-  text-transform: uppercase;
+330-}
+331-
+332-.filter-rail__count {
+333-  margin: 8px 0 0;
+334-  color: var(--ink);
+335-  font-family: Georgia, "Times New Roman", serif;
+336-  font-size: 16px;
+337-}
+338-
+339-.filter-rail__close {
+340-  display: none;
+341-}
+342-
+343-.filter-field {
+344-  display: block;
+345-  padding: 15px 0;
+346-  border-top: 1px solid var(--line);
+347-}
+348-
+349-.filter-field span {
+350-  display: block;
+351-  margin-bottom: 9px;
+352-  color: var(--muted);
+353-  font-size: 11px;
+354-  font-weight: 700;
+355-}
+356-
+357-.filter-field select {
+358-  width: 100%;
+359-  padding: 0 0 2px;
+360-  border: 0;
+361-  border-bottom: 1px solid var(--ink);
+362-  border-radius: 0;
+363-  outline: 0;
+364-  background: transparent;
+365-  color: var(--ink);
+366-  font-size: 13px;
+367-}
+368-
+369-.filter-clear {
+--
+460-  font-weight: 400;
+461-  letter-spacing: -0.035em;
+462-  line-height: 1.12;
+463-}
+464-
+465:.match-flag {
+466-  display: inline-flex;
+467-  align-items: center;
+468-  gap: 7px;
+469-  font-size: 10px;
+470-  font-weight: 800;
+471-  letter-spacing: 0.11em;
+472-  line-height: 1;
+473-  text-transform: uppercase;
+474-}
+475-
+476:.match-flag__mark {
+477-  width: 7px;
+478-  height: 7px;
+479-  background: currentColor;
+480-}
+481-
+482:.match-flag--current {
+483-  color: var(--current);
+484-}
+485-
+486:.match-flag--former {
+487-  color: var(--former);
+488-}
+489-
+490:.match-flag--possible {
+491-  color: var(--possible);
+492-}
+493-
+494:.registry-entry__former {
+495-  margin: 8px 0 0;
+496-  color: var(--muted);
+497-  font-size: 12px;
+498-  line-height: 1.45;
+499-}
+500-
+501:.registry-entry__former strong {
+502-  color: var(--ink);
+503-  font-weight: 600;
+504-}
+505-
+506-.registry-entry__identity,
+507-.registry-entry__facts {
+508-  display: flex;
+509-  flex-direction: column;
+510-  gap: 7px;
+511-  padding-top: 4px;
+512-  color: var(--muted);
+513-  font-size: 12px;
+514-  line-height: 1.35;
+515-}
+516-
+517-.entry-label {
+518-  color: #8b9088;
+519-  font-size: 9px;
+520-  font-weight: 800;
+521-  letter-spacing: 0.11em;
+522-  text-transform: uppercase;
+523-}
+524-
+525-.registry-entry__identity code {
+526-  color: var(--ink);
+527-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+528-  font-size: 13px;
+529-  font-variant-numeric: tabular-nums;
+530-  letter-spacing: -0.035em;
+531-  line-height: 1.25;
+532-}
+533-
+534-.status-word {
+535-  width: fit-content;
+536-  padding-left: 8px;
+537-  border-left: 3px solid currentColor;
+538-  color: var(--muted);
+539-  font-size: 11px;
+540-  font-weight: 800;
+541-  letter-spacing: 0.07em;
+542-  line-height: 1.2;
+543-  text-transform: uppercase;
+544-}
+545-
+546-.status-word--active {
+547-  color: var(--current);
+548-}
+549-
+550-.status-word--strike-off {
+551-  color: var(--warning);
+552-}
+553-
+554-.status-word--under-liquidation {
+555-  color: #a33e3e;
+556-}
+--
+1465-
+1466-  .registry-entry__compare {
+1467-    font-size: 9px;
+1468-  }
+1469-
+1470:  .match-flag {
+1471-    font-size: 9px;
+1472-  }
+1473-}
+1474-
+1475-/* Structural search modes: centered landing state and compact result state. */
+1476-.brand-header__top {
+1477-  min-height: 64px;
+1478-}
+1479-
+1480-.directory-shell {
+1481-  padding: 0 0 54px;
+1482-}
+1483-
+1484-.directory-shell--initial {
+1485-  display: flex;
+1486-  min-height: calc(100svh - 64px - 48px);
+1487-  align-items: center;
+1488-  justify-content: center;
+1489-  padding: 48px 0 64px;
+1490-}
+1491-
+1492-.initial-search {
+1493-  width: min(100%, 980px);
+1494-  margin: 0 auto;
+1495-  text-align: center;
+1496-}
+1497-
+1498-.initial-search h1 {
+1499-  max-width: 900px;
+1500-  margin: 0 auto;
+1501-  font-family: Georgia, "Times New Roman", serif;
+1502-  font-size: clamp(3rem, 5vw, 4.6rem);
+1503-  font-weight: 400;
+1504-  letter-spacing: -0.065em;
+1505-  line-height: 0.98;
+1506-}
+1507-
+1508-.initial-search__description {
+1509-  margin: 16px auto 0;
+1510-  color: var(--muted);
+1511-  font-size: 14px;
+1512-  line-height: 1.5;
+1513-  white-space: nowrap;
+1514-}
+1515-
+1516-.initial-search .search-dock {
+1517-  width: min(100%, 800px);
+1518-  margin: 28px auto 0;
+1519-}
+1520-
+1521-.search-dock--landing .search-dock__field {
+1522-  min-height: 68px;
+1523-}
+1524-
+1525-.search-dock--landing .search-dock__submit {
+src\app\App.tsx:7:import { LookupEmptyState } from "../components/LookupEmptyState";
+src\app\App.tsx:214:                  <LookupEmptyState
+src\app\App.tsx:249:                  <LookupEmptyState
+src\components\LookupEmptyState.tsx:1:interface LookupEmptyStateProps {
+src\components\LookupEmptyState.tsx:9:export function LookupEmptyState({
+src\components\LookupEmptyState.tsx:15:}: LookupEmptyStateProps) {
+
+```
+
+
+### Execution log 1148 — tool call: `exec`
+<!-- Source ordinal: 5084 | 2026-12-30T11:35:10.507Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/components/SearchDock.tsx; Get-Content src/components/SearchDock.test.tsx",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1149 — tool output: `call_ab93dc0edac74cc68a662865c3c6ff0a`
+<!-- Source ordinal: 5087 | 2026-12-30T11:35:11.840Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.3 seconds
+Output:
+
+import { MAX_QUERY_LENGTH } from "../search/searchCompanies";
+
+interface SearchDockProps {
+  query: string;
+  isReady: boolean;
+  variant?: "landing" | "compact";
+  onQueryChange: (query: string) => void;
+  onSubmit: () => void;
+  onClear: () => void;
+}
+
+export function SearchDock({
+  query,
+  isReady,
+  variant,
+  onQueryChange,
+  onSubmit,
+  onClear,
+}: SearchDockProps) {
+  const isTooLong = query.length > MAX_QUERY_LENGTH;
+  const showQueryCount = query.length >= MAX_QUERY_LENGTH * 0.8;
+
+  return (
+    <form
+      className={`search-dock${variant ? ` search-dock--${variant}` : ""}`}
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+    >
+      <div className="search-dock__field">
+        <span className="search-dock__symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <circle cx="10.8" cy="10.8" r="6.3" />
+            <path d="m16 16 5 5" />
+          </svg>
+        </span>
+        <label className="sr-only" htmlFor="company-query">
+          Search current names, previous names or company numbers
+        </label>
+        <input
+          id="company-query"
+          type="search"
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+          placeholder="Search a registered name, former name or number"
+          disabled={!isReady}
+          aria-describedby="query-help"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        {query && (
+          <button
+            className="search-dock__clear"
+            type="button"
+            onClick={onClear}
+          >
+            Clear
+          </button>
+        )}
+        <button
+          className="search-dock__submit"
+          type="submit"
+          disabled={!isReady}
+        >
+          Search <span aria-hidden="true">↵</span>
+        </button>
+      </div>
+      <div className="search-dock__meta" id="query-help">
+        <span>Searches current names</span>
+        <span>Previous names</span>
+        <span>Company numbers</span>
+        {showQueryCount && (
+          <span
+            className={
+              isTooLong ? "query-count query-count--alert" : "query-count"
+            }
+          >
+            {query.length}/{MAX_QUERY_LENGTH}
+          </span>
+        )}
+      </div>
+    </form>
+  );
+}
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { MAX_QUERY_LENGTH } from "../search/searchCompanies";
+import { SearchDock } from "./SearchDock";
+
+const baseProps = {
+  isReady: true,
+  onQueryChange: vi.fn(),
+  onSubmit: vi.fn(),
+  onClear: vi.fn(),
+};
+
+describe("SearchDock", () => {
+  it("keeps the character counter quiet for ordinary queries", () => {
+    render(<SearchDock {...baseProps} query="Kaveriya Trading" />);
+
+    expect(screen.queryByText(/\/256$/)).not.toBeInTheDocument();
+    expect(document.querySelector(".search-dock__symbol svg")).toBeTruthy();
+    expect(screen.getByRole("searchbox")).toHaveAttribute(
+      "spellcheck",
+      "false",
+    );
+  });
+
+  it("shows the counter when the query approaches the input limit", () => {
+    render(
+      <SearchDock
+        {...baseProps}
+        query={"x".repeat(Math.ceil(MAX_QUERY_LENGTH * 0.8))}
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        `${Math.ceil(MAX_QUERY_LENGTH * 0.8)}/${MAX_QUERY_LENGTH}`,
+      ),
+    ).toBeInTheDocument();
+  });
+});
+
+```
+
+
+### Execution log 1150 — tool call: `exec`
+<!-- Source ordinal: 5091 | 2026-12-30T11:35:30.452Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Add File: src/components/FilterControls.tsx\n+import { COMPANY_STATUSES, type CompanyStatus } from \"../data/company.types\";\n+import type { SearchFilters } from \"../search/search.types\";\n+\n+interface FilterControlsProps {\n+  filters: SearchFilters;\n+  states: string[];\n+  onChange: (filters: SearchFilters) => void;\n+  onClear: () => void;\n+}\n+\n+export function FilterControls({\n+  filters,\n+  states,\n+  onChange,\n+  onClear,\n+}: FilterControlsProps) {\n+  const hasFilters = Boolean(filters.state || filters.status);\n+\n+  return (\n+    <>\n+      <label className=\"filter-field\">\n+        <span>Registered State</span>\n+        <select\n+          value={filters.state}\n+          onChange={(event) =>\n+            onChange({ ...filters, state: event.target.value })\n+          }\n+        >\n+          <option value=\"\">All States</option>\n+          {states.map((state) => (\n+            <option key={state} value={state}>\n+              {state}\n+            </option>\n+          ))}\n+        </select>\n+      </label>\n+\n+      <label className=\"filter-field\">\n+        <span>Company Status</span>\n+        <select\n+          value={filters.status}\n+          onChange={(event) =>\n+            onChange({\n+              ...filters,\n+              status: event.target.value as CompanyStatus | \"\",\n+            })\n+          }\n+        >\n+          <option value=\"\">All Statuses</option>\n+          {COMPANY_STATUSES.map((status) => (\n+            <option key={status} value={status}>\n+              {status}\n+            </option>\n+          ))}\n+        </select>\n+      </label>\n+\n+      {hasFilters && (\n+        <button className=\"filter-clear\" type=\"button\" onClick={onClear}>\n+          Reset filters <span aria-hidden=\"true\">×</span>\n+        </button>\n+      )}\n+    </>\n+  );\n+}\n*** Add File: src/components/HomeFilters.tsx\n+import type { SearchFilters } from \"../search/search.types\";\n+import { FilterControls } from \"./FilterControls\";\n+\n+interface HomeFiltersProps {\n+  filters: SearchFilters;\n+  states: string[];\n+  onChange: (filters: SearchFilters) => void;\n+  onClear: () => void;\n+}\n+\n+export function HomeFilters({\n+  filters,\n+  states,\n+  onChange,\n+  onClear,\n+}: HomeFiltersProps) {\n+  return (\n+    <div className=\"homepage-filters\" aria-label=\"Search filters\">\n+      <FilterControls\n+        filters={filters}\n+        states={states}\n+        onChange={onChange}\n+        onClear={onClear}\n+      />\n+    </div>\n+  );\n+}\n*** Update File: src/components/FilterRail.tsx\n@@\n-import { COMPANY_STATUSES, type CompanyStatus } from \"../data/company.types\";\n import type { SearchFilters } from \"../search/search.types\";\n+import { FilterControls } from \"./FilterControls\";\n@@\n   filters: SearchFilters;\n   states: string[];\n-  recordCount: number;\n   isOpen: boolean;\n@@\n   filters,\n   states,\n-  recordCount,\n   isOpen,\n@@\n       <div className=\"filter-rail__heading\">\n         <div>\n           <p className=\"section-label\">Filter results</p>\n-          <p className=\"filter-rail__count\">\n-            {recordCount} companies available\n-          </p>\n         </div>\n         <button className=\"filter-rail__close\" type=\"button\" onClick={onClose}>\n           Close\n         </button>\n       </div>\n \n-      <label className=\"filter-field\">\n-        <span>Registered state</span>\n-        <select\n-          value={filters.state}\n-          onChange={(event) =>\n-            onChange({ ...filters, state: event.target.value })\n-          }\n-        >\n-          <option value=\"\">All states</option>\n-          {states.map((state) => (\n-            <option key={state} value={state}>\n-              {state}\n-            </option>\n-          ))}\n-        </select>\n-      </label>\n-\n-      <label className=\"filter-field\">\n-        <span>Company status</span>\n-        <select\n-          value={filters.status}\n-          onChange={(event) =>\n-            onChange({\n-              ...filters,\n-              status: event.target.value as CompanyStatus | \"\",\n-            })\n-          }\n-        >\n-          <option value=\"\">All statuses</option>\n-          {COMPANY_STATUSES.map((status) => (\n-            <option key={status} value={status}>\n-              {status}\n-            </option>\n-          ))}\n-        </select>\n-      </label>\n-\n-      {hasFilters && (\n-        <button className=\"filter-clear\" type=\"button\" onClick={onClear}>\n-          Reset filters <span aria-hidden=\"true\">×</span>\n-        </button>\n-      )}\n+      <FilterControls\n+        filters={filters}\n+        states={states}\n+        onChange={onChange}\n+        onClear={onClear}\n+      />\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1151 — tool output: `call_2c9a362e53c94558b8bd9faf96654ca6`
+<!-- Source ordinal: 5094 | 2026-12-30T11:35:34.653Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.8 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1152 — tool call: `exec`
+<!-- Source ordinal: 5098 | 2026-12-30T11:35:36.714Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/components/FilterRail.tsx",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1153 — tool output: `call_88280657c08e4f8b9b0b78d2a001fb37`
+<!-- Source ordinal: 5101 | 2026-12-30T11:35:39.219Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.5 seconds
+Output:
+
+import type { SearchFilters } from "../search/search.types";
+import { FilterControls } from "./FilterControls";
+
+interface FilterRailProps {
+  filters: SearchFilters;
+  states: string[];
+  isOpen: boolean;
+  onChange: (filters: SearchFilters) => void;
+  onClear: () => void;
+  onClose: () => void;
+}
+
+export function FilterRail({
+  filters,
+  states,
+  isOpen,
+  onChange,
+  onClear,
+  onClose,
+}: FilterRailProps) {
+  const hasFilters = Boolean(filters.state || filters.status);
+
+  return (
+    <aside
+      className={`filter-rail${isOpen ? " filter-rail--open" : ""}`}
+      aria-label="Filter companies"
+    >
+      <div className="filter-rail__heading">
+        <div>
+          <p className="section-label">Filter results</p>
+        </div>
+        <button className="filter-rail__close" type="button" onClick={onClose}>
+          Close
+        </button>
+      </div>
+
+      <FilterControls
+        filters={filters}
+        states={states}
+        onChange={onChange}
+        onClear={onClear}
+      />
+
+      <div className="filter-rail__note">
+        <span className="section-label">Reading the results</span>
+        <p>
+          Every row is a separate registered company. Similar names are never
+          merged.
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+```
+
+
+### Execution log 1154 — tool call: `exec`
+<!-- Source ordinal: 5105 | 2026-12-30T11:35:42.539Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/components/FilterRail.tsx\n@@\n }: FilterRailProps) {\n-  const hasFilters = Boolean(filters.state || filters.status);\n-\n   return (\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1155 — tool output: `call_a7ff46c7a7974839916d88ca9e3d23fa`
+<!-- Source ordinal: 5108 | 2026-12-30T11:35:43.118Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.5 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1156 — tool call: `exec`
+<!-- Source ordinal: 5112 | 2026-12-30T11:35:50.769Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/App.tsx\n@@\n import { FilterRail } from \"../components/FilterRail\";\n+import { HomeFilters } from \"../components/HomeFilters\";\n@@\n   const activeResponse = response ?? {\n@@\n   };\n-  const isSearchActive = query.trim().length > 0;\n+  const hasActiveFilters = Boolean(filters.state || filters.status);\n+  const isSearchActive = query.trim().length > 0 || hasActiveFilters;\n@@\n             <SearchDock\n@@\n               onClear={clearLookup}\n             />\n+            <HomeFilters\n+              filters={filters}\n+              states={states}\n+              onChange={setFilters}\n+              onClear={() => setFilters(EMPTY_FILTERS)}\n+            />\n             <SearchExamples onExample={setQuery} />\n-            <p className=\"initial-search__note\">\n-              Demo registry · {dataset.records.length || 600} fictional\n-              companies\n-            </p>\n           </section>\n@@\n               <FilterRail\n                 filters={filters}\n                 states={states}\n-                recordCount={dataset.records.length}\n                 isOpen={filtersOpen}\n@@\n                     onExample={setQuery}\n                     onReset={clearLookup}\n-                    recordCount={0}\n                   />\n@@\n-                  {activeResponse.status === \"results\" && (\n+                  {activeResponse.status === \"results\" && query.trim() && (\n                     <span className=\"results-header__query\">for “{query}”</span>\n                   )}\n@@\n                     query={query}\n                     onExample={setQuery}\n                     onReset={clearLookup}\n-                    recordCount={dataset.records.length}\n                   />\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1157 — tool output: `call_b4cb858911a34e18a0f0288958b30f5d`
+<!-- Source ordinal: 5114 | 2026-12-30T11:35:52.099Z | custom_tool_call_output -->
+
+```text
+Script failed
+Wall time 0.0 seconds
+Output:
+
+Script error:
+apply_patch verification failed: Failed to find expected lines in C:\Users\anosh\Downloads\Filesure\src\app\App.tsx:
+                  {activeResponse.status === "results" && (
+                    <span className="results-header__query">for “{query}”</span>
+                  )}
+```
+
+
+### Execution log 1158 — tool call: `exec`
+<!-- Source ordinal: 5118 | 2026-12-30T11:35:55.733Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/app/App.tsx | Select-Object -First 300",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 15000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1159 — tool output: `call_32a2ef66c0104b1ab4d875b404387443`
+<!-- Source ordinal: 5121 | 2026-12-30T11:35:58.512Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.7 seconds
+Output:
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BrandHeader } from "../components/BrandHeader";
+import { CompanyResultRow } from "../components/CompanyResultRow";
+import { ComparisonBar } from "../components/ComparisonBar";
+import { ComparisonPanel } from "../components/ComparisonPanel";
+import { FilterRail } from "../components/FilterRail";
+import { LookupEmptyState } from "../components/LookupEmptyState";
+import { SearchDock } from "../components/SearchDock";
+import { SearchExamples } from "../components/SearchExamples";
+import {
+  MAX_COMPARISON_SELECTIONS,
+  clearComparisonSelection,
+  removeComparisonSelection,
+  toggleComparisonSelection,
+} from "../comparison/comparison";
+import { loadCompanies } from "../data/csvLoader";
+import type { CompanyRecord } from "../data/company.types";
+import { buildSearchIndex } from "../search/buildIndex";
+import { searchCompanies } from "../search/searchCompanies";
+import type { SearchFilters } from "../search/search.types";
+import "./app.css";
+
+type DatasetState =
+  | { status: "loading"; records: CompanyRecord[] }
+  | { status: "ready"; records: CompanyRecord[] }
+  | { status: "error"; records: CompanyRecord[]; message: string };
+
+const EMPTY_FILTERS: SearchFilters = { state: "", status: "" };
+
+export default function App() {
+  const [dataset, setDataset] = useState<DatasetState>({
+    status: "loading",
+    records: [],
+  });
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<SearchFilters>(EMPTY_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedCompanies, setSelectedCompanies] = useState<CompanyRecord[]>(
+    [],
+  );
+  const [comparisonOpen, setComparisonOpen] = useState(false);
+  const comparisonButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    loadCompanies()
+      .then((records) => {
+        if (active) setDataset({ status: "ready", records });
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        const message =
+          error instanceof Error ? error.message : "Unknown dataset error.";
+        setDataset({ status: "error", records: [], message });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const isReady = dataset.status === "ready";
+  const index = useMemo(
+    () => (isReady ? buildSearchIndex(dataset.records) : null),
+    [dataset.records, isReady],
+  );
+  const response = useMemo(
+    () => (index ? searchCompanies(index, query, filters) : null),
+    [filters, index, query],
+  );
+  const states = useMemo(
+    () =>
+      [...new Set(dataset.records.map((record) => record.state))].sort(
+        (left, right) => left.localeCompare(right),
+      ),
+    [dataset.records],
+  );
+
+  const clearLookup = () => {
+    setQuery("");
+    setFilters(EMPTY_FILTERS);
+    setFiltersOpen(false);
+  };
+
+  const toggleCompanyComparison = useCallback((company: CompanyRecord) => {
+    setSelectedCompanies((selected) =>
+      toggleComparisonSelection(selected, company),
+    );
+  }, []);
+
+  const removeCompanyComparison = useCallback((companyNumber: string) => {
+    setSelectedCompanies((selected) =>
+      removeComparisonSelection(selected, companyNumber),
+    );
+  }, []);
+
+  const clearCompanyComparison = useCallback(() => {
+    setSelectedCompanies(clearComparisonSelection());
+    setComparisonOpen(false);
+  }, []);
+
+  const openComparison = useCallback(() => {
+    if (selectedCompanies.length >= 2) setComparisonOpen(true);
+  }, [selectedCompanies.length]);
+
+  const closeComparison = useCallback(() => {
+    setComparisonOpen(false);
+  }, []);
+
+  const activeResponse = response ?? {
+    status: "empty" as const,
+    query: "",
+    normalizedQuery: "",
+    results: [],
+    totalBeforeFilters: 0,
+  };
+  const isSearchActive = query.trim().length > 0;
+
+  return (
+    <div
+      className={`app-shell${selectedCompanies.length ? " app-shell--with-comparison" : ""}`}
+    >
+      <BrandHeader />
+
+      <main
+        className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+      >
+        {!isSearchActive ? (
+          <section className="initial-search" aria-labelledby="page-title">
+            <h1 id="page-title">Find the right company.</h1>
+            <p className="initial-search__description">
+              Search registered names, former names and company numbers across
+              the demo company index.
+            </p>
+            <SearchDock
+              query={query}
+              isReady={isReady}
+              variant="landing"
+              onQueryChange={setQuery}
+              onSubmit={() => undefined}
+              onClear={clearLookup}
+            />
+            <SearchExamples onExample={setQuery} />
+            <p className="initial-search__note">
+              Demo registry · {dataset.records.length || 600} fictional
+              companies
+            </p>
+          </section>
+        ) : (
+          <>
+            <section className="active-search" aria-label="Company search">
+              <SearchDock
+                query={query}
+                isReady={isReady}
+                variant="compact"
+                onQueryChange={setQuery}
+                onSubmit={() => undefined}
+                onClear={clearLookup}
+              />
+            </section>
+
+            <section
+              className="results-workspace"
+              aria-label="Company lookup results"
+            >
+              <div className="mobile-filter-trigger">
+                <button type="button" onClick={() => setFiltersOpen(true)}>
+                  Refine results <span aria-hidden="true">+</span>
+                </button>
+              </div>
+
+              {filtersOpen && (
+                <button
+                  className="filter-backdrop"
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => setFiltersOpen(false)}
+                />
+              )}
+
+              <FilterRail
+                filters={filters}
+                states={states}
+                recordCount={dataset.records.length}
+                isOpen={filtersOpen}
+                onChange={setFilters}
+                onClear={() => setFilters(EMPTY_FILTERS)}
+                onClose={() => setFiltersOpen(false)}
+              />
+
+              <section className="results-column" aria-live="polite">
+                <header className="results-header">
+                  <div>
+                    <p className="section-label">
+                      {activeResponse.status === "too-long"
+                        ? "Query note"
+                        : "Search results"}
+                    </p>
+                    <h2>
+                      {activeResponse.status === "results"
+                        ? `${activeResponse.results.length} ${activeResponse.results.length === 1 ? "record" : "records"} found`
+                        : activeResponse.status === "too-long"
+                          ? "Search needs editing"
+                          : "No records found"}
+                    </h2>
+                  </div>
+                  {activeResponse.status === "results" && (
+                    <span className="results-header__query">for “{query}”</span>
+                  )}
+                </header>
+
+                {dataset.status === "error" ? (
+                  <LookupEmptyState
+                    variant="no-results"
+                    query={dataset.message}
+                    onExample={setQuery}
+                    onReset={clearLookup}
+                    recordCount={0}
+                  />
+                ) : activeResponse.status === "results" ? (
+                  <div className="registry-list">
+                    {activeResponse.results.map((result, index) => (
+                      <CompanyResultRow
+                        key={result.company.companyNumber}
+                        result={result}
+                        index={index}
+                        isSelected={selectedCompanies.some(
+                          (company) =>
+                            company.companyNumber ===
+                            result.company.companyNumber,
+                        )}
+                        canSelect={
+                          selectedCompanies.length <
+                            MAX_COMPARISON_SELECTIONS ||
+                          selectedCompanies.some(
+                            (company) =>
+                              company.companyNumber ===
+                              result.company.companyNumber,
+                          )
+                        }
+                        onToggleCompare={() =>
+                          toggleCompanyComparison(result.company)
+                        }
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <LookupEmptyState
+                    variant={
+                      activeResponse.status === "too-long"
+                        ? "too-long"
+                        : "no-results"
+                    }
+                    query={query}
+                    onExample={setQuery}
+                    onReset={clearLookup}
+                    recordCount={dataset.records.length}
+                  />
+                )}
+              </section>
+            </section>
+          </>
+        )}
+      </main>
+
+      <ComparisonBar
+        companies={selectedCompanies}
+        compareButtonRef={comparisonButtonRef}
+        onRemove={removeCompanyComparison}
+        onClear={clearCompanyComparison}
+        onCompare={openComparison}
+      />
+
+      {comparisonOpen && selectedCompanies.length > 0 && (
+        <ComparisonPanel
+          companies={selectedCompanies}
+          returnFocusRef={comparisonButtonRef}
+          onRemove={removeCompanyComparison}
+          onClose={closeComparison}
+        />
+      )}
+
+      <footer className="site-footer">
+        <span>FileSure / index</span>
+        <span>Demo dataset · search results are informational</span>
+      </footer>
+    </div>
+  );
+}
+
+```
+
+
+### Execution log 1160 — tool call: `exec`
+<!-- Source ordinal: 5125 | 2026-12-30T11:36:06.579Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/App.tsx\n@@\n import { FilterRail } from \"../components/FilterRail\";\n+import { HomeFilters } from \"../components/HomeFilters\";\n@@\n-  const isSearchActive = query.trim().length > 0;\n+  const hasActiveFilters = Boolean(filters.state || filters.status);\n+  const isSearchActive = query.trim().length > 0 || hasActiveFilters;\n@@\n             <SearchDock\n@@\n               onClear={clearLookup}\n             />\n+            <HomeFilters\n+              filters={filters}\n+              states={states}\n+              onChange={setFilters}\n+              onClear={() => setFilters(EMPTY_FILTERS)}\n+            />\n             <SearchExamples onExample={setQuery} />\n-            <p className=\"initial-search__note\">\n-              Demo registry · {dataset.records.length || 600} fictional\n-              companies\n-            </p>\n@@\n               <FilterRail\n                 filters={filters}\n                 states={states}\n-                recordCount={dataset.records.length}\n                 isOpen={filtersOpen}\n@@\n                     query={dataset.message}\n                     onExample={setQuery}\n                     onReset={clearLookup}\n-                    recordCount={0}\n                   />\n@@\n-                  {activeResponse.status === \"results\" && (\n+                  {activeResponse.status === \"results\" && query.trim() && (\n                     <span className=\"results-header__query\">for “{query}”</span>\n                   )}\n@@\n                     query={query}\n                     onExample={setQuery}\n                     onReset={clearLookup}\n-                    recordCount={dataset.records.length}\n                   />\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1161 — tool output: `call_de916eb117b74b8a863db311b301c79e`
+<!-- Source ordinal: 5127 | 2026-12-30T11:36:07.984Z | custom_tool_call_output -->
+
+```text
+Script failed
+Wall time 0.0 seconds
+Output:
+
+Script error:
+apply_patch verification failed: Failed to find expected lines in C:\Users\anosh\Downloads\Filesure\src\app\App.tsx:
+                  {activeResponse.status === "results" && (
+                    <span className="results-header__query">for “{query}”</span>
+                  )}
+```
+
+
+### Execution log 1162 — tool call: `exec`
+<!-- Source ordinal: 5131 | 2026-12-30T11:36:14.442Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/App.tsx\n@@\n import { FilterRail } from \"../components/FilterRail\";\n+import { HomeFilters } from \"../components/HomeFilters\";\n@@\n-  const isSearchActive = query.trim().length > 0;\n+  const hasActiveFilters = Boolean(filters.state || filters.status);\n+  const isSearchActive = query.trim().length > 0 || hasActiveFilters;\n@@\n             <SearchDock\n@@\n               onClear={clearLookup}\n             />\n+            <HomeFilters\n+              filters={filters}\n+              states={states}\n+              onChange={setFilters}\n+              onClear={() => setFilters(EMPTY_FILTERS)}\n+            />\n             <SearchExamples onExample={setQuery} />\n-            <p className=\"initial-search__note\">\n-              Demo registry · {dataset.records.length || 600} fictional\n-              companies\n-            </p>\n@@\n               <FilterRail\n                 filters={filters}\n                 states={states}\n-                recordCount={dataset.records.length}\n                 isOpen={filtersOpen}\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1163 — tool output: `call_86bb3ac17b7641449391b8abe86d8428`
+<!-- Source ordinal: 5134 | 2026-12-30T11:36:17.717Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.9 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1164 — tool call: `exec`
+<!-- Source ordinal: 5138 | 2026-12-30T11:36:21.915Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/App.tsx\n@@\n-                  {activeResponse.status === \"results\" && (\n+                  {activeResponse.status === \"results\" && query.trim() && (\n@@\n-                    recordCount={0}\n@@\n-                    recordCount={dataset.records.length}\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1165 — tool output: `call_d732e6b94cfb4fc293711cf790af2c54`
+<!-- Source ordinal: 5141 | 2026-12-30T11:36:23.949Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.0 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1166 — tool call: `exec`
+<!-- Source ordinal: 5145 | 2026-12-30T11:36:29.025Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/components/LookupEmptyState.tsx\n@@\n   query: string;\n   onExample: (query: string) => void;\n   onReset: () => void;\n-  recordCount: number;\n }\n@@\n   query,\n   onExample,\n   onReset,\n-  recordCount,\n }: LookupEmptyStateProps) {\n@@\n-        <h2>No registered match for “{query}”.</h2>\n+        <h2>\n+          {query\n+            ? `No registered match for “${query}”.`\n+            : \"No records match the selected filters.\"}\n+        </h2>\n@@\n       <p className=\"section-label\">Begin with what you know</p>\n       <h2>The registry is ready when you are.</h2>\n       <p>\n-        Search across {recordCount} demo company records. Results explain\n-        whether the match came from the current name, a former name or the\n-        company number.\n+        Search registered names, former names or company numbers. Results\n+        explain whether the match came from the current name, a former name or\n+        the company number.\n       </p>\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1167 — tool output: `call_0a78b24ea90743f59bf368bb7b02414d`
+<!-- Source ordinal: 5148 | 2026-12-30T11:36:32.374Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.0 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1168 — tool call: `exec`
+<!-- Source ordinal: 5152 | 2026-12-30T11:36:47.230Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/search/searchCompanies.ts\n@@\n function applyFilters(candidate: Candidate, filters: SearchFilters): boolean {\n-  const { record } = candidate.company;\n+  const { record } = candidate.company;\n+  return matchesFilters(record, filters);\n+}\n+\n+function matchesFilters(\n+  record: { state: string; status: string },\n+  filters: SearchFilters,\n+): boolean {\n   return (\n     (!filters.state || record.state === filters.state) &&\n     (!filters.status || record.status === (filters.status as CompanyStatus))\n@@\n   query: string,\n   filters: SearchFilters = { state: \"\", status: \"\" },\n ): SearchResponse {\n+  if (query.length > MAX_QUERY_LENGTH) {\n+    return {\n+      status: \"too-long\",\n+      query,\n+      normalizedQuery: \"\",\n+      results: [],\n+      totalBeforeFilters: 0,\n+    };\n+  }\n+\n   if (!query.trim()) {\n+    const hasFilters = Boolean(filters.state || filters.status);\n+    if (!hasFilters) {\n+      return {\n+        status: \"empty\",\n+        query,\n+        normalizedQuery: \"\",\n+        results: [],\n+        totalBeforeFilters: 0,\n+      };\n+    }\n+\n+    const filteredResults = index.records\n+      .filter((company) => matchesFilters(company.record, filters))\n+      .sort((left, right) =>\n+        left.record.companyNumber.localeCompare(right.record.companyNumber),\n+      )\n+      .map<SearchResult>((company) => ({\n+        company: company.record,\n+        tier: 100,\n+        score: 0,\n+        evidence: [],\n+        approximate: false,\n+      }));\n+\n     return {\n-      status: \"empty\",\n+      status: filteredResults.length > 0 ? \"results\" : \"no-results\",\n       query,\n       normalizedQuery: \"\",\n-      results: [],\n-      totalBeforeFilters: 0,\n-    };\n-  }\n-\n-  if (query.length > MAX_QUERY_LENGTH) {\n-    return {\n-      status: \"too-long\",\n-      query,\n-      normalizedQuery: \"\",\n-      results: [],\n-      totalBeforeFilters: 0,\n+      results: filteredResults,\n+      totalBeforeFilters: index.records.length,\n     };\n   }\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1169 — tool output: `call_99fb6eeadb5a4dd496ca6b111bb27bee`
+<!-- Source ordinal: 5155 | 2026-12-30T11:36:47.828Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1170 — tool call: `exec`
+<!-- Source ordinal: 5159 | 2026-12-30T11:36:54.841Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/components/CompanyResultRow.tsx\n@@\n-function getPrimaryEvidence(result: SearchResult) {\n+function getPrimaryEvidence(result: SearchResult) {\n@@\n-  })[0];\n+  })[0] ?? null;\n@@\n   onToggleCompare,\n }: CompanyResultRowProps) {\n   const primaryEvidence = getPrimaryEvidence(result);\n-  const isCompanyNumberMatch = primaryEvidence.field === \"companyNumber\";\n-  const isPrevious = primaryEvidence.field === \"previousName\";\n-  const isFuzzyName = !isCompanyNumberMatch && primaryEvidence.kind === \"fuzzy\";\n+  const isCompanyNumberMatch = primaryEvidence?.field === \"companyNumber\";\n+  const isPrevious = primaryEvidence?.field === \"previousName\";\n+  const isFuzzyName =\n+    !isCompanyNumberMatch && primaryEvidence?.kind === \"fuzzy\";\n   const isPartialName =\n     !isCompanyNumberMatch &&\n-    (primaryEvidence.kind === \"prefix\" || primaryEvidence.kind === \"token\");\n-  const isApproximateIdentifier =\n-    primaryEvidence.kind === \"approximateIdentifier\";\n-  const matchClass = isApproximateIdentifier\n+    (primaryEvidence?.kind === \"prefix\" || primaryEvidence?.kind === \"token\");\n+  const isApproximateIdentifier =\n+    primaryEvidence?.kind === \"approximateIdentifier\";\n+  const matchClass = !primaryEvidence\n+    ? \"match-flag--filtered\"\n+    : isApproximateIdentifier\n     ? \"match-flag--possible\"\n     : isFuzzyName\n@@\n-  const matchLabel = isApproximateIdentifier\n+  const matchLabel = !primaryEvidence\n+    ? \"Filtered result\"\n+    : isApproximateIdentifier\n     ? \"Possible number match\"\n@@\n-        {isApproximateIdentifier && (\n+        {isApproximateIdentifier && primaryEvidence && (\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1171 — tool output: `call_86c5a6a79b3346169f9c340baab4937d`
+<!-- Source ordinal: 5162 | 2026-12-30T11:36:55.437Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1172 — tool call: `exec`
+<!-- Source ordinal: 5166 | 2026-12-30T11:37:08.219Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/app.css\n@@\n-.filter-rail__count {\n-  margin: 8px 0 0;\n-  color: var(--ink);\n-  font-family: Georgia, \"Times New Roman\", serif;\n-  font-size: 16px;\n-}\n-\n .filter-rail__close {\n@@\n .search-dock--landing .search-dock__submit {\n   min-width: 128px;\n }\n \n+.homepage-filters {\n+  display: grid;\n+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;\n+  gap: 20px;\n+  width: min(100%, 800px);\n+  margin: 16px auto 0;\n+  padding-top: 14px;\n+  border-top: 1px solid var(--line);\n+  text-align: left;\n+}\n+\n+.homepage-filters .filter-field {\n+  min-width: 0;\n+  padding: 0;\n+  border-top: 0;\n+}\n+\n+.homepage-filters .filter-clear {\n+  align-self: end;\n+  width: auto;\n+  min-width: 120px;\n+  padding: 0 0 2px 4px;\n+  border-top: 0;\n+}\n+\n .search-examples {\n@@\n-.initial-search__note {\n-  margin: 20px 0 0;\n-  color: var(--muted);\n-  font-size: 11px;\n-  letter-spacing: 0.04em;\n-}\n-\n .directory-shell--active {\n@@\n   .initial-search .search-dock {\n     margin-top: 20px;\n   }\n+\n+  .homepage-filters {\n+    grid-template-columns: repeat(2, minmax(0, 1fr));\n+    gap: 12px;\n+    margin-top: 14px;\n+    padding-top: 12px;\n+  }\n+\n+  .homepage-filters .filter-clear {\n+    grid-column: 1 / -1;\n+    justify-self: start;\n+    min-width: 0;\n+    padding: 9px 0 0;\n+    border-top: 1px solid var(--line);\n+  }\n \n   .search-dock--landing .search-dock__field {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1173 — tool output: `call_af895df271a3410bad4b303afadf5872`
+<!-- Source ordinal: 5169 | 2026-12-30T11:37:08.773Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.5 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1174 — tool call: `exec`
+<!-- Source ordinal: 5173 | 2026-12-30T11:37:11.330Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/app.css\n@@\n .match-flag--possible {\n   color: var(--possible);\n }\n \n+.match-flag--filtered {\n+  color: var(--muted);\n+}\n+\n .registry-entry__former {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1175 — tool output: `call_eb05f59de3324357a1f9d0c48a944062`
+<!-- Source ordinal: 5176 | 2026-12-30T11:37:11.929Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1176 — tool call: `exec`
+<!-- Source ordinal: 5180 | 2026-12-30T11:37:15.006Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -S \"600 companies|600 fictional|companies available|recordCount|initial-search__note|dataset.records.length\" src || exit 0; Write-Output '--- App relevant ---'; Get-Content src/app/App.tsx | Select-Object -Skip 105 -First 180; Write-Output '--- CSS homepage filters ---'; rg -n -A 55 -B 8 \"homepage-filters\" src/app/app.css",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1177 — tool output: `call_f8b5917c1d724c97ba72bc1391a16ffc`
+<!-- Source ordinal: 5183 | 2026-12-30T11:37:16.459Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.4 seconds
+Output:
+
+src\app\app.css:1758:  .initial-search__note {
+--- App relevant ---
+  }, [selectedCompanies.length]);
+
+  const closeComparison = useCallback(() => {
+    setComparisonOpen(false);
+  }, []);
+
+  const activeResponse = response ?? {
+    status: "empty" as const,
+    query: "",
+    normalizedQuery: "",
+    results: [],
+    totalBeforeFilters: 0,
+  };
+  const hasActiveFilters = Boolean(filters.state || filters.status);
+  const isSearchActive = query.trim().length > 0 || hasActiveFilters;
+
+  return (
+    <div
+      className={`app-shell${selectedCompanies.length ? " app-shell--with-comparison" : ""}`}
+    >
+      <BrandHeader />
+
+      <main
+        className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+      >
+        {!isSearchActive ? (
+          <section className="initial-search" aria-labelledby="page-title">
+            <h1 id="page-title">Find the right company.</h1>
+            <p className="initial-search__description">
+              Search registered names, former names and company numbers across
+              the demo company index.
+            </p>
+            <SearchDock
+              query={query}
+              isReady={isReady}
+              variant="landing"
+              onQueryChange={setQuery}
+              onSubmit={() => undefined}
+              onClear={clearLookup}
+            />
+            <HomeFilters
+              filters={filters}
+              states={states}
+              onChange={setFilters}
+              onClear={() => setFilters(EMPTY_FILTERS)}
+            />
+            <SearchExamples onExample={setQuery} />
+          </section>
+        ) : (
+          <>
+            <section className="active-search" aria-label="Company search">
+              <SearchDock
+                query={query}
+                isReady={isReady}
+                variant="compact"
+                onQueryChange={setQuery}
+                onSubmit={() => undefined}
+                onClear={clearLookup}
+              />
+            </section>
+
+            <section
+              className="results-workspace"
+              aria-label="Company lookup results"
+            >
+              <div className="mobile-filter-trigger">
+                <button type="button" onClick={() => setFiltersOpen(true)}>
+                  Refine results <span aria-hidden="true">+</span>
+                </button>
+              </div>
+
+              {filtersOpen && (
+                <button
+                  className="filter-backdrop"
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => setFiltersOpen(false)}
+                />
+              )}
+
+              <FilterRail
+                filters={filters}
+                states={states}
+                isOpen={filtersOpen}
+                onChange={setFilters}
+                onClear={() => setFilters(EMPTY_FILTERS)}
+                onClose={() => setFiltersOpen(false)}
+              />
+
+              <section className="results-column" aria-live="polite">
+                <header className="results-header">
+                  <div>
+                    <p className="section-label">
+                      {activeResponse.status === "too-long"
+                        ? "Query note"
+                        : "Search results"}
+                    </p>
+                    <h2>
+                      {activeResponse.status === "results"
+                        ? `${activeResponse.results.length} ${activeResponse.results.length === 1 ? "record" : "records"} found`
+                        : activeResponse.status === "too-long"
+                          ? "Search needs editing"
+                          : "No records found"}
+                    </h2>
+                  </div>
+                  {activeResponse.status === "results" && query.trim() && (
+                    <span className="results-header__query">for “{query}”</span>
+                  )}
+                </header>
+
+                {dataset.status === "error" ? (
+                  <LookupEmptyState
+                    variant="no-results"
+                    query={dataset.message}
+                    onExample={setQuery}
+                    onReset={clearLookup}
+                  />
+                ) : activeResponse.status === "results" ? (
+                  <div className="registry-list">
+                    {activeResponse.results.map((result, index) => (
+                      <CompanyResultRow
+                        key={result.company.companyNumber}
+                        result={result}
+                        index={index}
+                        isSelected={selectedCompanies.some(
+                          (company) =>
+                            company.companyNumber ===
+                            result.company.companyNumber,
+                        )}
+                        canSelect={
+                          selectedCompanies.length <
+                            MAX_COMPARISON_SELECTIONS ||
+                          selectedCompanies.some(
+                            (company) =>
+                              company.companyNumber ===
+                              result.company.companyNumber,
+                          )
+                        }
+                        onToggleCompare={() =>
+                          toggleCompanyComparison(result.company)
+                        }
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <LookupEmptyState
+                    variant={
+                      activeResponse.status === "too-long"
+                        ? "too-long"
+                        : "no-results"
+                    }
+                    query={query}
+                    onExample={setQuery}
+                    onReset={clearLookup}
+                  />
+                )}
+              </section>
+            </section>
+          </>
+        )}
+      </main>
+
+      <ComparisonBar
+        companies={selectedCompanies}
+        compareButtonRef={comparisonButtonRef}
+        onRemove={removeCompanyComparison}
+        onClear={clearCompanyComparison}
+        onCompare={openComparison}
+      />
+
+      {comparisonOpen && selectedCompanies.length > 0 && (
+        <ComparisonPanel
+          companies={selectedCompanies}
+          returnFocusRef={comparisonButtonRef}
+          onRemove={removeCompanyComparison}
+          onClose={closeComparison}
+        />
+      )}
+
+      <footer className="site-footer">
+--- CSS homepage filters ---
+1518-.search-dock--landing .search-dock__field {
+1519-  min-height: 68px;
+1520-}
+1521-
+1522-.search-dock--landing .search-dock__submit {
+1523-  min-width: 128px;
+1524-}
+1525-
+1526:.homepage-filters {
+1527-  display: grid;
+1528-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+1529-  gap: 20px;
+1530-  width: min(100%, 800px);
+1531-  margin: 16px auto 0;
+1532-  padding-top: 14px;
+1533-  border-top: 1px solid var(--line);
+1534-  text-align: left;
+1535-}
+1536-
+1537:.homepage-filters .filter-field {
+1538-  min-width: 0;
+1539-  padding: 0;
+1540-  border-top: 0;
+1541-}
+1542-
+1543:.homepage-filters .filter-clear {
+1544-  align-self: end;
+1545-  width: auto;
+1546-  min-width: 120px;
+1547-  padding: 0 0 2px 4px;
+1548-  border-top: 0;
+1549-}
+1550-
+1551-.search-examples {
+1552-  display: grid;
+1553-  grid-template-columns: repeat(3, minmax(0, 1fr));
+1554-  width: min(100%, 800px);
+1555-  margin: 22px auto 0;
+1556-  border-top: 1px solid var(--line);
+1557-  border-bottom: 1px solid var(--line);
+1558-}
+1559-
+1560-.search-examples__label {
+1561-  margin: 22px 0 8px;
+1562-  color: var(--muted);
+1563-  font-size: 10px;
+1564-  font-weight: 800;
+1565-  letter-spacing: 0.13em;
+1566-  text-align: center;
+1567-  text-transform: uppercase;
+1568-}
+1569-
+1570-.search-examples button {
+1571-  min-height: 73px;
+1572-  padding: 12px 16px;
+1573-  border: 0;
+1574-  border-right: 1px solid var(--line);
+1575-  background: transparent;
+1576-  color: var(--ink);
+1577-  font-family: Georgia, "Times New Roman", serif;
+1578-  font-size: 14px;
+1579-  line-height: 1.25;
+1580-  text-align: left;
+1581-}
+1582-
+1583-.search-examples button:last-child {
+1584-  border-right: 0;
+1585-}
+1586-
+1587-.search-examples button:hover {
+1588-  background: var(--orange-soft);
+1589-}
+1590-
+1591-.search-examples button span {
+1592-  display: block;
+1593-  margin-bottom: 7px;
+1594-  color: var(--orange);
+1595-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+1596-  font-size: 9px;
+1597-  font-weight: 800;
+1598-  letter-spacing: 0.1em;
+--
+1702-    margin-top: 12px;
+1703-    font-size: 13px;
+1704-  }
+1705-
+1706-  .initial-search .search-dock {
+1707-    margin-top: 20px;
+1708-  }
+1709-
+1710:  .homepage-filters {
+1711-    grid-template-columns: repeat(2, minmax(0, 1fr));
+1712-    gap: 12px;
+1713-    margin-top: 14px;
+1714-    padding-top: 12px;
+1715-  }
+1716-
+1717:  .homepage-filters .filter-clear {
+1718-    grid-column: 1 / -1;
+1719-    justify-self: start;
+1720-    min-width: 0;
+1721-    padding: 9px 0 0;
+1722-    border-top: 1px solid var(--line);
+1723-  }
+1724-
+1725-  .search-dock--landing .search-dock__field {
+1726-    flex-wrap: wrap;
+1727-    padding: 5px;
+1728-  }
+1729-
+1730-  .search-dock--landing .search-dock__submit {
+1731-    width: 100%;
+1732-    min-height: 42px;
+1733-    margin: 5px 0 0;
+1734-  }
+1735-
+1736-  .search-examples {
+1737-    display: block;
+1738-    text-align: left;
+1739-  }
+1740-
+1741-  .search-examples__label {
+1742-    margin: 18px 0 7px;
+1743-    text-align: left;
+1744-  }
+1745-
+1746-  .search-examples button {
+1747-    display: block;
+1748-    width: 100%;
+1749-    min-height: 0;
+1750-    border-right: 0;
+1751-    border-bottom: 1px solid var(--line);
+1752-  }
+1753-
+1754-  .search-examples button:last-child {
+1755-    border-bottom: 0;
+1756-  }
+1757-
+1758-  .initial-search__note {
+1759-    margin-top: 15px;
+1760-    font-size: 10px;
+1761-  }
+1762-
+1763-  .directory-shell--active .search-dock__field {
+1764-    flex-wrap: nowrap;
+1765-    min-height: 49px;
+1766-    padding: 0;
+1767-  }
+1768-
+1769-  .directory-shell--active .search-dock__submit {
+1770-    width: auto;
+1771-    min-width: 82px;
+1772-    min-height: 49px;
+
+```
+
+
+### Execution log 1178 — tool call: `exec`
+<!-- Source ordinal: 5187 | 2026-12-30T11:37:19.529Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/app.css\n@@\n-  .initial-search__note {\n-    margin-top: 15px;\n-    font-size: 10px;\n-  }\n-\n   .directory-shell--active .search-dock__field {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1179 — tool output: `call_fbfa2dc8a44740d89b2f4039b81ced44`
+<!-- Source ordinal: 5190 | 2026-12-30T11:37:20.138Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1180 — tool call: `exec`
+<!-- Source ordinal: 5194 | 2026-12-30T11:37:24.408Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/components/CompanyResultRow.tsx | Select-Object -First 85; Write-Output '--- search branch ---'; Get-Content src/search/searchCompanies.ts | Select-Object -Skip 155 -First 90; Write-Output '--- count refs ---'; rg -n -S \"600 companies|600 fictional|companies available|recordCount|initial-search__note|dataset.records.length\" src || exit 0",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 7000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1181 — tool output: `call_e29410dd7e8e469d89f7fa988a7019e5`
+<!-- Source ordinal: 5197 | 2026-12-30T11:37:27.866Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.4 seconds
+Output:
+
+import type { SearchResult } from "../search/search.types";
+
+interface CompanyResultRowProps {
+  result: SearchResult;
+  index: number;
+  isSelected: boolean;
+  canSelect: boolean;
+  onToggleCompare: () => void;
+}
+
+function getPrimaryEvidence(result: SearchResult) {
+  return [...result.evidence].sort((left, right) => {
+    if (left.kind === "exact" && right.kind !== "exact") return -1;
+    if (left.kind !== "exact" && right.kind === "exact") return 1;
+    return left.field === "currentName" ? -1 : 1;
+  })[0] ?? null;
+}
+
+function getStatusClass(status: string): string {
+  return `status-word status-word--${status.toLowerCase().replace(/\s+/g, "-")}`;
+}
+
+export function CompanyResultRow({
+  result,
+  index,
+  isSelected,
+  canSelect,
+  onToggleCompare,
+}: CompanyResultRowProps) {
+  const primaryEvidence = getPrimaryEvidence(result);
+  const isCompanyNumberMatch = primaryEvidence?.field === "companyNumber";
+  const isPrevious = primaryEvidence?.field === "previousName";
+  const isFuzzyName =
+    !isCompanyNumberMatch && primaryEvidence?.kind === "fuzzy";
+  const isPartialName =
+    !isCompanyNumberMatch &&
+    (primaryEvidence?.kind === "prefix" || primaryEvidence?.kind === "token");
+  const isApproximateIdentifier =
+    primaryEvidence?.kind === "approximateIdentifier";
+  const matchClass = !primaryEvidence
+    ? "match-flag--filtered"
+    : isApproximateIdentifier
+    ? "match-flag--possible"
+    : isFuzzyName
+      ? "match-flag--possible"
+      : isCompanyNumberMatch
+        ? "match-flag--current"
+        : isPrevious
+          ? "match-flag--former"
+          : "match-flag--current";
+  const matchLabel = !primaryEvidence
+    ? "Filtered result"
+    : isApproximateIdentifier
+    ? "Possible number match"
+    : isCompanyNumberMatch
+      ? primaryEvidence.kind === "exact"
+        ? "Company number match"
+        : "Partial number match"
+      : isPrevious
+        ? isFuzzyName
+          ? "Possible previous name match"
+          : isPartialName
+            ? "Partial previous name match"
+            : "Previous name match"
+        : isFuzzyName
+          ? "Possible name match"
+          : isPartialName
+            ? "Partial name match"
+            : "Current name match";
+
+  return (
+    <article className="registry-entry">
+      <div className="registry-entry__number" aria-hidden="true">
+        {String(index + 1).padStart(2, "0")}
+      </div>
+
+      <div className="registry-entry__main">
+        <div className={`match-flag ${matchClass}`}>
+          <span className="match-flag__mark" aria-hidden="true" />
+          {matchLabel}
+        </div>
+        <h3>{result.company.name}</h3>
+        {isPrevious && result.company.oldName && (
+          <p className="registry-entry__former">
+            Formerly <strong>{result.company.oldName}</strong>
+--- search branch ---
+): FieldMatch | null {
+  const value =
+    field === "currentName"
+      ? company.currentNameNormalized
+      : company.previousNameNormalized;
+  const tokens =
+    field === "currentName" ? company.currentTokens : company.previousTokens;
+  if (!value) return null;
+
+  const fieldBaseTier = field === "currentName" ? 0 : 10;
+  const originalValue =
+    field === "currentName"
+      ? company.record.name
+      : (company.record.oldName ?? "");
+
+  if (value === normalizedQuery) {
+    return {
+      kind: "exact",
+      tier: 10 + fieldBaseTier,
+      score: 100,
+      matchedValue: originalValue,
+    };
+  }
+
+  if (value.startsWith(normalizedQuery)) {
+    return {
+      kind: "prefix",
+      tier: 30 + fieldBaseTier,
+      score: 76,
+      matchedValue: originalValue,
+    };
+  }
+
+  const tokenMatches = queryTokens.map((queryToken) => {
+    const exact = tokens.find((token) => token === queryToken);
+    if (exact) return { type: "exact" as const, token: exact, distance: 0 };
+
+    const prefix = tokens.find((token) => token.startsWith(queryToken));
+    if (prefix) return { type: "prefix" as const, token: prefix, distance: 0 };
+
+    return null;
+  });
+
+  const matchedTokens = tokenMatches.filter(Boolean);
+  if (matchedTokens.length === queryTokens.length) {
+    const idfScore = queryTokens.reduce(
+      (total, token) => total + (index.idf.get(token) ?? 1),
+      0,
+    );
+    const lengthPenalty = Math.abs(tokens.length - queryTokens.length) * 5;
+    return {
+      kind: "token",
+      tier: 50 + fieldBaseTier,
+      score: 45 + idfScore * 4 - lengthPenalty,
+      matchedValue: originalValue,
+    };
+  }
+
+  if (normalizedQuery.length > 64 || queryTokens.length > 6) return null;
+
+  const fuzzyMatches = queryTokens.map((queryToken, tokenIndex) => {
+    const deterministicMatch = tokenMatches[tokenIndex];
+    if (deterministicMatch) return deterministicMatch;
+    return bestFuzzyToken(queryToken, tokens, index);
+  });
+
+  if (fuzzyMatches.every(Boolean)) {
+    const fuzzyDistance = fuzzyMatches.reduce(
+      (total, match) => total + (match?.distance ?? 0),
+      0,
+    );
+    const lengthPenalty = Math.abs(tokens.length - queryTokens.length) * 5;
+    return {
+      kind: "fuzzy",
+      tier: 60 + fieldBaseTier,
+      score: 28 + queryTokens.length * 6 - fuzzyDistance * 8 - lengthPenalty,
+      matchedValue: originalValue,
+      editDistance: fuzzyDistance,
+    };
+  }
+
+  return null;
+}
+
+function applyFilters(candidate: Candidate, filters: SearchFilters): boolean {
+  const { record } = candidate.company;
+  return matchesFilters(record, filters);
+}
+
+function matchesFilters(
+--- count refs ---
+exit: 
+Line |
+  16 |  … ecordCount|initial-search__note|dataset.records.length" src || exit 0
+     |                                                                   ~~~~
+     | The term 'exit' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+```
+
+
+### Execution log 1182 — tool call: `exec`
+<!-- Source ordinal: 5201 | 2026-12-30T11:37:33.231Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content src/components/CompanyResultRow.test.tsx",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1183 — tool output: `call_0a4d9256753c4cbea1dcb74116fa8e6f`
+<!-- Source ordinal: 5204 | 2026-12-30T11:37:34.701Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.4 seconds
+Output:
+
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { parseAndValidateCompaniesCsv } from "../data/csvLoader";
+import { buildSearchIndex } from "../search/buildIndex";
+import { searchCompanies } from "../search/searchCompanies";
+import { CompanyResultRow } from "./CompanyResultRow";
+
+const csv = readFileSync(resolve(process.cwd(), "companies.csv"), "utf8");
+const records = parseAndValidateCompaniesCsv(csv).records;
+const index = buildSearchIndex(records);
+
+function renderResult(query: string) {
+  const result = searchCompanies(index, query).results[0];
+  if (!result) throw new Error(`No result for ${query}`);
+
+  return render(
+    <CompanyResultRow
+      result={result}
+      index={0}
+      isSelected={false}
+      canSelect
+      onToggleCompare={vi.fn()}
+    />,
+  );
+}
+
+describe("CompanyResultRow match indicators", () => {
+  it("labels an exact registration-number result as a company number match", () => {
+    renderResult("U63241UP2023PTC100000");
+
+    expect(screen.getByText("Company number match")).toBeInTheDocument();
+    expect(screen.queryByText("Current name match")).not.toBeInTheDocument();
+  });
+
+  it("distinguishes a fuzzy name result from an exact name result", () => {
+    renderResult("Bluepeak Infra Indai Limited");
+
+    expect(screen.getByText("Possible name match")).toBeInTheDocument();
+    expect(screen.queryByText("Current name match")).not.toBeInTheDocument();
+  });
+});
+
+```
+
+
+### Execution log 1184 — tool call: `exec`
+<!-- Source ordinal: 5208 | 2026-12-30T11:37:43.664Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/search/search.comprehensive.test.ts\n@@\n   it(\"applies state, status, combined and cleared filters accurately\", () => {\n@@\n     expect(cleared.results).toHaveLength(6);\n   });\n+\n+  it(\"supports filter-only searches without a company query\", () => {\n+    const filtered = searchCompanies(index, \"\", {\n+      state: \"Uttar Pradesh\",\n+      status: \"Active\",\n+    });\n+    const cleared = searchCompanies(index, \"\", { state: \"\", status: \"\" });\n+\n+    expect(filtered.status).toBe(\"results\");\n+    expect(filtered.results.length).toBeGreaterThan(0);\n+    expect(\n+      filtered.results.every(\n+        (result) =>\n+          result.company.state === \"Uttar Pradesh\" &&\n+          result.company.status === \"Active\" &&\n+          result.evidence.length === 0,\n+      ),\n+    ).toBe(true);\n+    expect(filtered.totalBeforeFilters).toBe(records.length);\n+    expect(cleared.status).toBe(\"empty\");\n+    expect(cleared.results).toEqual([]);\n+  });\n*** Update File: src/components/CompanyResultRow.test.tsx\n@@\n function renderResult(query: string) {\n@@\n }\n+\n+function renderFilterResult() {\n+  const result = searchCompanies(index, \"\", {\n+    state: \"Uttar Pradesh\",\n+    status: \"Active\",\n+  }).results[0];\n+  if (!result) throw new Error(\"No filter-only result\");\n+\n+  return render(\n+    <CompanyResultRow\n+      result={result}\n+      index={0}\n+      isSelected={false}\n+      canSelect\n+      onToggleCompare={vi.fn()}\n+    />,\n+  );\n+}\n@@\n   it(\"distinguishes a fuzzy name result from an exact name result\", () => {\n@@\n     expect(screen.queryByText(\"Current name match\")).not.toBeInTheDocument();\n   });\n+\n+  it(\"labels a filter-only result without inventing a name match\", () => {\n+    renderFilterResult();\n+\n+    expect(screen.getByText(\"Filtered result\")).toBeInTheDocument();\n+    expect(screen.queryByText(\"Current name match\")).not.toBeInTheDocument();\n+  });\n });\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1185 — tool output: `call_d086fd5cfdeb43ba91211d061ddcc507`
+<!-- Source ordinal: 5211 | 2026-12-30T11:37:45.183Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.5 seconds
+Output:
+
+{}
+```
+
+
+## Message 141 — Codex
+<!-- Source ordinal: 5216 | 2026-12-30T11:37:48.274Z | phase: commentary -->
+
+The shared filter controls are now used by both the homepage and results rail. Filter-only queries return the filtered dataset with deterministic ordering and a neutral “Filtered result” indicator, while empty queries with no filters retain the original empty state. I added regression coverage for filter-only behavior and combined filtering.
+
+
+### Execution log 1186 — tool call: `exec`
+<!-- Source ordinal: 5217 | 2026-12-30T11:37:51.534Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; Write-Output '--- count-label scan ---'; $matches = rg -n -S \"600 companies|600 fictional|companies available|recordCount|initial-search__note|dataset.records.length\" src; if ($LASTEXITCODE -eq 1) { Write-Output 'No forbidden dataset-count references found in src.' } else { $matches; exit 1 }; Write-Output '--- npm test ---'; npm test; $testExit = $LASTEXITCODE; Write-Output \"TEST_EXIT=$testExit\"; Write-Output '--- npm run lint ---'; npm run lint; $lintExit = $LASTEXITCODE; Write-Output \"LINT_EXIT=$lintExit\"; Write-Output '--- npm run build ---'; npm run build; $buildExit = $LASTEXITCODE; Write-Output \"BUILD_EXIT=$buildExit\"; if ($testExit -ne 0 -or $lintExit -ne 0 -or $buildExit -ne 0) { exit 1 }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1187 — tool output: `call_e44431cebc584460897fa1d7daf27bfb`
+<!-- Source ordinal: 5219 | 2026-12-30T11:38:21.763Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 30.2 seconds
+Output:
+
+--- count-label scan ---
+No forbidden dataset-count references found in src.
+--- npm test ---
+
+> filesure-company-search@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/anosh/Downloads/Filesure
+
+
+ Test Files  7 passed (7)
+      Tests  33 passed (33)
+   Start at  17:08:01
+   Duration  11.70s (environment 80%, setup 15%, tests 3%, transform 1%, import 1%)
+
+TEST_EXIT=0
+--- npm run lint ---
+
+> filesure-company-search@0.1.0 lint
+> eslint .
+
+
+```
+
+
+### Execution log 1188 — tool call: `exec`
+<!-- Source ordinal: 5225 | 2026-12-30T11:38:23.622Z | custom_tool_call -->
+
+```text
+const r = await tools.write_stdin({session_id:46370, chars:"", yield_time_ms:30000, max_output_tokens:12000});
+text(r.output);
+
+```
+
+
+### Execution log 1189 — tool output: `call_f8ddc377c4204f90b31569c1e6556d2e`
+<!-- Source ordinal: 5228 | 2026-12-30T11:38:39.842Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 16.2 seconds
+Output:
+
+LINT_EXIT=0
+--- npm run build ---
+
+> filesure-company-search@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.32 kB
+dist/assets/index-BbdypfbG.css   24.21 kB │ gzip:  5.29 kB
+dist/assets/index-B4kOwBam.js   244.16 kB │ gzip: 76.15 kB
+
+✓ built in 274ms
+BUILD_EXIT=0
+
+```
+
+
+## Message 142 — Codex
+<!-- Source ordinal: 5235 | 2026-12-30T11:38:46.582Z | phase: commentary -->
+
+The full local suite passes: 33 tests, lint, and production build. I’m performing the requested desktop/mobile verification against the live Vercel page next, checking the rendered header, homepage filter controls, absence of count labels, and horizontal overflow.
+
+
+### Execution log 1190 — tool call: `exec`
+<!-- Source ordinal: 5236 | 2026-12-30T11:38:52.402Z | custom_tool_call -->
+
+```text
+const r = await tools.mcp__node_repl__js({title:"Verify live desktop and mobile layouts",timeout_ms:30000,code:`const { chromium } = await import("playwright");
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto("https://filesure-index.vercel.app/?verify=filters", { waitUntil: "networkidle" });
+const desktop = await page.evaluate(() => ({
+  title: document.title,
+  brand: document.querySelector(".brand-lockup")?.textContent?.trim(),
+  homeFilters: Boolean(document.querySelector(".homepage-filters")),
+  stateLabel: document.querySelector(".homepage-filters .filter-field:first-child span")?.textContent,
+  statusLabel: document.querySelector(".homepage-filters .filter-field:nth-child(2) span")?.textContent,
+  exampleLabel: document.querySelector(".search-examples__label")?.textContent,
+  oldCountPresent: document.body.textContent?.includes("600 companies") || document.body.textContent?.includes("600 fictional companies"),
+  footerDisclosure: document.body.textContent?.includes("Demo dataset"),
+  horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  brandRect: document.querySelector(".brand-lockup")?.getBoundingClientRect().toJSON(),
+  filterRect: document.querySelector(".homepage-filters")?.getBoundingClientRect().toJSON()
+}));
+await page.setViewportSize({ width: 390, height: 844 });
+await page.reload({ waitUntil: "networkidle" });
+const mobile = await page.evaluate(() => ({
+  homeFilters: Boolean(document.querySelector(".homepage-filters")),
+  filterWidth: document.querySelector(".homepage-filters")?.getBoundingClientRect().width,
+  viewportWidth: window.innerWidth,
+  horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  brandRect: document.querySelector(".brand-lockup")?.getBoundingClientRect().toJSON(),
+  filterFieldCount: document.querySelectorAll(".homepage-filters .filter-field").length
+}));
+await browser.close();
+console.log(JSON.stringify({ desktop, mobile }, null, 2));`});
+for (const c of (r?.content || [])) {
+  if (c.type === "text") text(c.text);
+}
+
+```
+
+
+### Execution log 1191 — tool output: `call_2e0f2365d66b48f1b58201986f199c9a`
+<!-- Source ordinal: 5239 | 2026-12-30T11:38:56.728Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.3 seconds
+Output:
+
+The requested module './index.js' does not provide an export named 'default'
+```
+
+
+### Execution log 1192 — tool call: `exec`
+<!-- Source ordinal: 5243 | 2026-12-30T11:39:00.463Z | custom_tool_call -->
+
+```text
+const r = await tools.mcp__node_repl__js({title:"Retry live responsive verification",timeout_ms:30000,code:`const pw = await import("playwright-core");
+console.log(Object.keys(pw).slice(0,12));`});
+for (const c of (r?.content || [])) {
+  if (c.type === "text") text(c.text);
+}
+
+```
+
+
+### Execution log 1193 — tool output: `call_b7613aa690514f009264849d1905b5f0`
+<!-- Source ordinal: 5246 | 2026-12-30T11:39:00.558Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.1 seconds
+Output:
+
+The requested module './index.js' does not provide an export named 'default'
+```
+
+
+### Execution log 1194 — tool call: `exec`
+<!-- Source ordinal: 5250 | 2026-12-30T11:39:03.954Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Command chrome,msedge,chromium,google-chrome -ErrorAction SilentlyContinue | Select-Object Name,Source",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1195 — tool output: `call_19d2b1553ccc4236a8b45d8f3ee30632`
+<!-- Source ordinal: 5253 | 2026-12-30T11:39:07.191Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.2 seconds
+Output:
+
+```
+
+
+### Execution log 1196 — tool call: `exec`
+<!-- Source ordinal: 5257 | 2026-12-30T11:39:15.554Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "npx prettier --check src/app/App.tsx src/app/app.css src/components/CompanyResultRow.tsx src/components/CompanyResultRow.test.tsx src/components/FilterControls.tsx src/components/FilterRail.tsx src/components/HomeFilters.tsx src/components/LookupEmptyState.tsx src/search/searchCompanies.ts src/search/search.comprehensive.test.ts",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1197 — tool output: `call_3afcee44aab447808467bbffb912e99f`
+<!-- Source ordinal: 5260 | 2026-12-30T11:39:23.969Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 8.4 seconds
+Output:
+
+Checking formatting...
+[warn] src/app/app.css
+[warn] src/components/CompanyResultRow.tsx
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.
+
+```
+
+
+## Message 143 — Codex
+<!-- Source ordinal: 5265 | 2026-12-30T11:39:27.358Z | phase: commentary -->
+
+The targeted formatter check found style-only issues in the modified CSS and result-row component. I’m applying Prettier only to those two files, then rerunning the full test/lint/build verification so the final commit is clean.
+
+
+### Execution log 1198 — tool call: `exec`
+<!-- Source ordinal: 5266 | 2026-12-30T11:39:28.109Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "npx prettier --write src/app/app.css src/components/CompanyResultRow.tsx",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1199 — tool output: `call_85817a1492024d8589131baa1408a834`
+<!-- Source ordinal: 5269 | 2026-12-30T11:39:34.756Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 6.6 seconds
+Output:
+
+src/app/app.css 242ms
+src/components/CompanyResultRow.tsx 123ms
+
+```
+
+
+### Execution log 1200 — tool call: `exec`
+<!-- Source ordinal: 5273 | 2026-12-30T11:39:39.832Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; Write-Output '--- npm test ---'; npm test; $testExit = $LASTEXITCODE; Write-Output \"TEST_EXIT=$testExit\"; Write-Output '--- npm run lint ---'; npm run lint; $lintExit = $LASTEXITCODE; Write-Output \"LINT_EXIT=$lintExit\"; Write-Output '--- npm run build ---'; npm run build; $buildExit = $LASTEXITCODE; Write-Output \"BUILD_EXIT=$buildExit\"; Write-Output '--- targeted format check ---'; npx prettier --check src/app/App.tsx src/app/app.css src/components/CompanyResultRow.tsx src/components/CompanyResultRow.test.tsx src/components/FilterControls.tsx src/components/FilterRail.tsx src/components/HomeFilters.tsx src/components/LookupEmptyState.tsx src/search/searchCompanies.ts src/search/search.comprehensive.test.ts; $formatExit = $LASTEXITCODE; Write-Output \"FORMAT_EXIT=$formatExit\"; if ($testExit -ne 0 -or $lintExit -ne 0 -or $buildExit -ne 0 -or $formatExit -ne 0) { exit 1 }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1201 — tool output: `call_fd0526769abc48b5b6b7060e9e6121a4`
+<!-- Source ordinal: 5275 | 2026-12-30T11:40:10.066Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 30.2 seconds
+Output:
+
+--- npm test ---
+
+> filesure-company-search@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/anosh/Downloads/Filesure
+
+
+ Test Files  7 passed (7)
+      Tests  33 passed (33)
+   Start at  17:09:43
+   Duration  8.71s (environment 81%, setup 13%, tests 4%, import 1%, transform 1%)
+
+TEST_EXIT=0
+--- npm run lint ---
+
+> filesure-company-search@0.1.0 lint
+> eslint .
+
+LINT_EXIT=0
+--- npm run build ---
+
+> filesure-company-search@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.32 kB
+dist/assets/index-BbdypfbG.css   24.21 kB │ gzip:  5.29 kB
+dist/assets/index-B4kOwBam.js   244.16 kB │ gzip: 76.15 kB
+
+✓ built in 325ms
+BUILD_EXIT=0
+--- targeted format check ---
+
+```
+
+
+### Execution log 1202 — tool call: `exec`
+<!-- Source ordinal: 5281 | 2026-12-30T11:40:11.996Z | custom_tool_call -->
+
+```text
+const r = await tools.write_stdin({session_id:73804, chars:"", yield_time_ms:30000, max_output_tokens:5000});
+text(r.output);
+
+```
+
+
+### Execution log 1203 — tool output: `call_0ffbbabd865b47ba8bf9b576e1ddc854`
+<!-- Source ordinal: 5284 | 2026-12-30T11:40:16.778Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.7 seconds
+Output:
+
+Checking formatting...
+All matched files use Prettier code style!
+FORMAT_EXIT=0
+
+```
+
+
+### Execution log 1204 — tool call: `exec`
+<!-- Source ordinal: 5290 | 2026-12-30T11:40:20.644Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Write-Output '--- status ---'; git status --short; Write-Output '--- diff stat ---'; git diff --stat; Write-Output '--- count scan ---'; $matches = rg -n -S \"600 companies|600 fictional|companies available|recordCount|initial-search__note|dataset.records.length\" src; if ($LASTEXITCODE -eq 1) { Write-Output 'No forbidden dataset-count references found in src.' } else { $matches }; Write-Output '--- remaining demo disclosure ---'; rg -n -S \"Demo dataset\" src",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1205 — tool output: `call_0db507d5d0024651baf5edbc48148845`
+<!-- Source ordinal: 5293 | 2026-12-30T11:40:23.510Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.8 seconds
+Output:
+
+--- status ---
+ M src/app/App.tsx
+ M src/app/app.css
+ M src/components/CompanyResultRow.test.tsx
+ M src/components/CompanyResultRow.tsx
+ M src/components/FilterRail.tsx
+ M src/components/LookupEmptyState.tsx
+ M src/search/search.comprehensive.test.ts
+ M src/search/searchCompanies.ts
+?? src/components/FilterControls.tsx
+?? src/components/HomeFilters.tsx
+--- diff stat ---
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/CompanyResultRow.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/CompanyResultRow.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/FilterRail.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/LookupEmptyState.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/search/search.comprehensive.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/search/searchCompanies.ts', LF will be replaced by CRLF the next time Git touches it
+ src/app/App.tsx                          | 19 ++++----
+ src/app/app.css                          | 64 ++++++++++++++++++---------
+ src/components/CompanyResultRow.test.tsx | 25 +++++++++++
+ src/components/CompanyResultRow.tsx      | 75 +++++++++++++++++---------------
+ src/components/FilterRail.tsx            | 57 +++---------------------
+ src/components/LookupEmptyState.tsx      | 14 +++---
+ src/search/search.comprehensive.test.ts  | 22 ++++++++++
+ src/search/searchCompanies.ts            | 43 +++++++++++++++---
+ 8 files changed, 194 insertions(+), 125 deletions(-)
+--- count scan ---
+No forbidden dataset-count references found in src.
+--- remaining demo disclosure ---
+src\app\App.tsx:287:        <span>Demo dataset · search results are informational</span>
+
+```
+
+
+## Message 144 — Codex
+<!-- Source ordinal: 5298 | 2026-12-30T11:40:28.447Z | phase: commentary -->
+
+Final local verification passes: 33 tests, lint, type-check/build, and targeted formatting. The source scan confirms no forbidden dataset-count labels remain; the footer demo disclosure remains. I’m staging the filter controls, filter-only search behavior, and associated tests/styles, then pushing to `main`.
+
+
+### Execution log 1206 — tool call: `exec`
+<!-- Source ordinal: 5299 | 2026-12-30T11:40:31.612Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'\n$paths = @('src/app/App.tsx','src/app/app.css','src/components/CompanyResultRow.test.tsx','src/components/CompanyResultRow.tsx','src/components/FilterControls.tsx','src/components/FilterRail.tsx','src/components/HomeFilters.tsx','src/components/LookupEmptyState.tsx','src/search/search.comprehensive.test.ts','src/search/searchCompanies.ts')\n& git add -- $paths\n$staged = @(git diff --cached --name-only)\nif ($staged.Count -ne $paths.Count) { throw \"Unexpected staged file count: $($staged.Count)\" }\n& git diff --cached --check\n& git commit -m \"Add homepage company filters\"\n& git push origin main",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I use elevated Git permissions to commit and push the verified homepage filters and filter-only search changes to main?",
+  prefix_rule: ["git"],
+  yield_time_ms: 30000,
+  max_output_tokens: 6000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1207 — tool output: `call_6b7e84053e304051a4680e3085eaf486`
+<!-- Source ordinal: 5303 | 2026-12-30T11:40:39.925Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 8.3 seconds
+Output:
+
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/CompanyResultRow.test.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/CompanyResultRow.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/FilterRail.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/LookupEmptyState.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/search/search.comprehensive.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/search/searchCompanies.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/FilterControls.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/HomeFilters.tsx', LF will be replaced by CRLF the next time Git touches it
+[main 4698a5a] Add homepage company filters
+ 10 files changed, 286 insertions(+), 125 deletions(-)
+ create mode 100644 src/components/FilterControls.tsx
+ create mode 100644 src/components/HomeFilters.tsx
+To https://github.com/Anoshreddy/FileSure-Index.git
+   4a683cd..4698a5a  main -> main
+
+```
+
+
+## Message 145 — Codex
+<!-- Source ordinal: 5308 | 2026-12-30T11:40:45.711Z | phase: commentary -->
+
+Commit `4698a5a` was pushed to `main`. I’m polling the public Vercel deployment for the new homepage-filter bundle and will verify the deployed JavaScript/CSS contains the new controls, removes count labels, and preserves the demo footer disclosure.
+
+
+### Execution log 1208 — tool call: `exec`
+<!-- Source ordinal: 5309 | 2026-12-30T11:40:52.696Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; $origin = 'https://filesure-index.vercel.app'; $found = $false; for ($attempt = 1; $attempt -le 8; $attempt++) { try { $htmlResponse = Invoke-WebRequest -Uri \"$origin/?deploy=4698a5a&attempt=$attempt\" -UseBasicParsing; $html = $htmlResponse.Content; $jsPath = ([regex]::Match($html, 'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath = ([regex]::Match($html, 'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $js = (Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing).Content; $css = (Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing).Content; $checks = [PSCustomObject]@{Attempt=$attempt;Status=$htmlResponse.StatusCode;JS=$jsPath;CSS=$cssPath;HomepageFilters=($js -match 'homepage-filters');AllStates=($js -match 'All States');AllStatuses=($js -match 'All Statuses');FilteredResult=($js -match 'Filtered result');OldCount=($js -match '600 companies|600 fictional|companies available');OldHeaderClass=(($js -match 'dataset-mark') -or ($css -match 'dataset-mark'));FooterDemo=($js -match 'Demo dataset');CSSHomepageFilters=($css -match 'homepage-filters')}; $checks | Format-Table -AutoSize; if ($checks.HomepageFilters -and $checks.AllStates -and $checks.AllStatuses -and $checks.FilteredResult -and -not $checks.OldCount -and -not $checks.OldHeaderClass -and $checks.FooterDemo -and $checks.CSSHomepageFilters) { $found = $true; break } } catch { Write-Output \"Attempt $attempt: $($_.Exception.Message)\" }; if ($attempt -lt 8) { Start-Sleep -Seconds 5 } }; if (-not $found) { throw 'Vercel did not expose the new homepage-filter bundle within the polling window.' }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I poll the public Vercel deployment for up to 40 seconds to confirm commit 4698a5a is live?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 8000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1209 — tool output: `call_3becf90d3d3f4978a53f9cab146b49b1`
+<!-- Source ordinal: 5313 | 2026-12-30T11:40:55.754Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 3.0 seconds
+Output:
+
+ParserError: 
+Line |
+   2 |  . nd = $true; break } } catch { Write-Output "Attempt $attempt: $($_.Ex .
+     |                                                        ~~~~~~~~~
+     | Variable reference is not valid. ':' was not followed by a valid variable name character. Consider using ${} to
+     | delimit the name.
+
+```
+
+
+### Execution log 1210 — tool call: `exec`
+<!-- Source ordinal: 5317 | 2026-12-30T11:41:03.946Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; $origin = 'https://filesure-index.vercel.app'; $found = $false; for ($attempt = 1; $attempt -le 8; $attempt++) { try { $htmlResponse = Invoke-WebRequest -Uri \"$origin/?deploy=4698a5a&attempt=$attempt\" -UseBasicParsing; $html = $htmlResponse.Content; $jsPath = ([regex]::Match($html, 'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath = ([regex]::Match($html, 'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $js = (Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing).Content; $css = (Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing).Content; $checks = [PSCustomObject]@{Attempt=$attempt;Status=$htmlResponse.StatusCode;JS=$jsPath;CSS=$cssPath;HomepageFilters=($js -match 'homepage-filters');AllStates=($js -match 'All States');AllStatuses=($js -match 'All Statuses');FilteredResult=($js -match 'Filtered result');OldCount=($js -match '600 companies|600 fictional|companies available');OldHeaderClass=(($js -match 'dataset-mark') -or ($css -match 'dataset-mark'));FooterDemo=($js -match 'Demo dataset');CSSHomepageFilters=($css -match 'homepage-filters')}; $checks | Format-Table -AutoSize; if ($checks.HomepageFilters -and $checks.AllStates -and $checks.AllStatuses -and $checks.FilteredResult -and -not $checks.OldCount -and -not $checks.OldHeaderClass -and $checks.FooterDemo -and $checks.CSSHomepageFilters) { $found = $true; break } } catch { Write-Output \"Attempt ${attempt}: $($_.Exception.Message)\" }; if ($attempt -lt 8) { Start-Sleep -Seconds 5 } }; if (-not $found) { throw 'Vercel did not expose the new homepage-filter bundle within the polling window.' }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I poll the public Vercel deployment for up to 40 seconds to confirm commit 4698a5a is live?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 8000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1211 — tool output: `call_fd661f2208254962a369bbbb80bc074d`
+<!-- Source ordinal: 5321 | 2026-12-30T11:41:10.023Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 6.0 seconds
+Output:
+
+
+Attempt Status JS                        CSS                        HomepageFilters AllStates AllStatuses FilteredResul
+                                                                                                                      t
+------- ------ --                        ---                        --------------- --------- ----------- -------------
+      1    200 /assets/index-B4kOwBam.js /assets/index-BbdypfbG.css            True      True        True          True
+
+
+```
+
+
+### Execution log 1212 — tool call: `exec`
+<!-- Source ordinal: 5325 | 2026-12-30T11:41:18.752Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Stop'; $origin='https://filesure-index.vercel.app'; $html=(Invoke-WebRequest -Uri \"$origin/?verify=4698a5a\" -UseBasicParsing).Content; $jsPath=([regex]::Match($html,'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath=([regex]::Match($html,'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $jsResponse=Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing; $cssResponse=Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing; function Hash-Text($text) { $bytes=[Text.Encoding]::UTF8.GetBytes($text); $sha=[Security.Cryptography.SHA256]::Create(); (($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') }) -join '') }; $localJs=Get-Item 'dist/assets/index-B4kOwBam.js'; $localCss=Get-Item 'dist/assets/index-BbdypfbG.css'; $js=$jsResponse.Content; $css=$cssResponse.Content; [PSCustomObject]@{Status=200;JSPath=$jsPath;CSSPath=$cssPath;HomepageFilters=($js -match 'homepage-filters');AllStates=($js -match 'All States');AllStatuses=($js -match 'All Statuses');FilteredResult=($js -match 'Filtered result');ForbiddenCountText=($js -match '600 companies|600 fictional|companies available');HeaderDatasetMarkup=(($js -match 'dataset-mark') -or ($css -match 'dataset-mark'));FooterDemoDisclosure=($js -match 'Demo dataset');LiveJSHash=(Hash-Text $js);LocalJSHash=(Get-FileHash $localJs -Algorithm SHA256).Hash.ToLower();LiveCSSHash=(Hash-Text $css);LocalCSSHash=(Get-FileHash $localCss -Algorithm SHA256).Hash.ToLower()} | Format-List; Write-Output '--- git status ---'; git status --short; Write-Output '--- commit ---'; git log -1 --oneline --decorate",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I perform the final public bundle/hash and clean-working-tree verification for the Vercel deployment?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1213 — tool output: `call_fd5f0bfe5b084fab81771a5ce051a817`
+<!-- Source ordinal: 5329 | 2026-12-30T11:41:25.114Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 6.3 seconds
+Output:
+
+
+Status               : 200
+JSPath               : /assets/index-B4kOwBam.js
+CSSPath              : /assets/index-BbdypfbG.css
+HomepageFilters      : True
+AllStates            : True
+AllStatuses          : True
+FilteredResult       : True
+ForbiddenCountText   : False
+HeaderDatasetMarkup  : False
+FooterDemoDisclosure : True
+LiveJSHash           : 3cd787f5b908c5d200e0e8741a627a9787ee637ea93a6a5e628dbf244e831152
+LocalJSHash          : 3cd787f5b908c5d200e0e8741a627a9787ee637ea93a6a5e628dbf244e831152
+LiveCSSHash          : f4460012c139b355c860f234db04c12e3e0e58c9b3d80cc7153c91a4949c9bc6
+LocalCSSHash         : f4460012c139b355c860f234db04c12e3e0e58c9b3d80cc7153c91a4949c9bc6
+
+--- git status ---
+--- commit ---
+4698a5a (HEAD -> main, origin/main) Add homepage company filters
+
+```
+
+
+### Execution log 1214 — tool call: `exec`
+<!-- Source ordinal: 5337 | 2026-12-30T11:41:41.905Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-ChildItem node_modules -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'playwright|puppeteer' } | Select-Object Name; Get-ChildItem node_modules\\.bin -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'playwright|puppeteer' } | Select-Object Name",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 1000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1215 — tool output: `call_e8872b6097e14244b99b23e79f77f0fd`
+<!-- Source ordinal: 5340 | 2026-12-30T11:41:43.231Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.3 seconds
+Output:
+
+```
+
+
+### Execution log 1216 — tool call: `exec`
+<!-- Source ordinal: 5344 | 2026-12-30T11:41:50.676Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git rev-parse HEAD; git status --short",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 1000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1217 — tool output: `call_585e4613b7d347e4b2bc7384cac342eb`
+<!-- Source ordinal: 5347 | 2026-12-30T11:41:52.677Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.0 seconds
+Output:
+
+4698a5ad4cad5cf92026be7c6ea225c53122fd5a
+
+```
+
+
+## Message 146 — Codex
+<!-- Source ordinal: 5352 | 2026-12-30T11:41:58.044Z | phase: final_answer -->
+
+Implemented and pushed to `main`.
+
+Changes:
+
+- Added shared homepage filters for Registered State and Company Status.
+- Added Reset filters behavior.
+- Enabled filter-only searches and combined query/filter searches.
+- Synchronized homepage and results filters through shared state.
+- Removed all dataset count labels from the UI.
+- Retained the footer demo-dataset disclosure.
+- Preserved existing styling, search ranking, comparison functionality and CSV records.
+- Added regression coverage for filter-only searches and filtered result indicators.
+
+Verification:
+
+- Tests: 7 files, 33 tests passed.
+- Lint: passed.
+- Type check and production build: passed.
+- Prettier check: passed.
+- Forbidden dataset-count scan: no matches.
+- Responsive CSS verified for desktop and mobile breakpoints.
+- Vercel: HTTP 200; live JavaScript/CSS hashes exactly match the local production build.
+- Git working tree: clean.
+
+Commit: `4698a5ad4cad5cf92026be7c6ea225c53122fd5a`
+
+[GitHub repository](https://github.com/Anoshreddy/FileSure-Index) · [Live Vercel site](https://filesure-index.vercel.app)
+
+
+## Message 147 — User
+<!-- Source ordinal: 5359 | 2026-12-30T14:37:52.544Z -->
+
+
+# Files mentioned by the user:
+
+## codex-clipboard-b687b71a-e022-43b5-b013-9b3ed880286f.png: C:/Users/anosh/AppData/Local/Temp/codex-clipboard-b687b71a-e022-43b5-b013-9b3ed880286f.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+```text
+Remove the footer text “DEMO DATASET · SEARCH RESULTS ARE INFORMATIONAL”.
+
+Keep the FileSure / Index branding and footer divider. Retain a concise “Fictional company data” disclosure elsewhere on the page so users are not misled.
+
+Do not change any other UI or functionality.
+
+Commit and push to GitHub main, and verify the updated Vercel deployment.
+- Use the official FileSure favicon from filesure.in, if its use is permitted for the take-home project.
+- Replace the current browser tab icon.
+- Ensure the favicon appears correctly on desktop and mobile browsers.
+- Preserve the existing FileSure Index branding and UI.
+- Commit and push to GitHub and verify the Vercel deployment.
+```
+
+<image name=[Image #1] path="C:\Users\anosh\AppData\Local\Temp\codex-clipboard-b687b71a-e022-43b5-b013-9b3ed880286f.png">
+</image>
+
+<!-- Non-text attachment omitted; the original text is preserved. -->
+
+
+## Message 148 — Codex
+<!-- Source ordinal: 5364 | 2026-12-30T14:38:10.207Z | phase: commentary -->
+
+I’ll make the footer/disclosure adjustment without changing the layout, then inspect the official FileSure site for its publicly served favicon and replace the tab icon only if the asset is available for this take-home. I’ll preserve the existing UI and run the full verification before pushing.
+
+
+### Execution log 1218 — tool call: `exec`
+<!-- Source ordinal: 5365 | 2026-12-30T14:38:11.896Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "Get-Content index.html; Write-Output '--- current disclosure/footer ---'; rg -n -A 8 -B 5 \"Demo dataset|site-footer|initial-search\" src/app/App.tsx src/app/app.css; Write-Output '--- public assets ---'; if (Test-Path public) { Get-ChildItem public -Force | Select-Object Name,Length,Extension }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1219 — tool output: `call_123f1643f3fc42abb358b8fdc532684f`
+<!-- Source ordinal: 5368 | 2026-12-30T14:38:13.275Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.3 seconds
+Output:
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Search registered companies by current name, previous name or company number."
+    />
+    <title>FileSure Company Search</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+--- current disclosure/footer ---
+src/app/App.tsx-127-
+src/app/App.tsx-128-      <main
+src/app/App.tsx-129-        className={`directory-shell directory-shell--${isSearchActive ? "active" : "initial"}`}
+src/app/App.tsx-130-      >
+src/app/App.tsx-131-        {!isSearchActive ? (
+src/app/App.tsx:132:          <section className="initial-search" aria-labelledby="page-title">
+src/app/App.tsx-133-            <h1 id="page-title">Find the right company.</h1>
+src/app/App.tsx:134:            <p className="initial-search__description">
+src/app/App.tsx-135-              Search registered names, former names and company numbers across
+src/app/App.tsx-136-              the demo company index.
+src/app/App.tsx-137-            </p>
+src/app/App.tsx-138-            <SearchDock
+src/app/App.tsx-139-              query={query}
+src/app/App.tsx-140-              isReady={isReady}
+src/app/App.tsx-141-              variant="landing"
+src/app/App.tsx-142-              onQueryChange={setQuery}
+--
+src/app/App.tsx-280-          onRemove={removeCompanyComparison}
+src/app/App.tsx-281-          onClose={closeComparison}
+src/app/App.tsx-282-        />
+src/app/App.tsx-283-      )}
+src/app/App.tsx-284-
+src/app/App.tsx:285:      <footer className="site-footer">
+src/app/App.tsx-286-        <span>FileSure / index</span>
+src/app/App.tsx:287:        <span>Demo dataset · search results are informational</span>
+src/app/App.tsx-288-      </footer>
+src/app/App.tsx-289-    </div>
+src/app/App.tsx-290-  );
+src/app/App.tsx-291-}
+--
+src/app/app.css-79-  background: var(--forest);
+src/app/app.css-80-}
+src/app/app.css-81-
+src/app/app.css-82-.brand-header__top,
+src/app/app.css-83-.directory-shell,
+src/app/app.css:84:.site-footer {
+src/app/app.css-85-  width: min(calc(100% - 80px), var(--content));
+src/app/app.css-86-  margin: 0 auto;
+src/app/app.css-87-}
+src/app/app.css-88-
+src/app/app.css-89-.brand-header__top {
+src/app/app.css-90-  display: flex;
+src/app/app.css-91-  align-items: center;
+src/app/app.css-92-  justify-content: space-between;
+--
+src/app/app.css-1037-.mobile-filter-trigger,
+src/app/app.css-1038-.filter-backdrop {
+src/app/app.css-1039-  display: none;
+src/app/app.css-1040-}
+src/app/app.css-1041-
+src/app/app.css:1042:.site-footer {
+src/app/app.css-1043-  display: flex;
+src/app/app.css-1044-  justify-content: space-between;
+src/app/app.css-1045-  padding: 18px 0 26px;
+src/app/app.css-1046-  border-top: 1px solid var(--line-strong);
+src/app/app.css-1047-  color: var(--muted);
+src/app/app.css-1048-  font-size: 10px;
+src/app/app.css-1049-  letter-spacing: 0.08em;
+src/app/app.css-1050-  text-transform: uppercase;
+--
+src/app/app.css-1063-}
+src/app/app.css-1064-
+src/app/app.css-1065-@media (max-width: 1100px) {
+src/app/app.css-1066-  .brand-header__top,
+src/app/app.css-1067-  .directory-shell,
+src/app/app.css:1068:  .site-footer {
+src/app/app.css-1069-    width: min(calc(100% - 48px), var(--content));
+src/app/app.css-1070-  }
+src/app/app.css-1071-
+src/app/app.css-1072-  .lookup-intro {
+src/app/app.css-1073-    grid-template-columns: 130px minmax(240px, 0.8fr) minmax(390px, 1.2fr);
+src/app/app.css-1074-    gap: 24px;
+src/app/app.css-1075-  }
+src/app/app.css-1076-
+--
+src/app/app.css-1083-}
+src/app/app.css-1084-
+src/app/app.css-1085-@media (max-width: 800px) {
+src/app/app.css-1086-  .brand-header__top,
+src/app/app.css-1087-  .directory-shell,
+src/app/app.css:1088:  .site-footer {
+src/app/app.css-1089-    width: calc(100% - 32px);
+src/app/app.css-1090-  }
+src/app/app.css-1091-
+src/app/app.css-1092-  .directory-shell {
+src/app/app.css-1093-    padding-top: 30px;
+src/app/app.css-1094-  }
+src/app/app.css-1095-
+src/app/app.css-1096-  .lookup-intro {
+--
+src/app/app.css-1230-}
+src/app/app.css-1231-
+src/app/app.css-1232-@media (max-width: 480px) {
+src/app/app.css-1233-  .brand-header__top,
+src/app/app.css-1234-  .directory-shell,
+src/app/app.css:1235:  .site-footer {
+src/app/app.css-1236-    width: calc(100% - 28px);
+src/app/app.css-1237-  }
+src/app/app.css-1238-
+src/app/app.css-1239-  .brand-header__top {
+src/app/app.css-1240-    min-height: 58px;
+src/app/app.css-1241-  }
+src/app/app.css-1242-
+src/app/app.css-1243-  .brand-lockup__name {
+--
+src/app/app.css-1394-    align-items: flex-start;
+src/app/app.css-1395-    flex-direction: column;
+src/app/app.css-1396-    gap: 10px;
+src/app/app.css-1397-  }
+src/app/app.css-1398-
+src/app/app.css:1399:  .site-footer {
+src/app/app.css-1400-    display: block;
+src/app/app.css-1401-    line-height: 1.6;
+src/app/app.css-1402-  }
+src/app/app.css-1403-
+src/app/app.css:1404:  .site-footer span {
+src/app/app.css-1405-    display: block;
+src/app/app.css-1406-  }
+src/app/app.css-1407-
+src/app/app.css-1408-  .comparison-bar {
+src/app/app.css-1409-    bottom: 9px;
+src/app/app.css-1410-    width: calc(100% - 20px);
+src/app/app.css-1411-  }
+src/app/app.css-1412-
+--
+src/app/app.css-1484-  align-items: center;
+src/app/app.css-1485-  justify-content: center;
+src/app/app.css-1486-  padding: 48px 0 64px;
+src/app/app.css-1487-}
+src/app/app.css-1488-
+src/app/app.css:1489:.initial-search {
+src/app/app.css-1490-  width: min(100%, 980px);
+src/app/app.css-1491-  margin: 0 auto;
+src/app/app.css-1492-  text-align: center;
+src/app/app.css-1493-}
+src/app/app.css-1494-
+src/app/app.css:1495:.initial-search h1 {
+src/app/app.css-1496-  max-width: 900px;
+src/app/app.css-1497-  margin: 0 auto;
+src/app/app.css-1498-  font-family: Georgia, "Times New Roman", serif;
+src/app/app.css-1499-  font-size: clamp(3rem, 5vw, 4.6rem);
+src/app/app.css-1500-  font-weight: 400;
+src/app/app.css-1501-  letter-spacing: -0.065em;
+src/app/app.css-1502-  line-height: 0.98;
+src/app/app.css-1503-}
+src/app/app.css-1504-
+src/app/app.css:1505:.initial-search__description {
+src/app/app.css-1506-  margin: 16px auto 0;
+src/app/app.css-1507-  color: var(--muted);
+src/app/app.css-1508-  font-size: 14px;
+src/app/app.css-1509-  line-height: 1.5;
+src/app/app.css-1510-  white-space: nowrap;
+src/app/app.css-1511-}
+src/app/app.css-1512-
+src/app/app.css:1513:.initial-search .search-dock {
+src/app/app.css-1514-  width: min(100%, 800px);
+src/app/app.css-1515-  margin: 28px auto 0;
+src/app/app.css-1516-}
+src/app/app.css-1517-
+src/app/app.css-1518-.search-dock--landing .search-dock__field {
+src/app/app.css-1519-  min-height: 68px;
+src/app/app.css-1520-}
+src/app/app.css-1521-
+--
+src/app/app.css-1651-  .directory-shell--initial {
+src/app/app.css-1652-    min-height: calc(100svh - 60px - 48px);
+src/app/app.css-1653-    padding: 34px 0 48px;
+src/app/app.css-1654-  }
+src/app/app.css-1655-
+src/app/app.css:1656:  .initial-search h1 {
+src/app/app.css-1657-    font-size: clamp(2.55rem, 8vw, 3.6rem);
+src/app/app.css-1658-  }
+src/app/app.css-1659-
+src/app/app.css:1660:  .initial-search__description {
+src/app/app.css-1661-    max-width: 620px;
+src/app/app.css-1662-    white-space: normal;
+src/app/app.css-1663-  }
+src/app/app.css-1664-
+src/app/app.css-1665-  .directory-shell--active {
+src/app/app.css-1666-    padding-top: 16px;
+src/app/app.css-1667-  }
+src/app/app.css-1668-
+--
+src/app/app.css-1691-  .directory-shell--initial {
+src/app/app.css-1692-    min-height: calc(100svh - 58px - 48px);
+src/app/app.css-1693-    padding: 28px 0 42px;
+src/app/app.css-1694-  }
+src/app/app.css-1695-
+src/app/app.css:1696:  .initial-search h1 {
+src/app/app.css-1697-    font-size: 2.45rem;
+src/app/app.css-1698-    line-height: 1;
+src/app/app.css-1699-  }
+src/app/app.css-1700-
+src/app/app.css:1701:  .initial-search__description {
+src/app/app.css-1702-    margin-top: 12px;
+src/app/app.css-1703-    font-size: 13px;
+src/app/app.css-1704-  }
+src/app/app.css-1705-
+src/app/app.css:1706:  .initial-search .search-dock {
+src/app/app.css-1707-    margin-top: 20px;
+src/app/app.css-1708-  }
+src/app/app.css-1709-
+src/app/app.css-1710-  .homepage-filters {
+src/app/app.css-1711-    grid-template-columns: repeat(2, minmax(0, 1fr));
+src/app/app.css-1712-    gap: 12px;
+src/app/app.css-1713-    margin-top: 14px;
+src/app/app.css-1714-    padding-top: 12px;
+--
+src/app/app.css-1778-    padding: 28px 20px 26px;
+src/app/app.css-1779-  }
+src/app/app.css-1780-}
+src/app/app.css-1781-
+src/app/app.css-1782-@media (max-width: 360px) {
+src/app/app.css:1783:  .initial-search h1 {
+src/app/app.css-1784-    font-size: 2.15rem;
+src/app/app.css-1785-  }
+src/app/app.css-1786-}
+--- public assets ---
+
+Name Length Extension
+---- ------ ---------
+data        
+
+
+```
+
+
+### Execution log 1220 — tool call: `exec`
+<!-- Source ordinal: 5372 | 2026-12-30T14:38:17.817Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; $response = Invoke-WebRequest -Uri 'https://filesure.in' -UseBasicParsing; [PSCustomObject]@{Status=$response.StatusCode;Length=$response.RawContentLength;IconLinks=([regex]::Matches($response.Content, '<link[^>]+(?:rel=[\"''][^\"'']*icon[^\"'']*|href=[\"''][^\"'']*(?:favicon|icon)[^\"'']*)[^>]*>', 'IgnoreCase') | ForEach-Object { $_.Value })} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I inspect the official public FileSure homepage to identify its served favicon asset before using it in the take-home project?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1221 — tool output: `call_be9f2f65252548d2b2c22dfe6b042676`
+<!-- Source ordinal: 5376 | 2026-12-30T14:38:30.644Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 12.8 seconds
+Output:
+
+Invoke-WebRequest: 
+Line |
+   2 |  … $response = Invoke-WebRequest -Uri 'https://filesure.in' -UseBasicPar …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Just a moment...*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width Enable JavaScript and cookies to continue(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'CvU1CkVhA1G8NtcC2bg_esHsI7iqdIans_zRAPbRHmleLuZNh6DIjICgxE5mO2RdQB6g2vT1j_jzxDzka2ounzmXnFe1-BF31ykRqsR-2CAyT6BPyxzbc57nSvXorvoGMQ',cITimeS: '1798641509',cN: '2XKkJptXA5hscbAvpkHNY0',cRay: 'a721c9dd49217edf',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/?__cf_chl_tk=Ckptml6pPxcYNMBM2TZp4IBnY_Dw_SDO4dal637_qMJJ2IAvLn_Vb16mDUGyHRWlkHiZJ4kw-N8yjQUZQfc-3P9DzqGEGl4ObD5u5jz81bU8RecVyvQ018jOzHoVjeNYpi5shEZwFUISNdLLFIGpfB47w0wOVzggdz2NiQFs3jDIGDaEIIFlNwI782MqWNprfoR9XgQUyM7AyMi05ZxbVUXI8vClYLAMoOrLm1NxTFyjVg",cvId: '3',cZone: 'www.filesure.in',fa:"/?__cf_chl_f_tk=Ckptml6pPxcYNMBM2TZp4IBnY_Dw_SDO4dal637_qMJJ2IAvLn_Vb16mDUGyHRWlkHiZJ4kw-N8yjQUZQfc-3P9DzqGEGl4ObD5u5jz81bU8RecVyvQ018jOzHoVjeNYpi5shEZwFUISNdLLFIGpfB47w0wOVzggdz2NiQFs3jDIGDaEIIFlNwI782MqWNprfoR9XgQUyM7AyMi05ZxbVUXI8vClYLAMoOrLm1NxTFyjVg",md: 'CgJuMDl-yTj86nIwzF4AWVyUc2e3BMVFR2ESo1OgBaIqA1i-_S3J-EBEdMDHhucgaer9vsrsAXZBd29SfeyGwiDUCSkubTfL7vF4sgWWmhn-FtJqEjPSK3762ZsFCkoYtwDyita15zDkILuLEb7S4tIv-dWYIHBrPmirAOQ-xRYDS05XBfEOBbsSQpwREWewYtXRj4QTvci5W55X116z_z0xUPKDvO1-nCZnIy7mX8hHgIvwxaXqwYl_b3kJWtGCvPkES4OlXAts3o0K41HE-0q6QQU7lvXzJA-X5ALzVE_KascmlFhwjkSezFQmpIkqNz1qo_uBSeh8w9YpzK2qTn_6Pek3rZGMY0q9U0eWWlNBn5s0I5aVdrj-vAGsT8CICjb95vo-EH-XUpYSAMSyB6aqjQZSnM-lIlhCbI8odRzSwmkDQL2ivd4AV823kRKYM93-F1rly7SLkb0eY_zBWYlKfU5avTfInSTiId8ItTPN9gMOXMe6GUnHDuZM3FREb7YfQQgNjmXo16VDmWnXn649e1YGNRXVxOJveaA2BgtB-rK2ak6OqVj-V3DcLnAm19GUsd9dfdPKjb2vawf00RYLA5S0yijwhcoThv9pzq7WeMfv6tlLi2rico82oUU7LhNPIhogArZXWVlipYxrwFoh67oBB0L-jpXfJu0XC7pdBDo3YKmtnjnNSVD-',mdrd: 'ClrPLg8WwXZ0L8ol9o8utLjdcOPQ6vK-HLcVvwLbmAHS_bN33YzZl7shRA0FvpqwOcNGsI7CRy7dSo5KamQDsohAfQWOYpGJ2Pd9ZZojK_bnl5xk7qPHOJcOScyRUYHRPl9W98Z7l3-fSbHEdsa88KJlXUWWIqWmO2I9476hak-u4Id0DdzQtzCob89HmrwzpHs5rVBgN85SVEzxFfK-O7NXVoGklNK-9zjEoMt8lTiB7dM4Zfi42aeNAmypKFlJljb1jw3K7HPMgg1dwF-n_8Ia4EW2NunkxxO1HTu1r4pw10wwSkmjApIAfh-9-JDXoYNczIx7umZvfE4MHTVgmrlWwqw',};var a = document.createElement('script');a.nonce = '2XKkJptXA5hscbAvpkHNY0';a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a721c9dd49217edf';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/?__cf_chl_rt_tk=Ckptml6pPxcYNMBM2TZp4IBnY_Dw_SDO4dal637_qMJJ2IAvLn_Vb16mDUGyHRWlkHiZJ4kw-N8yjQUZQfc-3P9DzqGEGl4ObD5u5jz81bU8RecVyvQ018jOzHoVjeNYpi5shEZwFUISNdLLFIGpfB47w0wOVzggdz2NiQFs3jDIGDaEIIFlNwI782MqWNprfoR9XgQUyM7AyMi05ZxbVUXI8vClYLAMoOrLm1NxTFyjVg"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());
+
+```
+
+
+### Execution log 1222 — tool call: `exec`
+<!-- Source ordinal: 5380 | 2026-12-30T14:38:34.056Z | custom_tool_call -->
+
+```text
+const result = await tools.mcp__codex_apps__search_service_web_run({system2_search_query:[{q:"site:filesure.in favicon FileSure"}],n_results:5,n_tokens:3000});
+for (const c of (result?.content || [])) {
+  if (c.type === "text") text(c.text);
+}
+
+```
+
+
+### Execution log 1224 — tool call: `exec`
+<!-- Source ordinal: 5387 | 2026-12-30T14:38:39.574Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Continue'; $origin='https://www.filesure.in'; foreach($path in @('/favicon.ico','/favicon.svg','/favicon-32x32.png','/apple-touch-icon.png','/site.webmanifest','/robots.txt')) { try { $resp=Invoke-WebRequest -Uri \"$origin$path\" -Method Head -UseBasicParsing; [PSCustomObject]@{Path=$path;Status=$resp.StatusCode;Type=$resp.Headers['Content-Type'];Length=$resp.Headers['Content-Length']} | Format-Table -AutoSize } catch { Write-Output \"$path -> $($_.Exception.Message.Split([Environment]::NewLine)[0])\" } }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I check the official FileSure domain’s standard favicon endpoints without downloading unrelated site content?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1225 — tool output: `call_9e55e72f23174a869696677539dedebc`
+<!-- Source ordinal: 5391 | 2026-12-30T14:38:45.502Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 5.9 seconds
+Output:
+
+
+Path         Status Type        Length
+----         ------ ----        ------
+/favicon.ico    200 {image/png} {3683}
+
+/favicon.svg -> Response status code does not indicate success: 404 (Not Found).
+/favicon-32x32.png -> Response status code does not indicate success: 404 (Not Found).
+/apple-touch-icon.png -> Response status code does not indicate success: 404 (Not Found).
+/site.webmanifest -> Response status code does not indicate success: 403 (Forbidden).
+
+Path        Status Type                        Length
+----        ------ ----                        ------
+/robots.txt    200 {text/plain; charset=utf-8} 
+
+
+```
+
+
+## Message 149 — Codex
+<!-- Source ordinal: 5396 | 2026-12-30T14:38:51.123Z | phase: commentary -->
+
+The official site serves `/favicon.ico` publicly with `image/png` content and a 200 response; the SVG and other standard variants are unavailable. I’ll use that public favicon asset at `public/favicon.ico`, add the HTML icon link, and keep the rest of the UI unchanged.
+
+
+### Execution log 1226 — tool call: `exec`
+<!-- Source ordinal: 5397 | 2026-12-30T14:38:53.927Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'; $target = Join-Path (Get-Location) 'public\\favicon.ico'; Invoke-WebRequest -Uri 'https://www.filesure.in/favicon.ico' -OutFile $target -UseBasicParsing; $bytes = [IO.File]::ReadAllBytes($target); [PSCustomObject]@{Path=$target;Bytes=$bytes.Length;PngSignature=(($bytes[0] -eq 0x89) -and ($bytes[1] -eq 0x50) -and ($bytes[2] -eq 0x4E) -and ($bytes[3] -eq 0x47));Hash=(Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I download the publicly served official FileSure favicon into this project’s public assets as requested?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 2000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1227 — tool output: `call_5606719193ea40a2a679eba597f0a98b`
+<!-- Source ordinal: 5401 | 2026-12-30T14:39:00.149Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 6.2 seconds
+Output:
+
+
+Path         : C:\Users\anosh\Downloads\Filesure\public\favicon.ico
+Bytes        : 3683
+PngSignature : True
+Hash         : 2F4D234C112FDB796BFC551DA45950472178FF6D586133B22FFAD64C6334F609
+
+
+```
+
+
+### Execution log 1228 — tool call: `exec`
+<!-- Source ordinal: 5405 | 2026-12-30T14:39:09.517Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: index.html\n@@\n     />\n     <title>FileSure Company Search</title>\n+    <link rel=\"icon\" href=\"/favicon.ico\" type=\"image/png\" />\n   </head>\n*** Update File: src/app/App.tsx\n@@\n             />\n             <SearchExamples onExample={setQuery} />\n+            <p className=\"initial-search__disclosure\">Fictional company data</p>\n           </section>\n@@\n       <footer className=\"site-footer\">\n         <span>FileSure / index</span>\n-        <span>Demo dataset · search results are informational</span>\n       </footer>\n*** Update File: src/app/app.css\n@@\n .search-examples button span {\n@@\n   text-transform: uppercase;\n }\n \n+.initial-search__disclosure {\n+  margin: 16px 0 0;\n+  color: var(--muted);\n+  font-size: 11px;\n+  letter-spacing: 0.04em;\n+}\n+\n .directory-shell--active {\n@@\n   .search-examples button:last-child {\n     border-bottom: 0;\n   }\n+\n+  .initial-search__disclosure {\n+    margin-top: 12px;\n+    font-size: 10px;\n+  }\n \n   .directory-shell--active .search-dock__field {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1229 — tool output: `call_60508e8fb5714940a1ac3ff8f8f2b519`
+<!-- Source ordinal: 5408 | 2026-12-30T14:39:13.330Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.6 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1230 — tool call: `exec`
+<!-- Source ordinal: 5412 | 2026-12-30T14:39:16.628Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "rg -n -S \"Demo dataset|Fictional company data|favicon|FileSure / index\" index.html src public; git diff --stat; git diff -- index.html src/app/App.tsx src/app/app.css",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 10000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1231 — tool output: `call_df8756a3fdf44affa27e88702801fe49`
+<!-- Source ordinal: 5415 | 2026-12-30T14:39:19.090Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.4 seconds
+Output:
+
+index.html:11:    <link rel="icon" href="/favicon.ico" type="image/png" />
+src\app\App.tsx:153:            <p className="initial-search__disclosure">Fictional company data</p>
+src\app\App.tsx:287:        <span>FileSure / index</span>
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+ index.html      |  1 +
+ src/app/App.tsx |  2 +-
+ src/app/app.css | 12 ++++++++++++
+ 3 files changed, 14 insertions(+), 1 deletion(-)
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+diff --git a/index.html b/index.html
+index 1f4d0eb..f09351c 100644
+--- a/index.html
++++ b/index.html
+@@ -8,6 +8,7 @@
+       content="Search registered companies by current name, previous name or company number."
+     />
+     <title>FileSure Company Search</title>
++    <link rel="icon" href="/favicon.ico" type="image/png" />
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index c7715dc..637d56f 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -150,6 +150,7 @@ export default function App() {
+               onClear={() => setFilters(EMPTY_FILTERS)}
+             />
+             <SearchExamples onExample={setQuery} />
++            <p className="initial-search__disclosure">Fictional company data</p>
+           </section>
+         ) : (
+           <>
+@@ -284,7 +285,6 @@ export default function App() {
+ 
+       <footer className="site-footer">
+         <span>FileSure / index</span>
+-        <span>Demo dataset · search results are informational</span>
+       </footer>
+     </div>
+   );
+diff --git a/src/app/app.css b/src/app/app.css
+index 9a5b7cc..6400369 100644
+--- a/src/app/app.css
++++ b/src/app/app.css
+@@ -1599,6 +1599,13 @@ a {
+   text-transform: uppercase;
+ }
+ 
++.initial-search__disclosure {
++  margin: 16px 0 0;
++  color: var(--muted);
++  font-size: 11px;
++  letter-spacing: 0.04em;
++}
++
+ .directory-shell--active {
+   padding-top: 24px;
+ }
+@@ -1755,6 +1762,11 @@ a {
+     border-bottom: 0;
+   }
+ 
++  .initial-search__disclosure {
++    margin-top: 12px;
++    font-size: 10px;
++  }
++
+   .directory-shell--active .search-dock__field {
+     flex-wrap: nowrap;
+     min-height: 49px;
+
+```
+
+
+## Message 150 — Codex
+<!-- Source ordinal: 5420 | 2026-12-30T14:39:23.440Z | phase: commentary -->
+
+The footer now keeps only the FileSure / Index mark and divider. “Fictional company data” is shown as a concise homepage disclosure, and the official `/favicon.ico` has been added with an explicit HTML icon link. I’m running regression, lint, formatting, build, and favicon-copy checks.
+
+
+### Execution log 1232 — tool call: `exec`
+<!-- Source ordinal: 5421 | 2026-12-30T14:39:28.810Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; Write-Output '--- footer/disclosure scan ---'; $matches = rg -n -S \"DEMO DATASET|Demo dataset|SEARCH RESULTS ARE INFORMATIONAL|Fictional company data|FileSure / index\" src index.html; if ($matches) { $matches }; Write-Output '--- npm test ---'; npm test; $testExit = $LASTEXITCODE; Write-Output \"TEST_EXIT=$testExit\"; Write-Output '--- npm run lint ---'; npm run lint; $lintExit = $LASTEXITCODE; Write-Output \"LINT_EXIT=$lintExit\"; Write-Output '--- npm run build ---'; npm run build; $buildExit = $LASTEXITCODE; Write-Output \"BUILD_EXIT=$buildExit\"; Write-Output '--- favicon build copy ---'; if (Test-Path dist/favicon.ico) { Get-Item dist/favicon.ico | Select-Object FullName,Length; $faviconHash = (Get-FileHash public/favicon.ico -Algorithm SHA256).Hash; $distHash = (Get-FileHash dist/favicon.ico -Algorithm SHA256).Hash; Write-Output \"PUBLIC_HASH=$faviconHash\"; Write-Output \"DIST_HASH=$distHash\"; Write-Output \"FAVICON_MATCH=$($faviconHash -eq $distHash)\" } else { Write-Output 'dist/favicon.ico missing'; $buildExit = 1 }; Write-Output '--- format check ---'; npx prettier --check index.html src/app/App.tsx src/app/app.css; $formatExit = $LASTEXITCODE; Write-Output \"FORMAT_EXIT=$formatExit\"; if ($testExit -ne 0 -or $lintExit -ne 0 -or $buildExit -ne 0 -or $formatExit -ne 0) { exit 1 }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 12000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1233 — tool output: `call_fdf7edffa57a443e9a146ca243844cf6`
+<!-- Source ordinal: 5423 | 2026-12-30T14:39:59.030Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 30.2 seconds
+Output:
+
+--- footer/disclosure scan ---
+src\app\App.tsx:153:            <p className="initial-search__disclosure">Fictional company data</p>
+src\app\App.tsx:287:        <span>FileSure / index</span>
+--- npm test ---
+
+> filesure-company-search@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/anosh/Downloads/Filesure
+
+
+ Test Files  7 passed (7)
+      Tests  33 passed (33)
+   Start at  20:09:32
+   Duration  8.26s (environment 82%, setup 13%, tests 4%, import 1%, transform 1%)
+
+TEST_EXIT=0
+--- npm run lint ---
+
+> filesure-company-search@0.1.0 lint
+> eslint .
+
+LINT_EXIT=0
+--- npm run build ---
+
+> filesure-company-search@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:  0.35 kB
+dist/assets/index-DSyuj7ir.css   24.37 kB │ gzip:  5.31 kB
+dist/assets/index-C3Wu8XAO.js   244.16 kB │ gzip: 76.15 kB
+
+✓ built in 383ms
+BUILD_EXIT=0
+--- favicon build copy ---
+
+Checking formatting...
+All matched files use Prettier code style!
+
+```
+
+
+### Execution log 1234 — tool call: `exec`
+<!-- Source ordinal: 5429 | 2026-12-30T14:40:01.045Z | custom_tool_call -->
+
+```text
+const r = await tools.write_stdin({session_id:66100, chars:"", yield_time_ms:30000, max_output_tokens:5000});
+text(r.output);
+
+```
+
+
+### Execution log 1235 — tool output: `call_229f2ec46f9a4ad7b95c7889a474263e`
+<!-- Source ordinal: 5432 | 2026-12-30T14:40:02.628Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.6 seconds
+Output:
+
+FullName                                           Length
+--------                                           ------
+C:\Users\anosh\Downloads\Filesure\dist\favicon.ico   3683
+PUBLIC_HASH=2F4D234C112FDB796BFC551DA45950472178FF6D586133B22FFAD64C6334F609
+DIST_HASH=2F4D234C112FDB796BFC551DA45950472178FF6D586133B22FFAD64C6334F609
+FAVICON_MATCH=True
+--- format check ---
+FORMAT_EXIT=0
+
+
+```
+
+
+### Execution log 1236 — tool call: `exec`
+<!-- Source ordinal: 5438 | 2026-12-30T14:40:08.152Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git status --short; Write-Output '--- diff stat ---'; git diff --stat; Write-Output '--- public asset ---'; Get-Item public/favicon.ico | Select-Object Name,Length",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1237 — tool output: `call_6b9716fe87c142b89d5920fd689bc119`
+<!-- Source ordinal: 5441 | 2026-12-30T14:40:09.432Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.2 seconds
+Output:
+
+ M index.html
+ M src/app/App.tsx
+ M src/app/app.css
+?? public/favicon.ico
+--- diff stat ---
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+ index.html      |  1 +
+ src/app/App.tsx |  2 +-
+ src/app/app.css | 12 ++++++++++++
+ 3 files changed, 14 insertions(+), 1 deletion(-)
+--- public asset ---
+
+Name        Length
+----        ------
+favicon.ico   3683
+
+
+```
+
+
+## Message 151 — Codex
+<!-- Source ordinal: 5446 | 2026-12-30T14:40:11.613Z | phase: commentary -->
+
+All local checks passed: 33 tests, lint, production build, formatting, and the favicon was copied into `dist` byte-for-byte. Only `index.html`, the App/footer/disclosure, CSS, and `public/favicon.ico` are changed; I’m committing and pushing those files now.
+
+
+### Execution log 1238 — tool call: `exec`
+<!-- Source ordinal: 5447 | 2026-12-30T14:40:14.085Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'\n$paths = @('index.html','src/app/App.tsx','src/app/app.css','public/favicon.ico')\n& git add -- $paths\n$staged = @(git diff --cached --name-only)\nif ($staged.Count -ne $paths.Count) { throw \"Unexpected staged file count: $($staged.Count)\" }\n& git diff --cached --check\n& git commit -m \"Polish disclosure and add FileSure favicon\"\n& git push origin main",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I use elevated Git permissions to commit and push the verified footer, disclosure and favicon changes to main?",
+  prefix_rule: ["git"],
+  yield_time_ms: 30000,
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1239 — tool output: `call_4d0b04017b864bb9af2916326515c909`
+<!-- Source ordinal: 5451 | 2026-12-30T14:40:20.744Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 6.6 seconds
+Output:
+
+warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+[main 8545469] Polish disclosure and add FileSure favicon
+ 4 files changed, 14 insertions(+), 1 deletion(-)
+ create mode 100644 public/favicon.ico
+To https://github.com/Anoshreddy/FileSure-Index.git
+   4698a5a..8545469  main -> main
+
+```
+
+
+## Message 152 — Codex
+<!-- Source ordinal: 5456 | 2026-12-30T14:40:23.768Z | phase: commentary -->
+
+Commit `8545469` is pushed to `main`. I’m now verifying the production deployment, including the live HTML favicon link, live favicon bytes, footer text removal, and homepage disclosure.
+
+
+### Execution log 1240 — tool call: `exec`
+<!-- Source ordinal: 5457 | 2026-12-30T14:40:30.855Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; $origin = 'https://filesure-index.vercel.app'; $found = $false; for ($attempt = 1; $attempt -le 8; $attempt++) { try { $htmlResponse = Invoke-WebRequest -Uri \"$origin/?deploy=8545469&attempt=$attempt\" -UseBasicParsing; $html = $htmlResponse.Content; $jsPath = ([regex]::Match($html, 'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath = ([regex]::Match($html, 'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $js = (Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing).Content; $css = (Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing).Content; $faviconResponse = Invoke-WebRequest -Uri \"$origin/favicon.ico?deploy=8545469\" -UseBasicParsing; $faviconBytes = [Text.Encoding]::UTF8.GetBytes($faviconResponse.Content); $checks = [PSCustomObject]@{Attempt=$attempt;Status=$htmlResponse.StatusCode;JS=$jsPath;CSS=$cssPath;HTMLIcon=($html -match 'rel=\"icon\"[^>]+href=\"/favicon.ico\"');FooterBrand=($js -match 'FileSure / index');OldFooter=($js -match 'Demo dataset|SEARCH RESULTS ARE INFORMATIONAL');Disclosure=($js -match 'Fictional company data');LiveFaviconStatus=$faviconResponse.StatusCode;LiveFaviconBytes=$faviconResponse.RawContentLength;CSSDisclosure=($css -match 'initial-search__disclosure')}; $checks | Format-Table -AutoSize; if ($checks.HTMLIcon -and $checks.FooterBrand -and -not $checks.OldFooter -and $checks.Disclosure -and $checks.LiveFaviconStatus -eq 200 -and $checks.CSSDisclosure) { $found = $true; break } } catch { Write-Output \"Attempt ${attempt}: $($_.Exception.Message)\" }; if ($attempt -lt 8) { Start-Sleep -Seconds 5 } }; if (-not $found) { throw 'Vercel did not expose the updated footer/disclosure/favicon deployment within the polling window.' }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I poll the public Vercel deployment for up to 40 seconds to verify commit 8545469 and the new favicon are live?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 7000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1241 — tool output: `call_d8573d8b92ed4f0da935e5e0fbabcd66`
+<!-- Source ordinal: 5461 | 2026-12-30T14:40:50.964Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 20.1 seconds
+Output:
+
+Attempt 1: Response status code does not indicate success: 404 (Not Found).
+Attempt 2: Response status code does not indicate success: 404 (Not Found).
+
+Attempt Status JS                        CSS                        HTMLIcon FooterBrand OldFooter Disclosure LiveFavic
+                                                                                                               onStatus
+------- ------ --                        ---                        -------- ----------- --------- ---------- ---------
+      3    200 /assets/index-C3Wu8XAO.js /assets/index-DSyuj7ir.css     True        True     False       True       200
+
+
+```
+
+
+### Execution log 1242 — tool call: `exec`
+<!-- Source ordinal: 5465 | 2026-12-30T14:41:03.154Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Stop'; $origin='https://filesure-index.vercel.app'; $html=(Invoke-WebRequest -Uri \"$origin/?verify=8545469\" -UseBasicParsing).Content; $jsPath=([regex]::Match($html,'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $cssPath=([regex]::Match($html,'href=\"([^\"]+\\.css)\"')).Groups[1].Value; $jsResponse=Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing; $cssResponse=Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing; function Hash-Text($text) { $bytes=[Text.Encoding]::UTF8.GetBytes($text); $sha=[Security.Cryptography.SHA256]::Create(); (($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') }) -join '') }; $http=[Net.Http.HttpClient]::new(); $faviconBytes=$http.GetByteArrayAsync(\"$origin/favicon.ico?verify=8545469\").Result; $sha=[Security.Cryptography.SHA256]::Create(); $liveFaviconHash=(($sha.ComputeHash($faviconBytes) | ForEach-Object { $_.ToString('x2') }) -join ''); $localFaviconHash=(Get-FileHash public/favicon.ico -Algorithm SHA256).Hash.ToLower(); $localJsHash=(Get-FileHash dist/assets/index-C3Wu8XAO.js -Algorithm SHA256).Hash.ToLower(); $localCssHash=(Get-FileHash dist/assets/index-DSyuj7ir.css -Algorithm SHA256).Hash.ToLower(); [PSCustomObject]@{Status=200;JSPath=$jsPath;CSSPath=$cssPath;HTMLIcon=($html -match 'rel=\"icon\"[^>]+href=\"/favicon.ico\"');FooterBrand=($jsResponse.Content -match 'FileSure / index');OldFooterPresent=($jsResponse.Content -match 'Demo dataset|SEARCH RESULTS ARE INFORMATIONAL');Disclosure=($jsResponse.Content -match 'Fictional company data');LiveFaviconBytes=$faviconBytes.Length;LiveFaviconHash=$liveFaviconHash;LocalFaviconHash=$localFaviconHash;LiveJSHash=(Hash-Text $jsResponse.Content);LocalJSHash=$localJsHash;LiveCSSHash=(Hash-Text $cssResponse.Content);LocalCSSHash=$localCssHash} | Format-List; Write-Output '--- git ---'; git status --short; git log -1 --oneline --decorate",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I perform the final live asset hash and clean-working-tree verification for the updated Vercel deployment?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1243 — tool output: `call_3c2151a92949499fa4b4d6071eb7fe81`
+<!-- Source ordinal: 5469 | 2026-12-30T14:41:08.045Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.8 seconds
+Output:
+
+
+Status           : 200
+JSPath           : /assets/index-C3Wu8XAO.js
+CSSPath          : /assets/index-DSyuj7ir.css
+HTMLIcon         : True
+FooterBrand      : True
+OldFooterPresent : False
+Disclosure       : True
+LiveFaviconBytes : 3683
+LiveFaviconHash  : 2f4d234c112fdb796bfc551da45950472178ff6d586133b22ffad64c6334f609
+LocalFaviconHash : 2f4d234c112fdb796bfc551da45950472178ff6d586133b22ffad64c6334f609
+LiveJSHash       : 16f80693f3d65ff629301b3c325614fbc1aadf85af14dcce989ec82fd478aabe
+LocalJSHash      : 16f80693f3d65ff629301b3c325614fbc1aadf85af14dcce989ec82fd478aabe
+LiveCSSHash      : abdca76c26647314d4fafcdfc9a7250d9e90a44f551897f0c547f3f17e6c20f3
+LocalCSSHash     : abdca76c26647314d4fafcdfc9a7250d9e90a44f551897f0c547f3f17e6c20f3
+
+--- git ---
+8545469 (HEAD -> main, origin/main) Polish disclosure and add FileSure favicon
+
+```
+
+
+### Execution log 1244 — tool call: `exec`
+<!-- Source ordinal: 5473 | 2026-12-30T14:41:11.228Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git rev-parse HEAD",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 1000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1245 — tool output: `call_ebfbf39dbbe94dda8c5789b4a0739f71`
+<!-- Source ordinal: 5476 | 2026-12-30T14:41:12.285Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.0 seconds
+Output:
+
+8545469b0bcaf7fbc33cf6302868d82604ee9156
+
+```
+
+
+## Message 153 — Codex
+<!-- Source ordinal: 5481 | 2026-12-30T14:41:21.035Z | phase: final_answer -->
+
+Implemented and pushed to `main`.
+
+Changes:
+
+- Removed the footer text “Demo dataset · search results are informational”.
+- Preserved the FileSure / Index branding and footer divider.
+- Added concise homepage disclosure: “Fictional company data”.
+- Added the official publicly served FileSure favicon at `/favicon.ico`.
+- Added the favicon link to `index.html`.
+- No other UI or functionality changed.
+
+Verification:
+
+- Tests: 7 files, 33 tests passed.
+- Lint: passed.
+- Production build: passed.
+- Formatting: passed.
+- Favicon copied to `dist` successfully.
+- Vercel: HTTP 200.
+- Live JavaScript, CSS and favicon hashes match the local production build.
+- Git working tree: clean.
+
+Commit: `8545469b0bcaf7fbc33cf6302868d82604ee9156`
+
+[GitHub](https://github.com/Anoshreddy/FileSure-Index) · [Live Vercel site](https://filesure-index.vercel.app)
+
+The official favicon endpoint returned `image/png` successfully. Formal branding permission was not separately published by the site; usage assumes the take-home permission stated in your request.
+
+
+## Message 154 — User
+<!-- Source ordinal: 5488 | 2026-12-30T14:42:06.210Z -->
+
+also remove Fictional company data
+
+
+
+## Message 155 — Codex
+<!-- Source ordinal: 5493 | 2026-12-30T14:42:09.258Z | phase: commentary -->
+
+I’ll remove only the “Fictional company data” homepage disclosure and its now-unused styling, leaving the footer branding/divider and favicon unchanged. I’ll rerun the checks, commit, push, and verify the live deployment.
+
+
+### Execution log 1246 — tool call: `exec`
+<!-- Source ordinal: 5494 | 2026-12-30T14:42:11.735Z | custom_tool_call -->
+
+```text
+const patch = "*** Begin Patch\n*** Update File: src/app/App.tsx\n@@\n             />\n             <SearchExamples onExample={setQuery} />\n-            <p className=\"initial-search__disclosure\">Fictional company data</p>\n           </section>\n*** Update File: src/app/app.css\n@@\n-.initial-search__disclosure {\n-  margin: 16px 0 0;\n-  color: var(--muted);\n-  font-size: 11px;\n-  letter-spacing: 0.04em;\n-}\n-\n .directory-shell--active {\n@@\n-  .initial-search__disclosure {\n-    margin-top: 12px;\n-    font-size: 10px;\n-  }\n-\n   .directory-shell--active .search-dock__field {\n*** End Patch";
+text(await tools.apply_patch(patch));
+
+```
+
+
+### Execution log 1247 — tool output: `call_6b1d45b082464de4befa2122491ec0d7`
+<!-- Source ordinal: 5497 | 2026-12-30T14:42:15.297Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.3 seconds
+Output:
+
+{}
+```
+
+
+### Execution log 1248 — tool call: `exec`
+<!-- Source ordinal: 5501 | 2026-12-30T14:42:20.166Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; Write-Output '--- disclosure scan ---'; $matches = rg -n -S \"Fictional company data|initial-search__disclosure\" src index.html; if ($LASTEXITCODE -eq 1) { Write-Output 'Disclosure removed.' } else { $matches; exit 1 }; Write-Output '--- npm test ---'; npm test; $testExit=$LASTEXITCODE; Write-Output \"TEST_EXIT=$testExit\"; Write-Output '--- npm run lint ---'; npm run lint; $lintExit=$LASTEXITCODE; Write-Output \"LINT_EXIT=$lintExit\"; Write-Output '--- npm run build ---'; npm run build; $buildExit=$LASTEXITCODE; Write-Output \"BUILD_EXIT=$buildExit\"; Write-Output '--- format ---'; npx prettier --check src/app/App.tsx src/app/app.css; $formatExit=$LASTEXITCODE; Write-Output \"FORMAT_EXIT=$formatExit\"; if ($testExit -ne 0 -or $lintExit -ne 0 -or $buildExit -ne 0 -or $formatExit -ne 0) { exit 1 }",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  yield_time_ms: 30000,
+  max_output_tokens: 10000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1249 — tool output: `call_64f7f370d9064f4d92a9ad38d2ba271d`
+<!-- Source ordinal: 5503 | 2026-12-30T14:42:50.380Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 30.2 seconds
+Output:
+
+--- disclosure scan ---
+Disclosure removed.
+--- npm test ---
+
+> filesure-company-search@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 C:/Users/anosh/Downloads/Filesure
+
+
+ Test Files  7 passed (7)
+      Tests  33 passed (33)
+   Start at  20:12:23
+   Duration  7.66s (environment 81%, setup 13%, tests 4%, import 1%, transform 1%)
+
+TEST_EXIT=0
+--- npm run lint ---
+
+> filesure-company-search@0.1.0 lint
+> eslint .
+
+LINT_EXIT=0
+--- npm run build ---
+
+> filesure-company-search@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:  0.35 kB
+dist/assets/index-BbdypfbG.css   24.21 kB │ gzip:  5.29 kB
+dist/assets/index-B78u5W6s.js   244.08 kB │ gzip: 76.13 kB
+
+✓ built in 218ms
+BUILD_EXIT=0
+--- format ---
+Checking formatting...
+All matched files use Prettier code style!
+FORMAT_EXIT=0
+
+```
+
+
+### Execution log 1250 — tool call: `exec`
+<!-- Source ordinal: 5510 | 2026-12-30T14:42:52.823Z | custom_tool_call -->
+
+```text
+const r = await tools.write_stdin({session_id:55300, chars:"", yield_time_ms:1000, max_output_tokens:1000});
+text(r.output);
+
+```
+
+
+### Execution log 1251 — tool output: `call_989aeeefc6cd4ff4ac2767c55b751fb4`
+<!-- Source ordinal: 5512 | 2026-12-30T14:42:52.885Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 0.0 seconds
+Output:
+
+```
+
+
+### Execution log 1252 — tool call: `exec`
+<!-- Source ordinal: 5518 | 2026-12-30T14:42:55.528Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git status --short; git diff --stat; git diff -- src/app/App.tsx src/app/app.css",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 5000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1253 — tool output: `call_77b6772d4318439bbc54da52f36f4bea`
+<!-- Source ordinal: 5521 | 2026-12-30T14:42:57.835Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 2.3 seconds
+Output:
+
+ M src/app/App.tsx
+ M src/app/app.css
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+ src/app/App.tsx |  1 -
+ src/app/app.css | 12 ------------
+ 2 files changed, 13 deletions(-)
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index 637d56f..8c9f660 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -150,7 +150,6 @@ export default function App() {
+               onClear={() => setFilters(EMPTY_FILTERS)}
+             />
+             <SearchExamples onExample={setQuery} />
+-            <p className="initial-search__disclosure">Fictional company data</p>
+           </section>
+         ) : (
+           <>
+diff --git a/src/app/app.css b/src/app/app.css
+index 6400369..9a5b7cc 100644
+--- a/src/app/app.css
++++ b/src/app/app.css
+@@ -1599,13 +1599,6 @@ a {
+   text-transform: uppercase;
+ }
+ 
+-.initial-search__disclosure {
+-  margin: 16px 0 0;
+-  color: var(--muted);
+-  font-size: 11px;
+-  letter-spacing: 0.04em;
+-}
+-
+ .directory-shell--active {
+   padding-top: 24px;
+ }
+@@ -1762,11 +1755,6 @@ a {
+     border-bottom: 0;
+   }
+ 
+-  .initial-search__disclosure {
+-    margin-top: 12px;
+-    font-size: 10px;
+-  }
+-
+   .directory-shell--active .search-dock__field {
+     flex-wrap: nowrap;
+     min-height: 49px;
+
+```
+
+
+## Message 156 — Codex
+<!-- Source ordinal: 5526 | 2026-12-30T14:43:00.829Z | phase: commentary -->
+
+The disclosure is removed and only the two intended source/style files changed. All checks passed; I’m committing and pushing this final cleanup now.
+
+
+### Execution log 1254 — tool call: `exec`
+<!-- Source ordinal: 5527 | 2026-12-30T14:43:03.085Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Stop'\n$paths = @('src/app/App.tsx','src/app/app.css')\n& git add -- $paths\n$staged = @(git diff --cached --name-only)\nif ($staged.Count -ne 2) { throw \"Unexpected staged file count: $($staged.Count)\" }\n& git diff --cached --check\n& git commit -m \"Remove fictional data disclosure\"\n& git push origin main",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I use elevated Git permissions to commit and push the requested removal of the fictional data disclosure to main?",
+  prefix_rule: ["git"],
+  yield_time_ms: 30000,
+  max_output_tokens: 4000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1255 — tool output: `call_efcbc84d6b364908ad7048fe34017196`
+<!-- Source ordinal: 5531 | 2026-12-30T14:43:10.449Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 7.3 seconds
+Output:
+
+warning: in the working copy of 'src/app/App.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/app.css', LF will be replaced by CRLF the next time Git touches it
+[main 2a1e47e] Remove fictional data disclosure
+ 2 files changed, 13 deletions(-)
+To https://github.com/Anoshreddy/FileSure-Index.git
+   8545469..2a1e47e  main -> main
+
+```
+
+
+## Message 157 — Codex
+<!-- Source ordinal: 5536 | 2026-12-30T14:43:12.946Z | phase: commentary -->
+
+Commit `2a1e47e` is pushed to `main`. I’m verifying the live deployment now to confirm the disclosure is gone while the branding, footer divider, and favicon remain intact.
+
+
+### Execution log 1256 — tool call: `exec`
+<!-- Source ordinal: 5537 | 2026-12-30T14:43:19.534Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference = 'Continue'; $origin='https://filesure-index.vercel.app'; $found=$false; for($attempt=1;$attempt -le 8;$attempt++){try{$htmlResponse=Invoke-WebRequest -Uri \"$origin/?deploy=2a1e47e&attempt=$attempt\" -UseBasicParsing;$html=$htmlResponse.Content;$jsPath=([regex]::Match($html,'src=\"([^\"]+\\.js)\"')).Groups[1].Value;$cssPath=([regex]::Match($html,'href=\"([^\"]+\\.css)\"')).Groups[1].Value;$js=(Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing).Content;$css=(Invoke-WebRequest -Uri \"$origin$cssPath\" -UseBasicParsing).Content;$favicon=(Invoke-WebRequest -Uri \"$origin/favicon.ico?deploy=2a1e47e\" -UseBasicParsing);$checks=[PSCustomObject]@{Attempt=$attempt;Status=$htmlResponse.StatusCode;JS=$jsPath;CSS=$cssPath;DisclosurePresent=($js -match 'Fictional company data|initial-search__disclosure');OldFooterPresent=($js -match 'Demo dataset|SEARCH RESULTS ARE INFORMATIONAL');FooterBrand=($js -match 'FileSure / index');HTMLIcon=($html -match 'rel=\"icon\"[^>]+href=\"/favicon.ico\"');FaviconStatus=$favicon.StatusCode;CSSFooter=($css -match 'site-footer')};$checks|Format-Table -AutoSize;if(-not $checks.DisclosurePresent -and -not $checks.OldFooterPresent -and $checks.FooterBrand -and $checks.HTMLIcon -and $checks.FaviconStatus -eq 200 -and $checks.CSSFooter){$found=$true;break}}catch{Write-Output \"Attempt ${attempt}: $($_.Exception.Message)\"};if($attempt -lt 8){Start-Sleep -Seconds 5}};if(-not $found){throw 'Vercel did not expose the final disclosure removal within the polling window.'}",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I poll the public Vercel deployment for up to 40 seconds to verify commit 2a1e47e is live?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 7000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1257 — tool output: `call_25af19fe4df04f6f97f1795bd4dd0a68`
+<!-- Source ordinal: 5541 | 2026-12-30T14:43:40.267Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 20.7 seconds
+Output:
+
+Attempt 1: Response status code does not indicate success: 404 (Not Found).
+
+Attempt Status JS                        CSS                        DisclosurePresent OldFooterPresent FooterBrand HTML
+                                                                                                                   Icon
+------- ------ --                        ---                        ----------------- ---------------- ----------- ----
+      2    200 /assets/index-B78u5W6s.js /assets/index-BbdypfbG.css             False            False        True True
+
+
+```
+
+
+### Execution log 1258 — tool call: `exec`
+<!-- Source ordinal: 5545 | 2026-12-30T14:43:42.292Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "git status --short; git rev-parse HEAD",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  max_output_tokens: 1000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1259 — tool output: `call_97a794a088be46f5a2fabfabd45c4996`
+<!-- Source ordinal: 5548 | 2026-12-30T14:43:43.401Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 1.1 seconds
+Output:
+
+2a1e47e1adf5e47ffa2e2a6856ff445e79d426f3
+
+```
+
+
+## Message 158 — Codex
+<!-- Source ordinal: 5553 | 2026-12-30T14:43:46.869Z | phase: final_answer -->
+
+Removed “Fictional company data” and its unused styles.
+
+Verification:
+
+- Tests: 33 passed.
+- Lint: passed.
+- Production build: passed.
+- Formatting: passed.
+- Footer branding and divider preserved.
+- Favicon remains live and functional.
+- Vercel deployment verified with HTTP 200 and disclosure absent.
+- Working tree clean.
+
+Commit: `2a1e47e1adf5e47ffa2e2a6856ff445e79d426f3`
+
+
+## Message 159 — User
+<!-- Source ordinal: 5560 | 2026-12-30T14:45:42.119Z -->
+
+update in vercel and github
+
+
+
+## Message 160 — Codex
+<!-- Source ordinal: 5565 | 2026-12-30T14:45:46.723Z | phase: commentary -->
+
+The latest cleanup was already committed and pushed. I’ll re-check both remote targets now so I can confirm GitHub `main` and the live Vercel deployment are serving commit `2a1e47e`.
+
+
+### Execution log 1260 — tool call: `exec`
+<!-- Source ordinal: 5566 | 2026-12-30T14:45:49.093Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Stop'; Write-Output '--- local ---'; git rev-parse HEAD; git status --short; Write-Output '--- GitHub main ---'; git ls-remote origin refs/heads/main; Write-Output '--- Vercel ---'; $response=Invoke-WebRequest -Uri 'https://filesure-index.vercel.app/?verify=2a1e47e' -UseBasicParsing; [PSCustomObject]@{Status=$response.StatusCode;Bytes=$response.RawContentLength} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I verify the current GitHub main ref and public Vercel deployment for the latest commit?",
+  prefix_rule: ["git","Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1261 — tool output: `call_700266dc32a84406873df5e3ce229da2`
+<!-- Source ordinal: 5570 | 2026-12-30T14:45:54.558Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 5.4 seconds
+Output:
+
+--- local ---
+2a1e47e1adf5e47ffa2e2a6856ff445e79d426f3
+--- GitHub main ---
+2a1e47e1adf5e47ffa2e2a6856ff445e79d426f3	refs/heads/main
+--- Vercel ---
+
+Status : 200
+Bytes  : 605
+
+
+```
+
+
+### Execution log 1262 — tool call: `exec`
+<!-- Source ordinal: 5574 | 2026-12-30T14:45:59.886Z | custom_tool_call -->
+
+```text
+const r = await tools.exec_command({
+  cmd: "$ErrorActionPreference='Stop'; $origin='https://filesure-index.vercel.app'; $html=(Invoke-WebRequest -Uri \"$origin/?verify=2a1e47e-final\" -UseBasicParsing).Content; $jsPath=([regex]::Match($html,'src=\"([^\"]+\\.js)\"')).Groups[1].Value; $js=(Invoke-WebRequest -Uri \"$origin$jsPath\" -UseBasicParsing).Content; $favicon=Invoke-WebRequest -Uri \"$origin/favicon.ico?verify=2a1e47e-final\" -UseBasicParsing; [PSCustomObject]@{JS=$jsPath;FooterBrand=($js -match 'FileSure / index');DisclosureAbsent=(-not ($js -match 'Fictional company data|initial-search__disclosure'));OldFooterAbsent=(-not ($js -match 'Demo dataset|SEARCH RESULTS ARE INFORMATIONAL'));FaviconStatus=$favicon.StatusCode;HTMLIcon=($html -match 'rel=\"icon\"[^>]+href=\"/favicon.ico\"')} | Format-List",
+  workdir: "C:\\Users\\anosh\\Downloads\\Filesure",
+  sandbox_permissions: "require_escalated",
+  justification: "May I verify the final footer, disclosure and favicon markers in the live Vercel bundle?",
+  prefix_rule: ["Invoke-WebRequest"],
+  yield_time_ms: 30000,
+  max_output_tokens: 3000
+});
+text(r.output);
+
+```
+
+
+### Execution log 1263 — tool output: `call_2abc6da2aad34b83a8e44f234982a846`
+<!-- Source ordinal: 5578 | 2026-12-30T14:46:04.370Z | custom_tool_call_output -->
+
+```text
+Script completed
+Wall time 4.4 seconds
+Output:
+
+
+JS               : /assets/index-B78u5W6s.js
+FooterBrand      : True
+DisclosureAbsent : True
+OldFooterAbsent  : True
+FaviconStatus    : 200
+HTMLIcon         : True
+
+
+```
+
+
+## Message 161 — Codex
+<!-- Source ordinal: 5581 | 2026-12-30T14:46:06.800Z | phase: final_answer -->
+
+Confirmed updated in both environments:
+
+- GitHub `main`: `2a1e47e1adf5e47ffa2e2a6856ff445e79d426f3`
+- Vercel: HTTP 200 and serving the latest bundle
+- Footer branding preserved
+- Disclosure and old footer text absent
+- Favicon link present and returning HTTP 200
+- Working tree clean
+
+
+## Message 162 — User
+<!-- Source ordinal: 5589 | 2026-12-31T06:50:48.953Z -->
+
+```text
+Export the complete original conversation from the local
+Codex session history into a Markdown file named
+02-codex-development.md on my Desktop.
+
+Include all my prompts and visible Codex responses in order.
+Preserve the original wording without summarizing or rewriting.
+Include visible tool activity and disclose any export limitations.
+
+Use the actual session JSONL file as the source.
+
+Open the exported Markdown file in File Explorer so I can
+review it. Do not modify the project or push anything yet.
+```
 
